@@ -334,6 +334,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     return i > 0 ? process.argv[i + 1] : undefined;
   };
   const db = openDb();
+  // Keep Node alive until enrich() settles. Fetch timeouts (AbortSignal.timeout) don't
+  // hold the event loop open, so on 13, 14 and 16 Nov 2026 Node quit while one last
+  // request hung ("unsettled top-level await", exit 13) and the night was flagged failed.
+  const keepAlive = setInterval(() => {}, 60_000);
   const stats = await enrich(db, {
     budgetMs: Number(arg("hours") ?? 5) * 3_600_000,
     maxStores: Number(arg("max") ?? Infinity),
@@ -341,6 +345,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     requestsPerSecond: Number(arg("rps") ?? 8),
     follow: process.argv.includes("--follow"),
   });
+  clearInterval(keepAlive);
   db.close();
   if (stats.stoppedForRefusals) process.exit(3);
 }
