@@ -19,7 +19,7 @@
  * company shows its Workday id until someone adds it to names.json.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { WorkdayClient, type Site } from "../src/workday.ts";
+import { WorkdayClient, httpsFetch, type Site } from "../src/workday.ts";
 
 const OUT = new URL("../src/sites.json", import.meta.url);
 const CRAWLS = (process.env.CC_CRAWLS ?? "CC-MAIN-2026-39,CC-MAIN-2026-34").split(",");
@@ -103,7 +103,7 @@ async function sitesFromRobots(host: string, tenant: string): Promise<Site[]> {
 
 // ---------------------------------------------------------------- 3. verify
 
-const client = new WorkdayClient(fetch, 20_000);
+const client = new WorkdayClient(httpsFetch, 20_000);
 async function verify(s: Site): Promise<number | null> {
   const r = await client.page(s, {}, 0);
   return r ? (r.total ?? 0) : null;

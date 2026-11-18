@@ -22,7 +22,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchCompany, type Ats, type Job as AtsJob } from "../../../src/jobs/ats.ts";
-import { WorkdayClient, companyName as workdayName, normalize, type Site } from "../../workday-jobs/src/workday.ts";
+import { WorkdayClient, httpsFetch, companyName as workdayName, normalize, type Site } from "../../workday-jobs/src/workday.ts";
 import { salaryFields, type IndexJob, type Source } from "../src/format.ts";
 import { fromStructuredPay } from "../src/salary.ts";
 import * as Oracle from "../sources/oracle.ts";
@@ -180,7 +180,7 @@ export async function crawl() {
   // Trial runs take the smallest sites (the list is sorted biggest first).
   if (Number.isFinite(LIMIT)) sites.splice(0, Math.max(0, sites.length - LIMIT));
   log(`Workday: ${sites.length} career sites`);
-  const client = new WorkdayClient(fetch, 30_000, { ratePerSecond: WORKDAY_RATE });
+  const client = new WorkdayClient(httpsFetch, 30_000, { ratePerSecond: WORKDAY_RATE });
 
   const workdayStarted = Date.now();
   await pool(sites, WORKDAY_SITES, async (s) => {

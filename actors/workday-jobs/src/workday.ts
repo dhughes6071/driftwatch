@@ -23,6 +23,7 @@
  * recursing if one category is itself capped. Any other total is trusted.
  */
 
+import https from "node:https";
 import NAMES from "./names.json" with { type: "json" };
 import { extractSalary, type Period, type Salary } from "./salary.ts";
 
@@ -129,6 +130,39 @@ export interface Job {
 }
 
 export type Fetch = typeof fetch;
+
+/**
+ * `fetch` over node:https. Workday's Cloudflare answers Node's built-in fetch
+ * (undici) with a 429 "cf-mitigated: challenge" on most requests since about
+ * 16 Nov 2026, while node:https and curl with identical headers, from the same
+ * IP at the same moment, get 200 (17 Nov: fetch 1/10, https 10/10, interleaved).
+ * Responses are small JSON, so the body is buffered.
+ */
+export const httpsFetch: Fetch = (input, init = {}) =>
+  new Promise<Response>((resolve, reject) => {
+    const body = typeof init.body === "string" ? init.body : undefined;
+    const headers: Record<string, string> = { ...(init.headers as Record<string, string>) };
+    if (body !== undefined) headers["content-length"] = String(Buffer.byteLength(body));
+    const req = https.request(
+      String(input),
+      { method: init.method ?? "GET", headers, agent: httpsAgent, signal: init.signal ?? undefined },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (c: Buffer) => chunks.push(c));
+        res.on("error", reject);
+        res.on("end", () => {
+          const h = new Headers();
+          for (const [k, v] of Object.entries(res.headers)) if (v !== undefined) h.set(k, Array.isArray(v) ? v.join(", ") : v);
+          const status = res.statusCode ?? 0;
+          // Response refuses a body on 204/304.
+          resolve(new Response(status === 204 || status === 304 ? null : Buffer.concat(chunks), { status, headers: h }));
+        });
+      },
+    );
+    req.on("error", reject);
+    req.end(body);
+  });
+const httpsAgent = new https.Agent({ keepAlive: true, maxSockets: 32 });
 
 const UA = "workday-jobs-actor/0.1 (+public career-site listings)";
 const MAX_DESC = 8_000;
@@ -267,7 +301,7 @@ export class WorkdayClient {
    */
   deadline = Infinity;
 
-  constructor(fetchImpl: Fetch = fetch, timeoutMs = 30_000, opts: ClientOptions = {}) {
+  constructor(fetchImpl: Fetch = httpsFetch, timeoutMs = 30_000, opts: ClientOptions = {}) {
     this.fetchImpl = fetchImpl;
     this.timeoutMs = timeoutMs;
     this.rate = opts.ratePerSecond ?? DEFAULT_RATE;
