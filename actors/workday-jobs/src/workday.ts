@@ -260,6 +260,12 @@ export class WorkdayClient {
   private readonly pacers = new Map<string, Pacer>();
   /** Requests answered 429, and list/detail calls that still failed after every retry (for logs). */
   readonly counts = { requests: 0, limited: 0, failed: 0 };
+  /**
+   * Epoch ms after which no request starts and no 429 wait begins that would run past it.
+   * Apify's daily test (17 Nov 2026) timed out at 5 minutes with the run still
+   * listing NVIDIA in 429 back-offs of up to 2 minutes each.
+   */
+  deadline = Infinity;
 
   constructor(fetchImpl: Fetch = fetch, timeoutMs = 30_000, opts: ClientOptions = {}) {
     this.fetchImpl = fetchImpl;
@@ -286,6 +292,7 @@ export class WorkdayClient {
     let errors = 0;
     while (limited < TRIES_429 && errors < TRIES_ERROR) {
       await pacer.turn();
+      if (this.now() >= this.deadline) return null;
       this.counts.requests++;
       let res: Response;
       try {
@@ -321,6 +328,7 @@ export class WorkdayClient {
         const wait = retryAfterMs(res.headers.get("retry-after"), this.now()) ?? jitter(Math.min(60_000, 2000 * 2 ** limited));
         limited++;
         pacer.limited(Math.min(wait, 5000));
+        if (this.now() + Math.min(wait, 120_000) >= this.deadline) return null;
         if (limited < TRIES_429) await this.sleepImpl(Math.min(wait, 120_000));
         continue;
       }
@@ -380,7 +388,7 @@ export class WorkdayClient {
     const page = (applied: Record<string, string[]>, offset: number) =>
       // Checked when the request reaches the front of the queue, not when it
       // was queued -- otherwise every page queued before the stop still runs.
-      gate(() => (stopped ? Promise.resolve(null) : this.page(site, applied, offset, searchText)));
+      gate(() => (stopped || this.now() >= this.deadline ? Promise.resolve(null) : this.page(site, applied, offset, searchText)));
 
     const emit = (rows: Posting[], category: string | null) => {
       for (const p of rows) {

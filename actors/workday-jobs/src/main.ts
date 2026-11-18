@@ -210,6 +210,8 @@ try {
   // Finish inside the run's own time limit: stop starting sites and detail batches with a margin left.
   const timeoutAt = Actor.getEnv().timeoutAt?.getTime() ?? Infinity;
   const softStop = timeoutAt - Math.min(45_000, Math.max(8_000, (timeoutAt - Date.now()) * 0.2));
+  // Listing and 429 back-offs stop there too, not just the loops below.
+  client.deadline = softStop;
   let timeLimited = false;
   const outOfTime = () => (Date.now() > softStop ? (timeLimited = true) : false);
 
