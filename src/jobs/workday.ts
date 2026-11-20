@@ -24,6 +24,7 @@
  * recursing if one category is itself capped. Any other total is trusted.
  */
 
+import https from "node:https";
 import NAMES from "./names.json" with { type: "json" };
 import { extractSalary, type Period, type Salary } from "./salary.ts";
 
@@ -130,6 +131,39 @@ export interface Job {
 }
 
 export type Fetch = typeof fetch;
+
+/**
+ * `fetch` over node:https. Workday's Cloudflare answers Node's built-in fetch
+ * (undici) with a 429 "cf-mitigated: challenge" on most requests since about
+ * 16 Nov 2026, while node:https and curl with identical headers, from the same
+ * IP at the same moment, get 200 (17 Nov: fetch 1/10, https 10/10, interleaved).
+ * Responses are small JSON, so the body is buffered.
+ */
+export const httpsFetch: Fetch = (input, init = {}) =>
+  new Promise<Response>((resolve, reject) => {
+    const body = typeof init.body === "string" ? init.body : undefined;
+    const headers: Record<string, string> = { ...(init.headers as Record<string, string>) };
+    if (body !== undefined) headers["content-length"] = String(Buffer.byteLength(body));
+    const req = https.request(
+      String(input),
+      { method: init.method ?? "GET", headers, agent: httpsAgent, signal: init.signal ?? undefined },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (c: Buffer) => chunks.push(c));
+        res.on("error", reject);
+        res.on("end", () => {
+          const h = new Headers();
+          for (const [k, v] of Object.entries(res.headers)) if (v !== undefined) h.set(k, Array.isArray(v) ? v.join(", ") : v);
+          const status = res.statusCode ?? 0;
+          // Response refuses a body on 204/304.
+          resolve(new Response(status === 204 || status === 304 ? null : Buffer.concat(chunks), { status, headers: h }));
+        });
+      },
+    );
+    req.on("error", reject);
+    req.end(body);
+  });
+const httpsAgent = new https.Agent({ keepAlive: true, maxSockets: 32 });
 
 const UA = "workday-jobs-actor/0.1 (+public career-site listings)";
 const MAX_DESC = 8_000;
@@ -261,8 +295,14 @@ export class WorkdayClient {
   private readonly pacers = new Map<string, Pacer>();
   /** Requests answered 429, and list/detail calls that still failed after every retry (for logs). */
   readonly counts = { requests: 0, limited: 0, failed: 0 };
+  /**
+   * Epoch ms after which no request starts and no 429 wait begins that would run past it.
+   * Apify's daily test (17 Nov 2026) timed out at 5 minutes with the run still
+   * listing NVIDIA in 429 back-offs of up to 2 minutes each.
+   */
+  deadline = Infinity;
 
-  constructor(fetchImpl: Fetch = fetch, timeoutMs = 30_000, opts: ClientOptions = {}) {
+  constructor(fetchImpl: Fetch = httpsFetch, timeoutMs = 30_000, opts: ClientOptions = {}) {
     this.fetchImpl = fetchImpl;
     this.timeoutMs = timeoutMs;
     this.rate = opts.ratePerSecond ?? DEFAULT_RATE;
@@ -287,6 +327,7 @@ export class WorkdayClient {
     let errors = 0;
     while (limited < TRIES_429 && errors < TRIES_ERROR) {
       await pacer.turn();
+      if (this.now() >= this.deadline) return null;
       this.counts.requests++;
       let res: Response;
       try {
@@ -322,6 +363,7 @@ export class WorkdayClient {
         const wait = retryAfterMs(res.headers.get("retry-after"), this.now()) ?? jitter(Math.min(60_000, 2000 * 2 ** limited));
         limited++;
         pacer.limited(Math.min(wait, 5000));
+        if (this.now() + Math.min(wait, 120_000) >= this.deadline) return null;
         if (limited < TRIES_429) await this.sleepImpl(Math.min(wait, 120_000));
         continue;
       }
@@ -381,7 +423,7 @@ export class WorkdayClient {
     const page = (applied: Record<string, string[]>, offset: number) =>
       // Checked when the request reaches the front of the queue, not when it
       // was queued -- otherwise every page queued before the stop still runs.
-      gate(() => (stopped ? Promise.resolve(null) : this.page(site, applied, offset, searchText)));
+      gate(() => (stopped || this.now() >= this.deadline ? Promise.resolve(null) : this.page(site, applied, offset, searchText)));
 
     const emit = (rows: Posting[], category: string | null) => {
       for (const p of rows) {
