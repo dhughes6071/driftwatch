@@ -18,7 +18,14 @@ import { BadRequest, fieldEnums, fieldKinds, serveStandby } from "./standby.ts";
 import { MONITOR_STORE, monitorKey, type MonitorState } from "./monitor.ts";
 
 /** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
-const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/career-site-jobs-api";
+/**
+ * One codebase, several Store listings: actors/ashby-jobs runs this same file with
+ * FIXED_SOURCES=ashby and STORE_LISTING=ashby-jobs-api set in its actor.json, so the
+ * platform filter is fixed and the review link points at its own listing.
+ */
+const FIXED_SOURCES = (process.env.FIXED_SOURCES ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const STORE_LISTING = process.env.STORE_LISTING || "career-site-jobs-api";
+const REVIEW_ASK = `Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/${STORE_LISTING}`;
 
 interface Input extends Partial<Query> {
   includeDescription?: boolean;
@@ -54,7 +61,7 @@ function toQuery(raw: Input): Query {
     titleExcludeKeywords: input.titleExcludeKeywords ?? [],
     locationKeywords: input.locationKeywords ?? [],
     companyKeywords: input.companyKeywords ?? [],
-    sources: input.sources ?? [],
+    sources: FIXED_SOURCES.length ? FIXED_SOURCES : (input.sources ?? []),
     remoteOnly: input.remoteOnly ?? false,
     postedWithinDays: input.postedWithinDays,
     onlyWithSalary: input.onlyWithSalary ?? false,

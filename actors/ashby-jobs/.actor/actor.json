@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "name": "ashby-jobs-api",
+  "title": "Ashby Jobs API — 31K Jobs from 1,300+ Companies + Salaries",
+  "description": "Every open job on Ashby (jobs.ashbyhq.com) from 1,300+ companies like OpenAI, Notion, Ramp, Snowflake and Harvey, refreshed daily. Salaries on 43% of jobs. Filter by title, company, location, remote or pay, or get only new jobs each run.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "webServerSchema": "./web_server_schema.json",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 2048,
+  "environmentVariables": {
+    "CAREER_MANIFEST_URL": "@careerManifestUrl",
+    "FIXED_SOURCES": "ashby",
+    "STORE_LISTING": "ashby-jobs-api"
+  },
+  "defaultMemoryMbytes": 2048,
+  "usesStandbyMode": true
+}

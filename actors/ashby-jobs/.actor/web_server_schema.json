@@ -1,0 +1,345 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Ashby Jobs API",
+    "version": "1.0",
+    "description": "Standby API: one HTTP request runs one search and answers in seconds. Send your Apify token as a Bearer header. GET takes the Actor input as query parameters (lists comma-separated); POST takes it as a JSON body. The \"only new since last run\" mode needs a normal run."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Search jobs (query parameters)",
+        "description": "Example: /?titleKeywords=engineer&remoteOnly=true&maxJobs=50. A GET with no parameters returns a usage note and is not charged.",
+        "operationId": "searchJobsGet",
+        "parameters": [
+          {
+            "name": "titleKeywords",
+            "in": "query",
+            "required": false,
+            "description": "Only roles whose title contains one of these (case-insensitive), e.g. \"engineer\", \"account executive\".",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "titleExcludeKeywords",
+            "in": "query",
+            "required": false,
+            "description": "Drop roles whose title contains any of these, e.g. \"intern\", \"senior\".",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "locationKeywords",
+            "in": "query",
+            "required": false,
+            "description": "Only roles where any listed location (or the country) contains one of these, e.g. \"Texas\", \"London\", \"Germany\". Multi-location roles match on every location.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "companyKeywords",
+            "in": "query",
+            "required": false,
+            "description": "Only these companies: matches the company name or its Ashby id (the part after jobs.ashbyhq.com/), e.g. \"OpenAI\", \"notion\".",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "postedWithinDays",
+            "in": "query",
+            "required": false,
+            "description": "Only roles posted in the last N days. Roles without a posting date count from the day our index first saw them.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "remoteOnly",
+            "in": "query",
+            "required": false,
+            "description": "Only roles whose location or workplace label says remote.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyWithSalary",
+            "in": "query",
+            "required": false,
+            "description": "Only roles whose posting states a pay range or rate. About a quarter of all roles do; in the US, pay-transparency laws make it far more common.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "minAnnualSalary",
+            "in": "query",
+            "required": false,
+            "description": "Only roles whose pay range reaches at least this much per year, in the job's own currency. Hourly and monthly pay are converted (hour × 2,080, month × 12). Implies 'only jobs that state pay'.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "salaryCurrencies",
+            "in": "query",
+            "required": false,
+            "description": "Only roles paying in these currencies, e.g. \"USD\", \"GBP\", \"EUR\". Implies 'only jobs that state pay'.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "includeDescription",
+            "in": "query",
+            "required": false,
+            "description": "Turn off for a smaller, faster dataset with titles, locations and links only.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "maxJobs",
+            "in": "query",
+            "required": false,
+            "description": "Hard cap on results, and your main cost control — you are charged per job returned. Newest roles come first.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "maxJobsPerCompany",
+            "in": "query",
+            "required": false,
+            "description": "Optional cap per company, so one big employer does not fill the whole result.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching jobs. Charged per job returned. maxJobs is capped at 5,000 per request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Jobs returned (and charged) in this answer."
+                    },
+                    "stoppedBecause": {
+                      "type": "string",
+                      "enum": [
+                        "completed",
+                        "maxJobs",
+                        "charging_limit",
+                        "time_limit"
+                      ]
+                    },
+                    "indexedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When the job index was last built."
+                    },
+                    "jobs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "One object per job, the same fields as a normal run's dataset items."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad input: unknown parameter, wrong type or a value outside the allowed choices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Search jobs (JSON body)",
+        "description": "Same input as a normal run of the Actor.",
+        "operationId": "searchJobsPost",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titleKeywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Title keywords"
+                  },
+                  "titleExcludeKeywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Exclude title keywords"
+                  },
+                  "locationKeywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Location keywords"
+                  },
+                  "companyKeywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Companies"
+                  },
+                  "postedWithinDays": {
+                    "type": "integer",
+                    "description": "Posted within (days)"
+                  },
+                  "remoteOnly": {
+                    "type": "boolean",
+                    "description": "Remote roles only"
+                  },
+                  "onlyWithSalary": {
+                    "type": "boolean",
+                    "description": "Only jobs that state pay"
+                  },
+                  "minAnnualSalary": {
+                    "type": "integer",
+                    "description": "Minimum yearly pay"
+                  },
+                  "salaryCurrencies": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Pay currencies"
+                  },
+                  "includeDescription": {
+                    "type": "boolean",
+                    "description": "Include job description"
+                  },
+                  "maxJobs": {
+                    "type": "integer",
+                    "description": "Maximum jobs"
+                  },
+                  "maxJobsPerCompany": {
+                    "type": "integer",
+                    "description": "Maximum jobs per company"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching jobs. Charged per job returned. maxJobs is capped at 5,000 per request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Jobs returned (and charged) in this answer."
+                    },
+                    "stoppedBecause": {
+                      "type": "string",
+                      "enum": [
+                        "completed",
+                        "maxJobs",
+                        "charging_limit",
+                        "time_limit"
+                      ]
+                    },
+                    "indexedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When the job index was last built."
+                    },
+                    "jobs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "One object per job, the same fields as a normal run's dataset items."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad input: unknown parameter, wrong type or a value outside the allowed choices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

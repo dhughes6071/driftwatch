@@ -1,0 +1,103 @@
+{
+  "title": "Ashby Jobs API",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "titleKeywords": {
+      "title": "Title keywords",
+      "type": "array",
+      "description": "Only roles whose title contains one of these (case-insensitive), e.g. \"engineer\", \"account executive\".",
+      "editor": "stringList",
+      "prefill": [
+        "engineer"
+      ]
+    },
+    "titleExcludeKeywords": {
+      "title": "Exclude title keywords",
+      "type": "array",
+      "description": "Drop roles whose title contains any of these, e.g. \"intern\", \"senior\".",
+      "editor": "stringList",
+      "default": []
+    },
+    "locationKeywords": {
+      "title": "Location keywords",
+      "type": "array",
+      "description": "Only roles where any listed location (or the country) contains one of these, e.g. \"Texas\", \"London\", \"Germany\". Multi-location roles match on every location.",
+      "editor": "stringList",
+      "default": []
+    },
+    "companyKeywords": {
+      "title": "Companies",
+      "type": "array",
+      "description": "Only these companies: matches the company name or its Ashby id (the part after jobs.ashbyhq.com/), e.g. \"OpenAI\", \"notion\".",
+      "editor": "stringList",
+      "default": []
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "description": "Only roles posted in the last N days. Roles without a posting date count from the day our index first saw them.",
+      "minimum": 1,
+      "maximum": 365,
+      "prefill": 7
+    },
+    "onlyNewSinceLastRun": {
+      "title": "Only jobs new since this search last ran",
+      "type": "boolean",
+      "description": "For scheduled runs: return only jobs the index has added since this same search last ran, so you never pay for the same job twice. The first run returns all current matches. The Actor remembers each search in a key-value store named <code>career-site-jobs-monitor</code> in your account; changing any filter starts a new history.",
+      "default": false
+    },
+    "monitorName": {
+      "title": "Search name (optional)",
+      "type": "string",
+      "description": "Only needed to keep two searches with identical filters separate, e.g. one per client.",
+      "editor": "textfield"
+    },
+    "remoteOnly": {
+      "title": "Remote roles only",
+      "type": "boolean",
+      "description": "Only roles whose location or workplace label says remote.",
+      "default": false
+    },
+    "onlyWithSalary": {
+      "title": "Only jobs that state pay",
+      "type": "boolean",
+      "description": "Only roles whose posting states a pay range or rate. About a quarter of all roles do; in the US, pay-transparency laws make it far more common.",
+      "default": false
+    },
+    "minAnnualSalary": {
+      "title": "Minimum yearly pay",
+      "type": "integer",
+      "description": "Only roles whose pay range reaches at least this much per year, in the job's own currency. Hourly and monthly pay are converted (hour × 2,080, month × 12). Implies 'only jobs that state pay'.",
+      "minimum": 0
+    },
+    "salaryCurrencies": {
+      "title": "Pay currencies",
+      "type": "array",
+      "description": "Only roles paying in these currencies, e.g. \"USD\", \"GBP\", \"EUR\". Implies 'only jobs that state pay'.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeDescription": {
+      "title": "Include job description",
+      "type": "boolean",
+      "description": "Turn off for a smaller, faster dataset with titles, locations and links only.",
+      "default": true
+    },
+    "maxJobs": {
+      "title": "Maximum jobs",
+      "type": "integer",
+      "description": "Hard cap on results, and your main cost control — you are charged per job returned. Newest roles come first.",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 1000000,
+      "prefill": 20
+    },
+    "maxJobsPerCompany": {
+      "title": "Maximum jobs per company",
+      "type": "integer",
+      "description": "Optional cap per company, so one big employer does not fill the whole result.",
+      "minimum": 1
+    }
+  }
+}
