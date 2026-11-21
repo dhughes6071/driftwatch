@@ -16,6 +16,9 @@ import type { Manifest } from "./format.ts";
 import { httpFetcher, search, type Query } from "./search.ts";
 import { MONITOR_STORE, monitorKey, type MonitorState } from "./monitor.ts";
 
+/** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
+const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/shopify-store-leads";
+
 interface Input extends Partial<Query> {
   onlyNewSinceLastRun?: boolean;
   monitorName?: string;
@@ -93,9 +96,10 @@ try {
     finishedAt: new Date().toISOString(),
   });
   log.info(`Done. ${pushed} stores delivered.`);
+  if (pushed > 0) log.info(REVIEW_ASK);
   const noResults = pushed === 0 && !budgetReached && !timeLimited ? noResultsNote("stores", !!monitor && !!prev) : null;
   if (noResults) log.warning(noResults);
-  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} stores delivered.` : (noResults ?? undefined));
+  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} stores delivered.` : pushed > 0 ? `${pushed} stores delivered. ${REVIEW_ASK}` : (noResults ?? undefined));
 } catch (err) {
   // Actor.fail marks the run FAILED with the reason, instead of a misleading SUCCEEDED.
   const msg = err instanceof Error ? err.message : String(err);

@@ -1,4 +1,4 @@
-# Career Site Jobs API — 1.8M+ Jobs with Salaries
+# Career Site Jobs API — 1.8M Jobs from 18K Company Sites
 
 Search **more than 1.8 million open jobs from 19,000+ companies' own career sites** (not job boards)
 in seconds. Workday, Oracle, Greenhouse, Lever and 15 more hiring systems, refreshed every
@@ -8,6 +8,8 @@ need any coding, proxies or servers.
 
 *Built and maintained by CMM Research.* Missing a company, or need a custom feed?
 Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
+
+**Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
 
 **Who uses it**
 

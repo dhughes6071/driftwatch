@@ -20,6 +20,9 @@ import { EdgarClient, addDays, isoDay, type Hit } from "./edgar.ts";
 import { SECTORS, parseFiling, type Filing } from "./formd.ts";
 import { MONITOR_STORE, SeenFilings, monitorKey, type MonitorState } from "./monitor.ts";
 
+/** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
+const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/sec-form-d-funding-tracker";
+
 interface Input {
   /** Filings from the last N days (ignored when filedFrom is set). */
   daysBack?: number;
@@ -260,12 +263,13 @@ try {
     finishedAt: new Date().toISOString(),
   });
   log.info(`Done. ${pushed} filings delivered from ${scanned} scanned (${from} to ${to}).`);
+  if (pushed > 0) log.info(REVIEW_ASK);
   if (timeLimited) {
     log.warning("Stopped early to finish inside this run's time limit. Give the run a longer timeout, or a shorter date range, for complete results.");
   }
   const noResults = pushed === 0 && !budgetReached && !timeLimited ? noResultsNote("filings", !!monitor && !!prevState) : null;
   if (noResults) log.warning(noResults);
-  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} filings delivered.` : (noResults ?? undefined));
+  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} filings delivered.` : pushed > 0 ? `${pushed} filings delivered. ${REVIEW_ASK}` : (noResults ?? undefined));
 } catch (err) {
   // Actor.fail marks the run FAILED with the reason, instead of a misleading SUCCEEDED.
   const msg = err instanceof Error ? err.message : String(err);

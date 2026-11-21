@@ -20,6 +20,9 @@ import { HEALTH_SYSTEMS, healthSystemFor } from "./health.ts";
 import { descriptionsFor, httpFetcher, unzipText } from "./search.ts";
 import { BadRequest, fieldEnums, fieldKinds, serveStandby } from "./standby.ts";
 
+/** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
+const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/us-hospital-jobs";
+
 interface Input extends Partial<HealthQuery> {
   includeDescription?: boolean;
   onlyNewSinceLastRun?: boolean;
@@ -214,9 +217,10 @@ async function batchRun(input: Input) {
     finishedAt: new Date().toISOString(),
   });
   log.info(`Done. ${pushed} jobs delivered.`);
+  if (pushed > 0) log.info(REVIEW_ASK);
   const noResults = pushed === 0 && !budgetReached && !timeLimited ? noResultsNote("jobs", !!monitor && !!prev) : null;
   if (noResults) log.warning(noResults);
-  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} jobs delivered. Use a longer timeout for complete results.` : (noResults ?? undefined));
+  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} jobs delivered. Use a longer timeout for complete results.` : pushed > 0 ? `${pushed} jobs delivered. ${REVIEW_ASK}` : (noResults ?? undefined));
 }
 
 /**

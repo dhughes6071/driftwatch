@@ -29,6 +29,9 @@ import {
 } from "./workday.ts";
 import { MONITOR_STORE, SeenPostings, monitorKey, postingKey, type MonitorState } from "./monitor.ts";
 
+/** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
+const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/workday-jobs-scraper";
+
 interface Input {
   /** Workday career-site URLs. Any page on the site works, including a single job. */
   careerSiteUrls?: string[];
@@ -316,12 +319,13 @@ try {
     finishedAt: new Date().toISOString(),
   });
   log.info(`Done. ${pushed} jobs from ${perSite.filter((s) => s.jobs > 0).length} career site(s).`);
+  if (pushed > 0) log.info(REVIEW_ASK);
   if (timeLimited) {
     log.warning(`Stopped early to finish inside this run's time limit (${perSite.length} of ${unique.length} career sites). Give the run a longer timeout for complete results.`);
   }
   const noResults = pushed === 0 && !budgetReached && !timeLimited ? noResultsNote("jobs", !!monitor && !!prevState) : null;
   if (noResults) log.warning(noResults);
-  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} jobs delivered. Use a longer timeout for complete results.` : (noResults ?? undefined));
+  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} jobs delivered. Use a longer timeout for complete results.` : pushed > 0 ? `${pushed} jobs delivered. ${REVIEW_ASK}` : (noResults ?? undefined));
 } catch (err) {
   // Actor.fail marks the run FAILED with the reason; exiting normally here
   // used to report crashed runs as SUCCEEDED (found 3 Oct 2026).

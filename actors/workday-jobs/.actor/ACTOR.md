@@ -1,4 +1,4 @@
-# Workday Jobs Scraper — Any myworkdayjobs Site, with Salaries
+# Workday Jobs API — Any myworkdayjobs Site + Salaries
 
 Pull **every open job from any company's Workday career site**, including the jobs past
 Workday's hidden 2,000-result limit. The `myworkdayjobs.com` sites of NVIDIA, Salesforce,
@@ -8,6 +8,8 @@ them, as clean JSON, CSV or Excel. You don't need any coding, proxies or servers
 
 *Built and maintained by CMM Research.* Missing a company, or need a custom feed?
 Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
+
+**Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
 
 **Who uses it**
 

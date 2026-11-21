@@ -17,6 +17,9 @@ import { readFile } from "node:fs/promises";
 import { BadRequest, fieldEnums, fieldKinds, serveStandby } from "./standby.ts";
 import { MONITOR_STORE, monitorKey, type MonitorState } from "./monitor.ts";
 
+/** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
+const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/career-site-jobs-api";
+
 interface Input extends Partial<Query> {
   includeDescription?: boolean;
   /** Return only jobs the index has added since this search last ran. */
@@ -135,9 +138,10 @@ async function batchRun(input: Input) {
     finishedAt: new Date().toISOString(),
   });
   log.info(`Done. ${pushed} jobs delivered.`);
+  if (pushed > 0) log.info(REVIEW_ASK);
   const noResults = pushed === 0 && !budgetReached && !timeLimited ? noResultsNote("jobs", !!monitor && !!prev) : null;
   if (noResults) log.warning(noResults);
-  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} jobs delivered. Use a longer timeout for complete results.` : (noResults ?? undefined));
+  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} jobs delivered. Use a longer timeout for complete results.` : pushed > 0 ? `${pushed} jobs delivered. ${REVIEW_ASK}` : (noResults ?? undefined));
 }
 
 /**

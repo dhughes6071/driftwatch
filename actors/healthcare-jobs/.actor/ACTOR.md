@@ -10,6 +10,8 @@ stated (a third of all roles).
 *Built and maintained by CMM Research.* Missing a health system, or need a custom feed?
 Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
 
+**Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
+
 **Who uses it**
 
 - **Healthcare staffing and locum agencies.** See every new per diem, travel and hard-to-fill role

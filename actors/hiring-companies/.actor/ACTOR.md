@@ -1,4 +1,4 @@
-# Companies Hiring For Any Role — Hiring Signals & Sales Leads
+# Hiring Signals — Companies Hiring for Any Role, Daily
 
 Find **every company that's hiring for a role you care about**, and get one row per
 company instead of thousands of job ads. Search for "Salesforce", "data engineer", "SDR" or
@@ -12,6 +12,8 @@ search across all of them takes about a minute. You don't need any coding, login
 
 *Built and maintained by CMM Research.* Need a custom feed? Email us at
 [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
+
+**Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
 
 **Who uses it**
 

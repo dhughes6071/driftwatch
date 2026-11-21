@@ -18,6 +18,9 @@ import { httpFetcher, makeMatcher, unzipText, type Query } from "./search.ts";
 import { CompanyRollup, type SortBy } from "./companies.ts";
 import { MONITOR_STORE, monitorKey, type MonitorState } from "./monitor.ts";
 
+/** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
+const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/companies-hiring-leads";
+
 interface Input {
   titleKeywords?: string[];
   titleExcludeKeywords?: string[];
@@ -156,9 +159,10 @@ try {
     finishedAt: new Date().toISOString(),
   });
   log.info(`Done. ${pushed} companies delivered.`);
+  if (pushed > 0) log.info(REVIEW_ASK);
   const noResults = pushed === 0 && !budgetReached && !timeLimited ? noResultsNote("companies", !!monitor && !!prev) : null;
   if (noResults) log.warning(noResults);
-  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} companies delivered from partial counts. Use a longer timeout.` : (noResults ?? undefined));
+  await Actor.exit(timeLimited ? `Stopped early to stay inside the run's time limit: ${pushed} companies delivered from partial counts. Use a longer timeout.` : pushed > 0 ? `${pushed} companies delivered. ${REVIEW_ASK}` : (noResults ?? undefined));
 } catch (err) {
   // Actor.fail marks the run FAILED with the reason, instead of a misleading SUCCEEDED.
   const msg = err instanceof Error ? err.message : String(err);

@@ -1,4 +1,4 @@
-# Recently Funded Companies — SEC Form D Startup Funding Tracker
+# Startup Funding Tracker — Recently Funded Companies (Form D)
 
 See **every US company that just raised money**, usually within days of the raise. When a
 company sells shares, SAFEs or notes in a private round, it must file a **Form D** with the
@@ -12,6 +12,8 @@ get each week's new raises.
 
 *Built and maintained by CMM Research.* Need a custom feed or a field we don't have?
 Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
+
+**Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
 
 **Who uses it**
 

@@ -1,4 +1,4 @@
-# Shopify Store Leads — Find Stores by Niche, Country & Apps
+# Shopify Store Leads Database — 188K Stores, Emails & Apps
 
 Find **live Shopify stores** in any niche and get one clean row per store. Each row has
 the store's name, website, country and city, currency, product count, typical prices,
@@ -11,6 +11,8 @@ two weeks, so a search returns in about a minute. You don't need any coding, log
 
 *Built and maintained by CMM Research.* Need a custom list or feed? Email us at
 [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
+
+**Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
 
 **Who uses it**
 

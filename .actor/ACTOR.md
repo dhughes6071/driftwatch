@@ -1,4 +1,4 @@
-# Greenhouse, Lever, Ashby & Workday Jobs Scraper — with Salaries
+# Greenhouse, Lever & Ashby Jobs API — with Salaries
 
 Get **every open job at Stripe, SpaceX, Ramp, Figma and 3,500+ other startups and tech
 companies**, read from the Greenhouse, Lever and Ashby job boards they publish themselves,
@@ -9,6 +9,8 @@ clean JSON, CSV or Excel. You don't need any coding, proxies or servers.
 
 *Built and maintained by CMM Research.* Missing a company, or need a custom feed?
 Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
+
+**Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
 
 **Who uses it**
 
