@@ -28,6 +28,7 @@ ACTORS = [  # id, name, short label
     ("aYrYbWxHfi5ugoAwK", "companies-hiring-leads", "Companies Hiring"),
     ("jCLHVtAcrQRjONvIX", "sec-form-d-funding-tracker", "Form D Funding"),
     ("00TIlJfSotxmi4Jzb", "shopify-store-leads", "Shopify Store Leads"),
+    ("nz9YdGHKA5CXd75G1", "ashby-jobs-api", "Ashby Jobs API"),
 ]
 
 

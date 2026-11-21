@@ -857,29 +857,30 @@ date,query,results,rank,actor
 2026-11-20,shopify stores,2392,74,shopify-store-leads
 2026-11-20,shopify leads,1821,17,shopify-store-leads
 2026-11-20,ecommerce leads,2796,,
-2026-11-21,jobs,21562,,
-2026-11-21,job scraper,17494,,
-2026-11-21,jobs api,8778,,
-2026-11-21,job listings,10987,,
-2026-11-21,greenhouse,2793,24,company-career-site-jobs
-2026-11-21,lever jobs,9951,,
-2026-11-21,ashby,2397,13,company-career-site-jobs
-2026-11-21,workday,1303,15,company-career-site-jobs
-2026-11-21,workday jobs,1288,8,company-career-site-jobs
-2026-11-21,salary,9789,,
-2026-11-21,career site,3489,32,career-site-jobs-api
-2026-11-21,hiring,11130,,
-2026-11-21,companies hiring,9360,,
-2026-11-21,hiring signals,4534,,
-2026-11-21,sales leads,17023,17,companies-hiring-leads
-2026-11-21,funding,9049,,
-2026-11-21,form d,126416,,
-2026-11-21,startups funding,3754,41,sec-form-d-funding-tracker
+2026-11-21,jobs,21827,,
+2026-11-21,job scraper,17571,,
+2026-11-21,jobs api,8802,66,company-career-site-jobs
+2026-11-21,job listings,11083,,
+2026-11-21,greenhouse,2809,24,company-career-site-jobs
+2026-11-21,lever jobs,9997,7,company-career-site-jobs
+2026-11-21,ashby,2412,13,company-career-site-jobs
+2026-11-21,ashby jobs,2403,7,company-career-site-jobs
+2026-11-21,workday,1306,,
+2026-11-21,workday jobs,1291,,
+2026-11-21,salary,9841,,
+2026-11-21,career site,3505,32,career-site-jobs-api
+2026-11-21,hiring,11214,,
+2026-11-21,companies hiring,9413,,
+2026-11-21,hiring signals,4551,,
+2026-11-21,sales leads,17087,,
+2026-11-21,funding,9092,,
+2026-11-21,form d,127327,49,sec-form-d-funding-tracker
+2026-11-21,startups funding,3782,41,sec-form-d-funding-tracker
 2026-11-21,nurse jobs,72,3,us-hospital-jobs
-2026-11-21,hospital jobs,62,2,us-hospital-jobs
-2026-11-21,hospital jobs,62,12,workday-jobs-scraper
+2026-11-21,hospital jobs,63,2,us-hospital-jobs
+2026-11-21,hospital jobs,63,12,workday-jobs-scraper
 2026-11-21,healthcare jobs,220,6,us-hospital-jobs
-2026-11-21,shopify,3081,,
-2026-11-21,shopify stores,2423,74,shopify-store-leads
-2026-11-21,shopify leads,1855,17,shopify-store-leads
-2026-11-21,ecommerce leads,2833,,
+2026-11-21,shopify,3095,,
+2026-11-21,shopify stores,2433,74,shopify-store-leads
+2026-11-21,shopify leads,1864,17,shopify-store-leads
+2026-11-21,ecommerce leads,2855,,
