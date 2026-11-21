@@ -12,6 +12,7 @@
     "dataset": "./dataset_schema.json"
   },
   "output": "./output_schema.json",
+  "webServerSchema": "./web_server_schema.json",
   "environmentVariables": {
     "CAREER_MANIFEST_URL": "@careerManifestUrl"
   },

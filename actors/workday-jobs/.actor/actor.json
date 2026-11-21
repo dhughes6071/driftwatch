@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "workday-jobs-scraper",
-  "title": "Workday Jobs Scraper — Any myworkdayjobs Site, with Salaries",
+  "title": "Workday Jobs API — Any myworkdayjobs Site + Salaries",
   "description": "Every open role from any Workday career site (myworkdayjobs.com): NVIDIA, Salesforce, CVS and 4,100+ built in. Gets past Workday's hidden 2,000-job cap. Salaries, pay filters and an only-new-jobs mode. Uses Workday's JSON API, so no browser or proxies.",
   "version": "0.1",
   "buildTag": "latest",

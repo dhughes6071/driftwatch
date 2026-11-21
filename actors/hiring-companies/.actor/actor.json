@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "companies-hiring-leads",
-  "title": "Companies Hiring For Any Role — Hiring Signals & Sales Leads",
+  "title": "Hiring Signals — Companies Hiring for Any Role, Daily",
   "description": "Find every company hiring for a role, e.g. Salesforce admins or data engineers: one row per company with matching roles, new roles this week and month, total openings, hiring growth, departments, locations and pay. 19,000+ companies' career sites, updated daily.",
   "version": "0.1",
   "buildTag": "latest",
