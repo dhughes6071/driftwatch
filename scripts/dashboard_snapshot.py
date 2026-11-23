@@ -55,6 +55,11 @@ def price_per_1000(act):
     return None
 
 
+def num(v):
+    """Apify leaves 30-day stats blank for brand-new Actors; count those as 0."""
+    return int(v) if v not in (None, "") else 0
+
+
 def write(name, rows, **extra):
     with open(os.path.join(OUT, name), "w") as f:
         json.dump({"rows": rows, **extra}, f, indent=1)
@@ -111,10 +116,10 @@ def main():
     for r in csv.DictReader(open(os.path.join(ROOT, "research", "data", "actor_stats.csv"))):
         if r["actor"] in labels:
             hist[(r["date"], labels[r["actor"]])] = {"date": r["date"], "actor": labels[r["actor"]],
-                                                     "users30d": int(r["users30d"]), "runs30d": int(r["runs30d"])}
+                                                     "users30d": num(r["users30d"]), "runs30d": num(r["runs30d"])}
     for r in daily.values():
-        hist[(r["date"], r["actor"])] = {"date": r["date"], "actor": r["actor"], "users30d": int(r["users30d"]),
-                                         "runs30d": int(r["runs30d"])}
+        hist[(r["date"], r["actor"])] = {"date": r["date"], "actor": r["actor"], "users30d": num(r["users30d"]),
+                                         "runs30d": num(r["runs30d"])}
     write("history.json", sorted(hist.values(), key=lambda r: (r["date"], r["actor"])))
 
     # ---- revenue (from the Insights reading)
