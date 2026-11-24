@@ -938,3 +938,30 @@ date,query,results,rank,actor
 2026-11-23,shopify stores,2508,74,shopify-store-leads
 2026-11-23,shopify leads,1900,17,shopify-store-leads
 2026-11-23,ecommerce leads,3223,,
+2026-11-24,jobs,22241,,
+2026-11-24,job scraper,18086,,
+2026-11-24,jobs api,9150,66,company-career-site-jobs
+2026-11-24,job listings,11349,,
+2026-11-24,greenhouse,2943,24,company-career-site-jobs
+2026-11-24,lever jobs,10290,,
+2026-11-24,ashby,2539,13,company-career-site-jobs
+2026-11-24,ashby jobs,2529,7,company-career-site-jobs
+2026-11-24,workday,1340,15,company-career-site-jobs
+2026-11-24,workday jobs,1325,8,company-career-site-jobs
+2026-11-24,salary,10207,,
+2026-11-24,career site,3636,32,career-site-jobs-api
+2026-11-24,hiring,11479,,
+2026-11-24,companies hiring,9728,,
+2026-11-24,hiring signals,4730,,
+2026-11-24,sales leads,17695,,
+2026-11-24,funding,9402,,
+2026-11-24,form d,130087,,
+2026-11-24,startups funding,3890,41,sec-form-d-funding-tracker
+2026-11-24,nurse jobs,74,3,us-hospital-jobs
+2026-11-24,hospital jobs,64,2,us-hospital-jobs
+2026-11-24,hospital jobs,64,7,workday-jobs-scraper
+2026-11-24,healthcare jobs,224,6,us-hospital-jobs
+2026-11-24,shopify,3229,,
+2026-11-24,shopify stores,2539,74,shopify-store-leads
+2026-11-24,shopify leads,1918,17,shopify-store-leads
+2026-11-24,ecommerce leads,2924,,
