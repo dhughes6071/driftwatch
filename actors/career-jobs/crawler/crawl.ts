@@ -22,7 +22,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchCompany, type Ats, type Job as AtsJob } from "../../../src/jobs/ats.ts";
-import { WorkdayClient, httpsFetch, companyName as workdayName, normalize, type Site } from "../../workday-jobs/src/workday.ts";
+import { WorkdayClient, httpsFetch, companyName as workdayName, normalize, postingTitle, type Site } from "../../workday-jobs/src/workday.ts";
 import { salaryFields, type IndexJob, type Source } from "../src/format.ts";
 import { fromStructuredPay } from "../src/salary.ts";
 import * as Oracle from "../sources/oracle.ts";
@@ -119,6 +119,10 @@ export async function crawl() {
     atsCompanies: 0, atsJobs: 0, workdaySites: 0, workdayJobs: 0,
     oracleSites: 0, oracleJobs: 0, srCompanies: 0, srJobs: 0,
     newJobs: 0, detailFetches: 0, errors: 0,
+    // Postings Workday served with no title in either the list row or the
+    // detail call. Counted rather than silently dropped, so a spike is
+    // visible in the nightly log instead of looking like missing coverage.
+    untitled: 0,
   };
   const touchOnly = db.prepare("UPDATE jobs SET last_seen = ? WHERE id = ?");
   // Whether each company's whole list loaded: a role missing from a list that
@@ -193,12 +197,24 @@ export async function crawl() {
         onPageFailed: () => void (pageFailed = true),
         onPosting: (posting, category) => {
           stats.workdayJobs++;
+          /*
+           * A throw in here escapes collect() and aborts the rest of this
+           * tenant's pages -- on 2026-11-25 that silently cost maersk 75 of
+           * its 2,372 roles and rrhs 703 of 2,170, across 76 tenants. Workday
+           * omits the title on some postings, so resolve it defensively and
+           * skip the posting rather than losing everything after it.
+           */
+          const listTitle = postingTitle(null, posting);
           const id = `workday:${site.tenant}:${posting.externalPath}`;
           const prev = getLight.get(id) as { light: string } | undefined;
           if (prev) {
             // Seen before: refresh from the list row, keep the stored description.
+            if (!listTitle) {
+              stats.untitled++;
+              return; // keep what we already stored; do not blank the title
+            }
             const job = JSON.parse(prev.light) as IndexJob;
-            job.title = posting.title.trim();
+            job.title = listTitle;
             touch.run(startedAt, JSON.stringify(job), job.postedAt, id);
           } else {
             fresh.push({ id, posting, category });
@@ -210,6 +226,12 @@ export async function crawl() {
         const d = await client.detail(site, posting.externalPath);
         stats.detailFetches++;
         const w = normalize(site, posting, category, d);
+        // The detail call can supply a title the list row lacked; if neither
+        // has one the role is unusable, so drop it and count it.
+        if (!w.title) {
+          stats.untitled++;
+          return;
+        }
         save(
           {
             id,

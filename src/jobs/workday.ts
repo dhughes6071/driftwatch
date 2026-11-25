@@ -52,7 +52,15 @@ export interface Site {
 
 /** One row of a list response. */
 export interface Posting {
-  title: string;
+  /*
+   * Optional, against appearances. Workday's list endpoint omits `title` on a
+   * small number of postings -- 76 tenants hit it on 2026-11-25, including
+   * maersk and abb. It was typed as a required string, so nothing forced a
+   * null check, and `posting.title.trim()` threw partway through the page
+   * loop. The throw escaped the collect() callback and aborted the rest of
+   * that tenant's crawl: maersk lost 75 of 2,372 roles, rrhs lost 703.
+   */
+  title?: string;
   externalPath: string;
   locationsText?: string;
   postedOn?: string;
@@ -563,7 +571,7 @@ function semaphore(n: number) {
  * "UK") must match as whole words: as substrings, "NY" matches "Germany" and
  * "Albany", "CA" matches "Jamaica". Longer keywords match anywhere.
  */
-export function locationMatcher(keywords: string[]): (text: string) => boolean {
+export function locationMatcher(keywords: string[]): (text: string | null | undefined) => boolean {
   const tests = keywords
     .map((k) => k.trim().toLowerCase())
     .filter(Boolean)
@@ -572,7 +580,14 @@ export function locationMatcher(keywords: string[]): (text: string) => boolean {
       const re = new RegExp(`(^|[^a-z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`);
       return (t: string) => re.test(t);
     });
+  /*
+   * Accepts a missing value because Workday omits `title` on some postings
+   * (see Posting.title). Called with undefined this used to throw inside the
+   * preFilter and take down the run. Absent text matches nothing, which is
+   * the right answer: a role with no title does not match a title keyword.
+   */
   return (text) => {
+    if (!text) return false;
     const t = text.toLowerCase();
     return tests.some((f) => f(t));
   };
@@ -630,6 +645,18 @@ export function toText(html: string | undefined | null): string {
     .slice(0, MAX_DESC);
 }
 
+/**
+ * The posting's title, trimmed, or null when Workday gave us none.
+ *
+ * A role with no title cannot be sold to anyone, so callers should skip it --
+ * but skipping one posting must never cost us the rest of the tenant's crawl.
+ * See the note on Posting.title.
+ */
+export function postingTitle(d: Detail | null, p: Posting): string | null {
+  const t = (d?.title ?? p.title ?? "").trim();
+  return t.length ? t : null;
+}
+
 export function normalize(
   site: Site,
   p: Posting,
@@ -637,6 +664,9 @@ export function normalize(
   d: Detail | null,
   now = new Date(),
 ): Job {
+  // Never throws: a titleless posting yields "" here and is dropped by the
+  // caller, rather than killing the rest of the tenant's crawl.
+  const title = postingTitle(d, p) ?? "";
   const reqId = d?.jobReqId ?? p.bulletFields?.[0] ?? null;
   const location = d?.location ?? (p.locationsText && !/^\d+ locations?$/i.test(p.locationsText) ? p.locationsText : null);
   const additional = d?.additionalLocations ?? [];
@@ -651,7 +681,7 @@ export function normalize(
     companySlug: site.tenant,
     companyName: companyName(site.tenant),
     careerSite: site.site,
-    title: (d?.title ?? p.title).trim(),
+    title: title,
     location,
     additionalLocations: additional,
     country: d?.country?.descriptor ?? null,

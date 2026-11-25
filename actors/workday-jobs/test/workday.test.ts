@@ -7,8 +7,10 @@ import {
   WorkdayClient,
   chooseSplit,
   minAgeDays,
+  locationMatcher,
   normalize,
   parseCareerSiteUrl,
+  postingTitle,
   parsePostedOn,
   retryAfterMs,
   type Fetch,
@@ -344,4 +346,50 @@ test("a collect walk survives a burst of 429s and loads every page", async () =>
   await client.collect(SITE, { onPosting: (p) => void seen.add(p.externalPath), onPageFailed: () => void failed++ });
   assert.equal(failed, 0);
   assert.equal(seen.size, 200);
+});
+
+// -------------------------------------------------- titleless postings
+/*
+ * Regression guard for 2026-11-25: Workday omitted `title` on some postings,
+ * `posting.title.trim()` threw inside the page loop, and the throw aborted
+ * the rest of that tenant's crawl. 76 tenants were affected in one night --
+ * maersk lost 75 of 2,372 roles, rrhs lost 703 of 2,170. Nothing failed
+ * loudly; the roles simply never arrived.
+ */
+
+const BARE_SITE: Site = { host: "x.wd1.myworkdayjobs.com", tenant: "x", site: "ext" };
+const bare = (over: Record<string, unknown> = {}) =>
+  ({ externalPath: "/job/1", ...over }) as Parameters<typeof normalize>[1];
+
+test("postingTitle prefers the detail title, falls back to the list row", () => {
+  assert.equal(postingTitle({ title: "From detail" } as never, bare({ title: "From list" })), "From detail");
+  assert.equal(postingTitle(null, bare({ title: "  From list  " })), "From list");
+});
+
+test("postingTitle returns null when Workday supplied no title at all", () => {
+  assert.equal(postingTitle(null, bare()), null);
+  assert.equal(postingTitle(null, bare({ title: "   " })), null, "whitespace is not a title");
+  assert.equal(postingTitle({} as never, bare()), null);
+});
+
+test("normalize does not throw on a posting with no title", () => {
+  // This is the exact shape that took down 76 tenants.
+  const j = normalize(BARE_SITE, bare(), null, null);
+  assert.equal(j.title, "", "an empty title signals the caller to drop the role");
+  assert.equal(j.ats, "workday");
+  assert.ok(j.id.includes("/job/1"), "the rest of the record is still built");
+});
+
+test("normalize still trims a title that is present", () => {
+  assert.equal(normalize(BARE_SITE, bare({ title: "  Staff Engineer " }), null, null).title, "Staff Engineer");
+});
+
+test("a title keyword filter does not throw on a titleless posting", () => {
+  // preFilter passes p.title straight in; undefined used to reach
+  // text.toLowerCase() and abort the run.
+  const match = locationMatcher(["engineer"]);
+  assert.equal(match(undefined), false);
+  assert.equal(match(null), false);
+  assert.equal(match(""), false);
+  assert.equal(match("Staff Engineer"), true);
 });
