@@ -31,6 +31,7 @@ ACTORS = [  # id, name, short label
     ("nz9YdGHKA5CXd75G1", "ashby-jobs-api", "Ashby Jobs API"),
     ("tgNRAa0VOc2cnjv09", "google-ads-transparency-scraper", "Google Ads Transparency"),
     ("x5Eo09vY2rNEEYfpJ", "google-trends-scraper", "Google Trends"),
+    ("k42wX93KWKBQcx2TY", "google-flights-scraper", "Google Flights"),
 ]
 
 

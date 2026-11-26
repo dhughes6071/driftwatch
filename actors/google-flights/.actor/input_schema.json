@@ -1,0 +1,237 @@
+{
+  "title": "Google Flights Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "origin": {
+      "title": "From",
+      "type": "string",
+      "editor": "textfield",
+      "description": "3-letter airport or city code, e.g. JFK, LHR, or NYC for all New York airports.",
+      "prefill": "JFK"
+    },
+    "destination": {
+      "title": "To",
+      "type": "string",
+      "editor": "textfield",
+      "description": "3-letter airport or city code, e.g. LAX, CDG, or LON for all London airports.",
+      "prefill": "LAX"
+    },
+    "departureDate": {
+      "title": "Departure date",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "YYYY-MM-DD. Airlines load schedules about 11 months ahead.",
+      "prefill": "2027-01-15"
+    },
+    "returnDate": {
+      "title": "Return date (optional)",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Leave empty for one-way. For round trips, prices are the round-trip total and each row is an outbound option."
+    },
+    "routes": {
+      "title": "More routes (optional)",
+      "type": "array",
+      "editor": "json",
+      "description": "Several searches in one run, as a list of {\"origin\", \"destination\", \"departureDate\", \"returnDate\"}. The fields above can stay empty.",
+      "default": []
+    },
+    "adults": {
+      "title": "Adults",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "default": 1,
+      "description": "Passengers aged 12+. Prices are the total for all passengers."
+    },
+    "children": {
+      "title": "Children (2–11)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "description": "Children aged 2 to 11."
+    },
+    "infantsInSeat": {
+      "title": "Infants in seat",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "description": "Under 2, with their own seat."
+    },
+    "infantsOnLap": {
+      "title": "Infants on lap",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "description": "Under 2, on an adult's lap."
+    },
+    "cabinClass": {
+      "title": "Cabin",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "economy",
+        "premium_economy",
+        "business",
+        "first"
+      ],
+      "enumTitles": [
+        "Economy",
+        "Premium economy",
+        "Business",
+        "First"
+      ],
+      "default": "economy",
+      "description": "Cabin class."
+    },
+    "maxStops": {
+      "title": "Stops",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "0",
+        "1",
+        "2"
+      ],
+      "enumTitles": [
+        "Any number",
+        "Nonstop only",
+        "1 stop or fewer",
+        "2 stops or fewer"
+      ],
+      "default": "any",
+      "description": "Maximum stops."
+    },
+    "airlines": {
+      "title": "Only these airlines",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "2-letter airline codes to keep, e.g. DL, UA, BA."
+    },
+    "excludeAirlines": {
+      "title": "Exclude airlines",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "2-letter airline codes to drop, e.g. NK."
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "integer",
+      "minimum": 0,
+      "description": "Drop flights above this price, in the chosen currency."
+    },
+    "maxDurationMinutes": {
+      "title": "Maximum duration (minutes)",
+      "type": "integer",
+      "minimum": 1,
+      "description": "Drop itineraries longer than this, e.g. 720 for 12 hours."
+    },
+    "departureTimeFrom": {
+      "title": "Depart after",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Local time, e.g. 06:00."
+    },
+    "departureTimeTo": {
+      "title": "Depart before",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Local time, e.g. 12:00."
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "best",
+        "price",
+        "duration",
+        "departure"
+      ],
+      "enumTitles": [
+        "Google's best",
+        "Cheapest",
+        "Shortest",
+        "Earliest departure"
+      ],
+      "default": "best",
+      "description": "Order of rows within each search."
+    },
+    "maxResultsPerSearch": {
+      "title": "Flights per search",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 50,
+      "description": "Google lists up to about 100 options per search."
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "editor": "textfield",
+      "default": "USD",
+      "description": "ISO code: USD, EUR, GBP, SGD…"
+    },
+    "market": {
+      "title": "Market",
+      "type": "string",
+      "editor": "textfield",
+      "default": "US",
+      "description": "2-letter country of sale. Fares can differ by market."
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "editor": "textfield",
+      "default": "en",
+      "description": "Language for airport and airline names, e.g. en, de, es."
+    },
+    "includePriceInsights": {
+      "title": "Price insights",
+      "type": "boolean",
+      "default": true,
+      "description": "Adds Google's verdict (low / typical / high) and the typical price range to every row."
+    },
+    "includePriceHistory": {
+      "title": "Price history",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds Google's 60-day price history to the first row of each search."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "US"
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "US"
+      },
+      "description": "Google Flights answers residential IPs. The default US residential proxy is included in the price."
+    }
+  }
+}

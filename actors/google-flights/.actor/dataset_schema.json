@@ -1,0 +1,77 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Flights",
+      "transformation": {
+        "fields": [
+          "origin",
+          "destination",
+          "departureDate",
+          "returnDate",
+          "price",
+          "currency",
+          "priceLevel",
+          "airline",
+          "flightNumbers",
+          "stops",
+          "departAt",
+          "arriveAt",
+          "duration",
+          "co2Kg"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "origin": {
+            "label": "From"
+          },
+          "destination": {
+            "label": "To"
+          },
+          "departureDate": {
+            "label": "Date"
+          },
+          "returnDate": {
+            "label": "Return"
+          },
+          "price": {
+            "label": "Price",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency"
+          },
+          "priceLevel": {
+            "label": "Price level"
+          },
+          "airline": {
+            "label": "Airline"
+          },
+          "flightNumbers": {
+            "label": "Flights",
+            "format": "array"
+          },
+          "stops": {
+            "label": "Stops",
+            "format": "number"
+          },
+          "departAt": {
+            "label": "Departs"
+          },
+          "arriveAt": {
+            "label": "Arrives"
+          },
+          "duration": {
+            "label": "Duration"
+          },
+          "co2Kg": {
+            "label": "CO₂ kg",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}

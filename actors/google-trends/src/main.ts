@@ -68,9 +68,10 @@ async function run(input: Input) {
       }
     }
     if (n <= 0) return 0;
+    // Reserve before awaiting: parallel searches call this at the same moment (a cap of 3 once let 6 through).
+    delivered += n;
     const res = await Actor.pushData(items.slice(0, n), event);
     if (res?.eventChargeLimitReached) budgetReached = true;
-    delivered += n;
     return n;
   }
 
