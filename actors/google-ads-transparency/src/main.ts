@@ -15,6 +15,7 @@ import {
   parseSuggestions, regionCode, regionId, suggestionsRequest, type Ad, type AdvertiserHit, type CreativeFilters,
 } from "./gat.ts";
 import { classify, dateWindow, type Target } from "./input.ts";
+import { parseAdText, type AdText } from "./adtext.ts";
 import { MONITOR_STORE, SeenAds, monitorKey, type MonitorState } from "./monitor.ts";
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/google-ads-transparency-scraper";
@@ -31,6 +32,7 @@ interface Input {
   maxAdvertisersPerName?: number;
   maxResults?: number;
   includeDetails?: boolean;
+  includeAdText?: boolean;
   onlyNewAds?: boolean;
   monitorName?: string;
   proxyConfiguration?: Record<string, unknown>;
@@ -63,6 +65,7 @@ async function run(input: Input) {
   const perName = Math.max(1, Math.min(10, input.maxAdvertisersPerName ?? 3));
   const maxResults = Math.max(1, input.maxResults ?? 1000);
   const includeDetails = !!input.includeDetails && resultType === "ads";
+  const includeAdText = !!input.includeAdText && resultType === "ads";
   const regionLabel = region ? regionCode(region) : null;
   const base: CreativeFilters = { region, platform, format, from, to };
 
@@ -152,6 +155,27 @@ async function run(input: Input) {
     return out;
   }
 
+  /** The words of each ad that has a preview script (ads Google stores only as an image have none). */
+  async function adTexts(ads: Ad[]): Promise<Map<string, AdText>> {
+    const out = new Map<string, AdText>();
+    const queue = ads.filter((a) => a.previewUrl);
+    const workers = Array.from({ length: Math.min(DETAIL_WORKERS, queue.length) }, () => newClient());
+    await Promise.all(
+      workers.map(async (c) => {
+        for (let ad = queue.shift(); ad; ad = queue.shift()) {
+          if (outOfTime()) return;
+          try {
+            const t = parseAdText(await c.getText(ad.previewUrl!));
+            if (t) out.set(ad.creativeId, t);
+          } catch (err) {
+            log.warning(`Ad text for ${ad.creativeId} unavailable: ${err instanceof Error ? err.message : err}`);
+          }
+        }
+      }),
+    );
+    return out;
+  }
+
   /** Page through one advertiser's (or domain's) ads. */
   async function collectAds(filters: CreativeFilters, label: Record<string, unknown>) {
     let token: string | undefined;
@@ -164,12 +188,19 @@ async function run(input: Input) {
       let fresh = page.ads.filter((a) => !runSeen.has(a.creativeId) && !seen?.has(a.creativeId));
       fresh = fresh.slice(0, perAdvertiser - got);
       const det = includeDetails && fresh.length ? await details(fresh) : null;
+      const txt = includeAdText && fresh.length ? await adTexts(fresh) : null;
       const rows = fresh.map((a) => ({
         ...label,
         ...a,
         regionFilter: regionLabel ?? "anywhere",
         platformFilter: platformName,
         ...(det ? (det.get(a.creativeId) ?? { variationCount: null, variationPreviewUrls: [], shownIn: [], paidBy: null }) : {}),
+        ...(txt
+          ? (() => {
+              const t = txt.get(a.creativeId);
+              return { adHeadline: t?.headline ?? null, adDescription: t?.description ?? null, adDisplayUrl: t?.displayUrl ?? null, adExtras: t?.extras ?? [], googleReviewSummary: t?.googleReviewSummary ?? null };
+            })()
+          : {}),
         scrapedAt: now(),
       }));
       const accepted = await push(rows, "ad");
@@ -177,6 +208,13 @@ async function run(input: Input) {
         const withDetails = rows.slice(0, accepted).filter((r) => det.has(r.creativeId)).length;
         if (withDetails) {
           const c = await Actor.charge({ eventName: "ad-details", count: withDetails });
+          if (c?.eventChargeLimitReached) budgetReached = true;
+        }
+      }
+      if (txt && accepted) {
+        const withText = rows.slice(0, accepted).filter((r) => txt.has(r.creativeId)).length;
+        if (withText) {
+          const c = await Actor.charge({ eventName: "ad-text", count: withText });
           if (c?.eventChargeLimitReached) budgetReached = true;
         }
       }

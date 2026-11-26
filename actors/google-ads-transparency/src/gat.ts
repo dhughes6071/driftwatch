@@ -14,6 +14,7 @@
  * and backs off; it never tries to solve the challenge.
  */
 import https from "node:https";
+import zlib from "node:zlib";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import regions from "./regions.json" with { type: "json" };
 
@@ -89,6 +90,27 @@ const realPost: Post = (path, body, agent, timeoutMs) =>
     req.end(body);
   });
 
+/** GET with compression (ad preview scripts are ~400 KB raw, ~80 KB compressed). */
+const realGet = (url: string, agent: https.Agent | undefined, timeoutMs: number) =>
+  new Promise<{ status: number; body: string }>((resolve, reject) => {
+    const req = https.get(url, { agent, timeout: timeoutMs, headers: { "user-agent": UA, "accept-language": "en-US,en;q=0.9", "accept-encoding": "gzip" } }, (res) => {
+      const chunks: Buffer[] = [];
+      res.on("data", (c: Buffer) => chunks.push(c));
+      res.on("error", reject);
+      res.on("end", () => {
+        try {
+          const raw = Buffer.concat(chunks);
+          const body = String(res.headers["content-encoding"] ?? "").includes("gzip") ? zlib.gunzipSync(raw) : raw;
+          resolve({ status: res.statusCode ?? 0, body: body.toString("utf8") });
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+    req.on("timeout", () => req.destroy(new Error(`timed out after ${timeoutMs} ms`)));
+    req.on("error", reject);
+  });
+
 export class GatClient {
   private sessionNo = 0;
   private agent: https.Agent | undefined;
@@ -123,6 +145,25 @@ export class GatClient {
     this.sessionNo++;
     this.rotations++;
     this.agentReady = false;
+  }
+
+  /** GET a page (an ad preview), switching IP when Google refuses (it answers 429 after a few per IP). */
+  async getText(url: string, get = realGet): Promise<string> {
+    let lastErr = "";
+    for (let attempt = 1; attempt <= this.o.maxAttempts; attempt++) {
+      await this.ensureAgent();
+      this.requests++;
+      try {
+        const r = await get(url, this.agent, this.o.timeoutMs);
+        if (r.status === 200) return r.body;
+        lastErr = `HTTP ${r.status}`;
+      } catch (err) {
+        lastErr = err instanceof Error ? err.message : String(err);
+      }
+      this.rotate();
+      await this.o.sleep(Math.min(10_000, 400 * 2 ** (attempt - 1)));
+    }
+    throw new Blocked(`ad preview failed after ${this.o.maxAttempts} attempts: ${lastErr}`);
   }
 
   async rpc<T = any>(path: string, req: unknown): Promise<T> {

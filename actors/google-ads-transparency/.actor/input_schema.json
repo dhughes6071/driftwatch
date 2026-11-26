@@ -119,6 +119,12 @@
       "default": false,
       "description": "One extra request per ad adds every variation of the ad (A/B versions), every country it ran in with its last date there, and who paid for it. Charged as an extra event."
     },
+    "includeAdText": {
+      "title": "Add ad text",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds the words of each ad that Google keeps as text: headline, description, display URL and extras such as sitelinks. Many text ads are stored by Google only as an image; those come back without words. Charged as an extra event, only for ads where text was found."
+    },
     "onlyNewAds": {
       "title": "Only ads new since this search last ran",
       "type": "boolean",

@@ -75,6 +75,8 @@ Zapier or Make from the task's **Integrations** tab.
   verified status and whether it is advertising now.
 - **Ad details on request:** every A/B variation, every country the ad ran in with its last
   date there, and who paid for it.
+- **Ad text on request:** the headline, description, display URL and sitelinks of ads Google
+  keeps as text, ready for copy research.
 - **No duplicates.** Each ad is returned once per run, even if two queries reach it.
 - **Pay only for results.** Proxy and compute costs are included in the price.
 
@@ -84,6 +86,7 @@ Zapier or Make from the task's **Integrations** tab.
 |---|---|
 | Ad | **$1.00 per 1,000 ads** |
 | Ad details (only with "Add ad details") | **+$1.00 per 1,000 ads** |
+| Ad text (only with "Add ad text", only ads where text was found) | **+$2.00 per 1,000 ads** |
 | Advertiser row (advertiser mode) | **$2.00 per 1,000 advertisers** |
 
 Plus Apify's standard run-start fee. Paid Apify plans get store discounts. **Maximum results** is
@@ -104,6 +107,7 @@ Actor stops cleanly and keeps everything delivered so far.
 | `maxAdvertisersPerName` | How many matching advertiser accounts to use for a brand name (default 3). |
 | `maxResults` | Hard cap on rows for the whole run: your cost control. |
 | `includeDetails` | Adds variations, countries and payer (one extra request per ad). |
+| `includeAdText` | Adds the ad's words where Google keeps them as text (one extra request per ad that has a preview). |
 | `onlyNewAds` / `monitorName` | Only ads this search hasn't delivered before. |
 
 ## Output
@@ -122,6 +126,9 @@ Actor stops cleanly and keeps everything delivered so far.
 | `variationCount` / `variationPreviewUrls` | With details: every version of the ad |
 | `shownIn` | With details: each country it ran in, with its last date there |
 | `paidBy` | With details: who paid for the ad |
+| `adHeadline` / `adDescription` / `adDisplayUrl` | With ad text: the ad's words |
+| `adExtras` | With ad text: sitelinks and other extra lines |
+| `googleReviewSummary` | With ad text: Google's own AI summary of reviews, when the ad shows one |
 
 In advertiser mode each row has `advertiserName`, `advertiserCountry`, `verified`, `adCountMin` /
 `adCountMax`, `runsAdsNow`, `latestAdShown` and `advertiserUrl`.
@@ -175,5 +182,8 @@ Make a table with dates and links."*
 - Google reports ad counts as ranges (for example 8,000–9,000); the Actor passes them on as
   `adCountMin` / `adCountMax`.
 - Text and video ads have no single image; use `previewUrl` or `adUrl` to see them.
+- Google stores many text ads only as an image (`imageUrl`). Ad text can't be read from those,
+  so in our tests about 1 in 5 text ads came back with words. You're only charged for ads
+  where text was found.
 - Google limits how often one IP can ask. The Actor spreads requests over Apify's residential
   proxies (included in the price) and slows down when Google pushes back.
