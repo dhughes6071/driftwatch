@@ -1,0 +1,120 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Ads",
+      "transformation": {
+        "fields": [
+          "advertiserName",
+          "format",
+          "firstShown",
+          "lastShown",
+          "daysShown",
+          "domain",
+          "imageUrl",
+          "adUrl",
+          "advertiserId",
+          "creativeId",
+          "query"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "advertiserName": {
+            "label": "Advertiser"
+          },
+          "format": {
+            "label": "Format"
+          },
+          "firstShown": {
+            "label": "First shown",
+            "format": "date"
+          },
+          "lastShown": {
+            "label": "Last shown",
+            "format": "date"
+          },
+          "daysShown": {
+            "label": "Days shown",
+            "format": "number"
+          },
+          "domain": {
+            "label": "Website"
+          },
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          },
+          "adUrl": {
+            "label": "Ad page",
+            "format": "link"
+          },
+          "advertiserId": {
+            "label": "Advertiser id"
+          },
+          "creativeId": {
+            "label": "Ad id"
+          },
+          "query": {
+            "label": "Query"
+          }
+        }
+      }
+    },
+    "advertisers": {
+      "title": "Advertisers",
+      "transformation": {
+        "fields": [
+          "advertiserName",
+          "advertiserCountry",
+          "verified",
+          "adCountMin",
+          "adCountMax",
+          "runsAdsNow",
+          "latestAdShown",
+          "advertiserUrl",
+          "query"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "advertiserName": {
+            "label": "Advertiser"
+          },
+          "advertiserCountry": {
+            "label": "Country"
+          },
+          "verified": {
+            "label": "Verified",
+            "format": "boolean"
+          },
+          "adCountMin": {
+            "label": "Ads (min)",
+            "format": "number"
+          },
+          "adCountMax": {
+            "label": "Ads (max)",
+            "format": "number"
+          },
+          "runsAdsNow": {
+            "label": "Has ads",
+            "format": "boolean"
+          },
+          "latestAdShown": {
+            "label": "Latest ad shown",
+            "format": "date"
+          },
+          "advertiserUrl": {
+            "label": "Advertiser page",
+            "format": "link"
+          },
+          "query": {
+            "label": "Query"
+          }
+        }
+      }
+    }
+  }
+}

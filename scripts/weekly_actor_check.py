@@ -28,6 +28,7 @@ ACTORS = [
     "00TIlJfSotxmi4Jzb",                          # shopify-store-leads
     "OR5uVFwIHBPyHrBWH",                          # us-hospital-jobs
     "nz9YdGHKA5CXd75G1",                          # ashby-jobs-api
+    "tgNRAa0VOc2cnjv09",                          # google-ads-transparency-scraper
 ]
 
 

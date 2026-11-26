@@ -1,0 +1,153 @@
+{
+  "title": "Google Ads Transparency Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Brands, websites or advertisers",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One per line. A brand name (\"Nike\", \"HelloFresh\"), a website (\"nike.com\"), an advertiser id (\"AR16735076323512287233\") or any Ads Transparency Center link. A brand name is matched to Google's advertiser accounts; a website returns every ad that points to it.",
+      "prefill": [
+        "nike.com"
+      ]
+    },
+    "region": {
+      "title": "Country",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only ads shown in this country: a two-letter code (US, GB, DE, IN…) or a country name. Leave empty for every country.",
+      "prefill": "US"
+    },
+    "platform": {
+      "title": "Google platform",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "ALL",
+        "SEARCH",
+        "YOUTUBE",
+        "SHOPPING",
+        "MAPS",
+        "PLAY"
+      ],
+      "enumTitles": [
+        "All platforms",
+        "Google Search",
+        "YouTube",
+        "Google Shopping",
+        "Google Maps",
+        "Google Play"
+      ],
+      "default": "ALL",
+      "description": "Only ads shown on this Google surface."
+    },
+    "adFormat": {
+      "title": "Ad format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "ALL",
+        "TEXT",
+        "IMAGE",
+        "VIDEO"
+      ],
+      "enumTitles": [
+        "All formats",
+        "Text",
+        "Image",
+        "Video"
+      ],
+      "default": "ALL",
+      "description": "Only ads of this format."
+    },
+    "shownFrom": {
+      "title": "Shown from",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only ads shown on or after this date, as YYYY-MM-DD. Google keeps about the last 12 months."
+    },
+    "shownUntil": {
+      "title": "Shown until",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only ads shown on or before this date, as YYYY-MM-DD."
+    },
+    "resultType": {
+      "title": "What to return",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "ads",
+        "advertisers"
+      ],
+      "enumTitles": [
+        "Ads (one row per ad)",
+        "Advertisers (one row per advertiser, with ad counts)"
+      ],
+      "default": "ads",
+      "description": "\"Advertisers\" is a cheap check of who runs Google Ads and roughly how many: one row per advertiser instead of one per ad."
+    },
+    "maxAdsPerAdvertiser": {
+      "title": "Maximum ads per advertiser or website",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 20,
+      "description": "Newest ads come first."
+    },
+    "maxAdvertisersPerName": {
+      "title": "Advertisers per brand name",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3,
+      "description": "A brand name can match several advertiser accounts (Nike, Inc., Nike Retail BV…). How many of the best matches to scrape."
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 1000,
+      "description": "Hard cap on rows for the whole run. This is your main cost control: you pay per row returned."
+    },
+    "includeDetails": {
+      "title": "Add ad details",
+      "type": "boolean",
+      "default": false,
+      "description": "One extra request per ad adds every variation of the ad (A/B versions), every country it ran in with its last date there, and who paid for it. Charged as an extra event."
+    },
+    "onlyNewAds": {
+      "title": "Only ads new since this search last ran",
+      "type": "boolean",
+      "default": false,
+      "description": "For scheduled runs: skip ads this same search already delivered, so you never pay twice. The Actor remembers each search in a key-value store named <code>google-ads-transparency-monitor</code> in your account; changing any setting starts a new history."
+    },
+    "monitorName": {
+      "title": "Search name (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only needed to keep two identical searches separate, e.g. one per client."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "description": "Google limits how many requests one IP can make. The default residential proxy is included in the price."
+    }
+  }
+}
