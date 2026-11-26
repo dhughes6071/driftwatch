@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google Trends output",
+  "description": "One row per search (or per trending search) in the default dataset, plus a SUMMARY record.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "Every search delivered, with interest over time, by region and related searches.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Rows delivered and why the run stopped.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

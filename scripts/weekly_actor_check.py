@@ -29,6 +29,7 @@ ACTORS = [
     "OR5uVFwIHBPyHrBWH",                          # us-hospital-jobs
     "nz9YdGHKA5CXd75G1",                          # ashby-jobs-api
     "tgNRAa0VOc2cnjv09",                          # google-ads-transparency-scraper
+    "x5Eo09vY2rNEEYfpJ",                          # google-trends-scraper
 ]
 
 

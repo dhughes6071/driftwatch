@@ -1,0 +1,93 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Searches",
+      "transformation": {
+        "fields": [
+          "searchTerms",
+          "geo",
+          "timeRange",
+          "averageInterest",
+          "latestInterest",
+          "peak",
+          "exploreUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "searchTerms": {
+            "label": "Search"
+          },
+          "geo": {
+            "label": "Where"
+          },
+          "timeRange": {
+            "label": "Time range"
+          },
+          "averageInterest": {
+            "label": "Average interest",
+            "format": "object"
+          },
+          "latestInterest": {
+            "label": "Latest interest",
+            "format": "object"
+          },
+          "peak": {
+            "label": "Peak",
+            "format": "object"
+          },
+          "exploreUrl": {
+            "label": "Google Trends page",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "trending": {
+      "title": "Trending now",
+      "transformation": {
+        "fields": [
+          "country",
+          "rank",
+          "title",
+          "approxTraffic",
+          "startedAt",
+          "picture",
+          "news"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "country": {
+            "label": "Country"
+          },
+          "rank": {
+            "label": "Rank",
+            "format": "number"
+          },
+          "title": {
+            "label": "Trending search"
+          },
+          "approxTraffic": {
+            "label": "Searches"
+          },
+          "startedAt": {
+            "label": "Started",
+            "format": "date"
+          },
+          "picture": {
+            "label": "Image",
+            "format": "image"
+          },
+          "news": {
+            "label": "News",
+            "format": "array"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "title": "Google Trends Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to get",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "explore",
+        "trendingNow"
+      ],
+      "enumTitles": [
+        "Explore: interest over time, by region, related searches",
+        "Trending now: today's trending searches"
+      ],
+      "default": "explore",
+      "description": "Explore works like trends.google.com/explore. Trending now returns the searches trending right now in each country you pick."
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One search per line. Put up to 5 terms on one line, separated by commas, to compare them (\"air fryer, instant pot\"), exactly like Google Trends.",
+      "prefill": [
+        "air fryer",
+        "air fryer, instant pot"
+      ]
+    },
+    "geo": {
+      "title": "Country or region",
+      "type": "string",
+      "editor": "textfield",
+      "description": "A country code (US, GB, DE…), a US state or region code (US-CA), or a country name. Leave empty for worldwide.",
+      "prefill": "US"
+    },
+    "timeRange": {
+      "title": "Time range",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "now 1-H",
+        "now 4-H",
+        "now 1-d",
+        "now 7-d",
+        "today 1-m",
+        "today 3-m",
+        "today 12-m",
+        "today 5-y",
+        "all"
+      ],
+      "enumTitles": [
+        "Past hour",
+        "Past 4 hours",
+        "Past day",
+        "Past 7 days",
+        "Past 30 days",
+        "Past 90 days",
+        "Past 12 months",
+        "Past 5 years",
+        "2004 to present"
+      ],
+      "default": "today 12-m",
+      "description": "The period to look at, as on Google Trends."
+    },
+    "customTimeRange": {
+      "title": "Custom time range (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Overrides the time range: two dates as \"2025-01-01 2025-06-30\"."
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "0",
+        "3",
+        "47",
+        "44",
+        "22",
+        "12",
+        "5",
+        "7",
+        "71",
+        "8",
+        "45",
+        "65",
+        "11",
+        "13",
+        "958",
+        "19",
+        "16",
+        "299",
+        "14",
+        "66",
+        "29",
+        "533",
+        "174",
+        "18",
+        "20",
+        "67"
+      ],
+      "enumTitles": [
+        "All categories",
+        "Arts & Entertainment",
+        "Autos & Vehicles",
+        "Beauty & Fitness",
+        "Books & Literature",
+        "Business & Industrial",
+        "Computers & Electronics",
+        "Finance",
+        "Food & Drink",
+        "Games",
+        "Health",
+        "Hobbies & Leisure",
+        "Home & Garden",
+        "Internet & Telecom",
+        "Jobs & Education",
+        "Law & Government",
+        "News",
+        "Online Communities",
+        "People & Society",
+        "Pets & Animals",
+        "Real Estate",
+        "Reference",
+        "Science",
+        "Shopping",
+        "Sports",
+        "Travel"
+      ],
+      "default": "0",
+      "description": "Narrow an ambiguous term to one topic (e.g. \"jaguar\" in Autos & Vehicles)."
+    },
+    "property": {
+      "title": "Google search type",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "",
+        "images",
+        "news",
+        "froogle",
+        "youtube"
+      ],
+      "enumTitles": [
+        "Web search",
+        "Image search",
+        "News search",
+        "Google Shopping",
+        "YouTube search"
+      ],
+      "default": "",
+      "description": "Which Google search to measure: web, images, news, Shopping or YouTube."
+    },
+    "includeRegions": {
+      "title": "Interest by region",
+      "type": "boolean",
+      "default": true,
+      "description": "Adds interest by state or country, highest first."
+    },
+    "includeRelated": {
+      "title": "Related queries and topics",
+      "type": "boolean",
+      "default": true,
+      "description": "Adds Google's top and rising related queries (and topics, where Google shows them) for each term."
+    },
+    "trendingCountries": {
+      "title": "Countries for trending now",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Country codes for trending-now mode, e.g. US, GB, IN.",
+      "prefill": [
+        "US"
+      ]
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1000,
+      "description": "Hard cap on rows for the run: your cost control. Each search (or trending search) is one row."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "description": "Google limits requests per IP. The default residential proxy is included in the price."
+    }
+  }
+}
