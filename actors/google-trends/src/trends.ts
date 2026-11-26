@@ -309,3 +309,80 @@ export function parseSearchLine(line: string): string[] {
   if (terms.length > 5) throw new Error(`"${line}" compares ${terms.length} terms; Google Trends compares at most 5.`);
   return terms;
 }
+
+// ---------------------------------------------------------------- trending now (full list)
+
+/**
+ * The Trending Now page (trends.google.com/trending) embeds its whole list in
+ * AF_initDataCallback({key: 'ds:0', data: [null, [item, …]]}). Item fields,
+ * mapped Nov 2026: [0] title, [2] geo, [3] [started unix s], [4] [ended unix s]
+ * or null while active, [6] search volume, [8] growth %, [9] related searches,
+ * [10] category ids, [12] normalized title. The RSS feed only carries the top 10.
+ */
+export const TRENDING_CATEGORIES: Record<number, string> = {
+  1: "Autos and Vehicles", 2: "Beauty and Fashion", 3: "Business and Finance", 4: "Entertainment", 5: "Food and Drink",
+  6: "Games", 7: "Health", 8: "Hobbies and Leisure", 9: "Jobs and Education", 10: "Law and Government", 11: "Other",
+  13: "Pets and Animals", 14: "Politics", 15: "Science", 16: "Shopping", 17: "Sports", 18: "Technology",
+  19: "Travel and Transportation", 20: "Climate",
+};
+export const TRENDING_HOURS = [4, 24, 48, 168] as const;
+
+export const trendingPageUrl = (geo: string, hours: number) =>
+  `${ORIGIN}/trending?geo=${encodeURIComponent(geo || "US")}&hours=${hours}&hl=en-US`;
+
+export function embeddedData(html: string, key: string): any | null {
+  for (const m of html.matchAll(/AF_initDataCallback\(\{key: '([^']+)'[\s\S]*?data:([\s\S]*?), sideChannel: \{\}\}\);/g)) {
+    if (m[1] !== key) continue;
+    try {
+      return JSON.parse(m[2]);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+export interface TrendingItem {
+  title: string;
+  searchVolume: number | null;
+  approxTraffic: string;
+  volumeGrowthPercent: number | null;
+  startedAt: string | null;
+  endedAt: string | null;
+  active: boolean;
+  relatedSearches: string[];
+  categories: string[];
+  categoryIds: number[];
+}
+
+/** "1M+", "200K+", "500+" as Google labels volumes. */
+export function volumeLabel(n: number | null): string {
+  if (n == null) return "";
+  if (n >= 1e6) return `${n / 1e6}M+`.replace(".0M", "M");
+  if (n >= 1e3) return `${n / 1e3}K+`;
+  return `${n}+`;
+}
+
+export function parseTrendingPage(html: string): TrendingItem[] | null {
+  const ds = embeddedData(html, "ds:0");
+  if (!Array.isArray(ds?.[1])) return null;
+  return (ds[1] as any[])
+    .filter((it) => Array.isArray(it) && typeof it[0] === "string")
+    .map((it) => {
+      const vol = typeof it[6] === "number" ? it[6] : null;
+      const ids: number[] = Array.isArray(it[10]) ? it[10].filter((x: any) => typeof x === "number") : [];
+      const ts = (x: any) => (Array.isArray(x) && typeof x[0] === "number" ? new Date(x[0] * 1000).toISOString() : null);
+      return {
+        title: it[0],
+        searchVolume: vol,
+        approxTraffic: volumeLabel(vol),
+        volumeGrowthPercent: typeof it[8] === "number" ? it[8] : null,
+        startedAt: ts(it[3]),
+        endedAt: ts(it[4]),
+        active: !ts(it[4]),
+        relatedSearches: Array.isArray(it[9]) ? it[9].filter((x: any) => typeof x === "string") : [],
+        categories: ids.map((i) => TRENDING_CATEGORIES[i]).filter(Boolean),
+        categoryIds: ids,
+      };
+    });
+}

@@ -3,7 +3,8 @@
 Get **Google Trends data for any keyword**, the same numbers you see on
 [trends.google.com](https://trends.google.com/trends/explore), as clean JSON, CSV or Excel:
 interest over time, interest by state or country, top and rising related searches, and
-comparisons of up to 5 keywords. Or get **today's trending searches** in any country. Any time
+comparisons of up to 5 keywords. Or get **every trending search** in any country (hundreds, not
+just the top 10), with search volume, growth and category. Any time
 range, category or Google search type (web, YouTube, Shopping, News, Images). No coding.
 
 *Built and maintained by CMM Research.* Need a custom feed? Email us at
@@ -57,7 +58,8 @@ Values are Google's 0–100 scale: 100 is the peak for the terms, place and time
 3. Optionally narrow by category (to tell "jaguar" the car from the animal) or search type.
 4. Click **Start**. Each line becomes one row.
 
-For **trending searches**, set *What to get* to **Trending now** and list country codes.
+For **trending searches**, set *What to get* to **Trending now**, list country codes, and pick a
+window (past 4 hours, 24 hours, 48 hours or 7 days) and, if you like, categories.
 
 ## Why this one
 
@@ -68,6 +70,9 @@ For **trending searches**, set *What to get* to **Trending now** and list countr
   25 categories, and web, YouTube, Shopping, News or Image search.
 - **Reliable at volume.** Requests are spread over Apify's residential proxies (included in
   the price) and paced to stay under Google's limits.
+- **The full Trending Now list:** every trending search Google shows for a country (555 for the
+  US in one day of testing), not just the 10 in its RSS feed, with volume, growth, related
+  searches and category.
 - **A third of the price** of the most popular Google Trends Actor, with no extra per-run fee.
 
 ## Pricing
@@ -94,6 +99,9 @@ the Actor stops cleanly and keeps everything delivered so far.
 | `property` | Empty for web search, or `youtube`, `froogle` (Shopping), `news`, `images`. |
 | `includeRegions` / `includeRelated` | Turn the region breakdown or related searches off to save time. |
 | `trendingCountries` | Country codes for trending-now mode. |
+| `trendingHours` | `4`, `24` (default), `48` or `168` hours. |
+| `trendingCategories` | Only these categories, e.g. `Sports`, `Technology`, `Shopping`. |
+| `onlyActiveTrends` / `maxTrendsPerCountry` | Skip ended trends; cap per country (default 100). |
 | `maxResults` | Hard cap on rows: your cost control. |
 
 ## Output
@@ -110,8 +118,10 @@ the Actor stops cleanly and keeps everything delivered so far.
 | `relatedTopics` | Per term, when Google shows them |
 | `exploreUrl` | The same chart on Google Trends |
 
-Trending-now rows have `country`, `rank`, `title`, `approxTraffic` (e.g. `200+`),
-`approxTrafficNumber`, `startedAt`, `picture` and `news` (title, url, source).
+Trending-now rows have `country`, `window`, `rank`, `title`, `searchVolume` and `approxTraffic`
+(e.g. `200K+`), `volumeGrowthPercent`, `active` (still rising), `startedAt`, `endedAt`,
+`relatedSearches`, `categories`, `exploreUrl`, and for the top stories `picture` and `news`
+(title, url, source).
 
 ## Examples
 
@@ -128,6 +138,11 @@ Trending-now rows have `country`, `rank`, `title`, `approxTraffic` (e.g. `200+`)
 **Trending searches in the US, UK and India right now**
 ```json
 { "mode": "trendingNow", "trendingCountries": ["US", "GB", "IN"] }
+```
+
+**This week's rising sports and tech trends in the US**
+```json
+{ "mode": "trendingNow", "trendingCountries": ["US"], "trendingHours": "168", "trendingCategories": ["Sports", "Technology"], "onlyActiveTrends": true }
 ```
 
 ## Use it from Claude, Cursor or any AI agent (MCP)
@@ -159,5 +174,6 @@ over 5 years and list the fastest-rising related searches."*
 - Not affiliated with or endorsed by Google. It reads the same public data as trends.google.com.
 - Google Trends numbers are relative (0–100) within each search. Compare terms by putting them
   on the same line, not by comparing separate rows.
-- Trending now returns the list Google publishes for each country (usually the top 10–20).
+- Trending now returns Google's full Trending Now list for each country; news links come from
+  Google's feed and are attached to the trends that appear in it.
 - Very rare terms may have no data; their rows come back with empty values.

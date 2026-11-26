@@ -11,7 +11,7 @@
 import { Actor, log } from "apify";
 import {
   TrendsClient, exploreLink, exploreUrl, geoCode, guarded, parseGeo, parseRelated, parseTimeline, parseTrending, parseWidgets,
-  parseSearchLine, timeRange, trendingUrl, type ExploreQuery, type Related,
+  parseSearchLine, parseTrendingPage, timeRange, trendingPageUrl, trendingUrl, TRENDING_HOURS, type ExploreQuery, type Related,
 } from "./trends.ts";
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/google-trends-scraper";
@@ -27,6 +27,10 @@ interface Input {
   includeRegions?: boolean;
   includeRelated?: boolean;
   trendingCountries?: string[];
+  trendingHours?: number | string;
+  trendingCategories?: string[];
+  onlyActiveTrends?: boolean;
+  maxTrendsPerCountry?: number;
   maxResults?: number;
   proxyConfiguration?: Record<string, unknown>;
 }
@@ -80,16 +84,52 @@ async function run(input: Input) {
 
   if (mode === "trendingNow") {
     const countries = (input.trendingCountries?.length ? input.trendingCountries : ["US"]).map((c) => geoCode(c) || "US");
+    const hours = Number(input.trendingHours ?? 24);
+    if (!(TRENDING_HOURS as readonly number[]).includes(hours)) throw new Error(`Trending window must be one of ${TRENDING_HOURS.join(", ")} hours.`);
+    const wantCats = new Set((input.trendingCategories ?? []).map((c) => String(c).trim().toLowerCase()).filter(Boolean));
+    const catOk = (names: string[], ids: number[]) =>
+      !wantCats.size || names.some((n) => wantCats.has(n.toLowerCase())) || ids.some((i) => wantCats.has(String(i)));
+    const perCountry = Math.max(1, input.maxTrendsPerCountry ?? 100);
     const client = newClient();
     clients.push(client);
     for (const geo of [...new Set(countries)]) {
       if (done()) break;
       try {
-        const trends = parseTrending((await client.fetch(trendingUrl(geo)))!);
-        const rows = trends.map((t, i) => ({ country: geo, rank: i + 1, ...t, scrapedAt: new Date().toISOString() }));
+        // The Trending Now page lists every trend (hundreds); the RSS feed only the top 10, but with news.
+        const page = parseTrendingPage((await client.fetch(trendingPageUrl(geo, hours)))!);
+        let feed: ReturnType<typeof parseTrending> = [];
+        try {
+          feed = parseTrending((await client.fetch(trendingUrl(geo)))!);
+        } catch (err) {
+          log.debug(`News feed for ${geo} unavailable: ${err instanceof Error ? err.message : err}`);
+        }
+        const byTitle = new Map(feed.map((t) => [t.title.toLowerCase(), t]));
+        let items: Record<string, unknown>[];
+        let source: string;
+        if (page && page.length) {
+          source = "trending page";
+          items = page
+            .filter((t) => (!input.onlyActiveTrends || t.active) && catOk(t.categories, t.categoryIds))
+            .map((t) => {
+              const f = byTitle.get(t.title.toLowerCase());
+              return { ...t, approxTrafficNumber: t.searchVolume, picture: f?.picture ?? null, pictureSource: f?.pictureSource ?? null, news: f?.news ?? [] };
+            });
+        } else {
+          source = "news feed";
+          log.warning(`${geo}: the full Trending Now list wasn't available; returning Google's top-10 feed instead.`);
+          items = feed.map((t) => ({ ...t, searchVolume: t.approxTrafficNumber }));
+        }
+        const rows = items.slice(0, perCountry).map((t, i) => ({
+          country: geo,
+          window: `${hours}h`,
+          rank: i + 1,
+          ...t,
+          exploreUrl: `https://trends.google.com/trends/explore?q=${encodeURIComponent(String(t.title))}&geo=${geo}&date=now%207-d&hl=en-US`,
+          scrapedAt: new Date().toISOString(),
+        }));
         const n = await push(rows, "trend");
-        summary.push({ country: geo, delivered: n });
-        log.info(`${geo}: ${n} trending searches.`);
+        summary.push({ country: geo, source, found: items.length, delivered: n });
+        log.info(`${geo}: ${items.length} trending searches in the past ${hours} h (${source}), ${n} delivered.`);
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         log.warning(`Skipped trending searches for ${geo}: ${msg}`);

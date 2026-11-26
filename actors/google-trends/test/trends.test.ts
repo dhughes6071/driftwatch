@@ -90,3 +90,30 @@ test("client takes the cookie from the first refusal, retries on the same IP, th
   const nf = new TrendsClient({ sleep: async () => {}, minGapMs: 0 }, (async () => ({ status: 400, body: "", setCookie: [] })) as any);
   assert.equal(await nf.fetch("https://trends.google.com/y", true), null);
 });
+
+import { gunzipSync } from "node:zlib";
+import { parseTrendingPage, volumeLabel, trendingPageUrl } from "../src/trends.ts";
+
+test("full Trending Now list parses from the real page", () => {
+  const html = gunzipSync(readFileSync(new URL("./fixtures/trending-page-US.html.gz", import.meta.url))).toString("utf8");
+  const t = parseTrendingPage(html)!;
+  assert.equal(t.length, 555);
+  assert.equal(t[0].title, "grocery stores open on thanksgiving");
+  assert.equal(t[0].searchVolume, 1_000_000);
+  assert.equal(t[0].approxTraffic, "1M+");
+  assert.equal(t[0].volumeGrowthPercent, 1000);
+  assert.equal(t[0].active, true);
+  assert.match(t[0].startedAt!, /^2026-11-2/);
+  assert.ok(t[0].relatedSearches.includes("kroger thanksgiving hours"));
+  assert.deepEqual(t[0].categories, ["Hobbies and Leisure"]);
+  const nfl = t.find((x) => x.title === "nfl")!;
+  assert.deepEqual(nfl.categories, ["Sports"]);
+  assert.equal(parseTrendingPage("<html>none</html>"), null);
+});
+
+test("volume labels and page link", () => {
+  assert.equal(volumeLabel(1_000_000), "1M+");
+  assert.equal(volumeLabel(200_000), "200K+");
+  assert.equal(volumeLabel(500), "500+");
+  assert.equal(trendingPageUrl("GB", 48), "https://trends.google.com/trending?geo=GB&hours=48&hl=en-US");
+});

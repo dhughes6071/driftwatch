@@ -53,9 +53,12 @@
           "rank",
           "title",
           "approxTraffic",
+          "volumeGrowthPercent",
+          "active",
           "startedAt",
-          "picture",
-          "news"
+          "categories",
+          "relatedSearches",
+          "exploreUrl"
         ]
       },
       "display": {
@@ -74,17 +77,29 @@
           "approxTraffic": {
             "label": "Searches"
           },
+          "volumeGrowthPercent": {
+            "label": "Growth %",
+            "format": "number"
+          },
+          "active": {
+            "label": "Still rising",
+            "format": "boolean"
+          },
           "startedAt": {
             "label": "Started",
             "format": "date"
           },
-          "picture": {
-            "label": "Image",
-            "format": "image"
-          },
-          "news": {
-            "label": "News",
+          "categories": {
+            "label": "Categories",
             "format": "array"
+          },
+          "relatedSearches": {
+            "label": "Related searches",
+            "format": "array"
+          },
+          "exploreUrl": {
+            "label": "Explore",
+            "format": "link"
           }
         }
       }
