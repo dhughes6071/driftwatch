@@ -12,7 +12,8 @@ QUERIES = ["jobs", "job scraper", "jobs api", "job listings", "greenhouse", "lev
            "google ads", "google ads transparency", "ads transparency", "ad library",
            "google trends", "trends", "trending searches",
            "google flights", "flights", "flight prices",
-           "youtube transcript", "youtube", "transcript", "subtitles"]
+           "youtube transcript", "youtube", "transcript", "subtitles",
+           "google play reviews", "google play", "app store reviews", "app store", "app reviews"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "research", "data", "store_rankings.csv")
 
 today = datetime.date.today().isoformat()

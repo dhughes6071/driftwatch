@@ -33,6 +33,8 @@ ACTORS = [  # id, name, short label
     ("x5Eo09vY2rNEEYfpJ", "google-trends-scraper", "Google Trends"),
     ("k42wX93KWKBQcx2TY", "google-flights-scraper", "Google Flights"),
     ("N2OziuVaWgXTOhffk", "youtube-transcript-scraper", "YouTube Transcripts"),
+    ("dL4PyUG4O2HYUrwGK", "google-play-reviews-scraper", "Google Play Reviews"),
+    ("YFGu5RVfAp98WeejW", "app-store-reviews-scraper", "App Store Reviews"),
 ]
 
 

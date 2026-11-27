@@ -1,0 +1,131 @@
+{
+  "title": "Google Play Reviews Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "apps": {
+      "title": "Apps",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Google Play links or package names, one per line: https://play.google.com/store/apps/details?id=com.spotify.music or com.spotify.music.",
+      "prefill": [
+        "https://play.google.com/store/apps/details?id=com.spotify.music"
+      ]
+    },
+    "language": {
+      "title": "Review language",
+      "type": "string",
+      "editor": "textfield",
+      "default": "en",
+      "description": "Language code of the reviews, e.g. en, es, de, pt-BR. Google Play groups reviews by language, not country."
+    },
+    "countries": {
+      "title": "Country",
+      "type": "array",
+      "editor": "stringList",
+      "default": [
+        "us"
+      ],
+      "description": "2-letter country code for the store (app name and details). Reviews depend on the language above."
+    },
+    "sort": {
+      "title": "Sort",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "relevant",
+        "rating"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Most relevant (Google's order)",
+        "By rating"
+      ],
+      "default": "newest",
+      "description": "Newest first is best with \"Reviews since\" and for monitoring."
+    },
+    "maxReviewsPerApp": {
+      "title": "Maximum reviews per app",
+      "type": "integer",
+      "minimum": 1,
+      "default": 500,
+      "prefill": 200,
+      "description": "Google Play has no upper limit; big apps have millions."
+    },
+    "stars": {
+      "title": "Only these star ratings",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "enumTitles": [
+          "1 star",
+          "2 stars",
+          "3 stars",
+          "4 stars",
+          "5 stars"
+        ]
+      },
+      "default": [],
+      "description": "Leave empty for all. Pick 1 and 2 to collect complaints."
+    },
+    "reviewsSince": {
+      "title": "Reviews since",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Only reviews from this date on (YYYY-MM-DD). With newest-first sorting the run stops as soon as it reaches older reviews."
+    },
+    "keywords": {
+      "title": "Keywords (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "Only reviews that mention any of these words, e.g. crash, refund, ads."
+    },
+    "includeAppDetails": {
+      "title": "Add a row with app details",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds one row per app: rating, rating count, star histogram, installs, price, genre, version and last update. Charged as an app row."
+    },
+    "onlyNewReviews": {
+      "title": "Only reviews new since this search last ran",
+      "type": "boolean",
+      "default": false,
+      "description": "For scheduled runs: skips reviews this same search already delivered, so you never pay twice. The history is kept in your own Apify account."
+    },
+    "monitorName": {
+      "title": "Monitor name (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Keeps separate histories for searches with the same settings."
+    },
+    "maxResults": {
+      "title": "Maximum reviews",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on reviews for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "app-store-reviews-scraper",
+  "title": "App Store Reviews Scraper",
+  "description": "Apple App Store reviews for any iPhone or iPad app: rating, title, text, date, app version and votes, from any country. Filter by stars, date or keyword. Only-new mode for monitoring, optional app details.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "environmentVariables": {
+    "FIXED_STORE": "appStore",
+    "STORE_LISTING": "app-store-reviews-scraper"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

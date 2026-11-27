@@ -1,0 +1,61 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Reviews",
+      "transformation": {
+        "fields": [
+          "appTitle",
+          "country",
+          "rating",
+          "title",
+          "text",
+          "date",
+          "userName",
+          "appVersion",
+          "thumbsUp",
+          "reviewUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appTitle": {
+            "label": "App"
+          },
+          "country": {
+            "label": "Country"
+          },
+          "rating": {
+            "label": "Stars",
+            "format": "number"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "text": {
+            "label": "Review"
+          },
+          "date": {
+            "label": "Date",
+            "format": "date"
+          },
+          "userName": {
+            "label": "Reviewer"
+          },
+          "appVersion": {
+            "label": "Version"
+          },
+          "thumbsUp": {
+            "label": "Votes",
+            "format": "number"
+          },
+          "reviewUrl": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
