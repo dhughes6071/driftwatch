@@ -1,0 +1,64 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Channels",
+      "transformation": {
+        "fields": [
+          "avatarUrl",
+          "name",
+          "handle",
+          "subscribers",
+          "totalViews",
+          "videoCount",
+          "country",
+          "joinedDate",
+          "emails",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "avatarUrl": {
+            "label": "Avatar",
+            "format": "image"
+          },
+          "name": {
+            "label": "Channel"
+          },
+          "handle": {
+            "label": "Handle"
+          },
+          "subscribers": {
+            "label": "Subscribers",
+            "format": "number"
+          },
+          "totalViews": {
+            "label": "Views",
+            "format": "number"
+          },
+          "videoCount": {
+            "label": "Videos",
+            "format": "number"
+          },
+          "country": {
+            "label": "Country"
+          },
+          "joinedDate": {
+            "label": "Joined",
+            "format": "date"
+          },
+          "emails": {
+            "label": "Emails",
+            "format": "array"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

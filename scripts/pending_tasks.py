@@ -30,6 +30,14 @@ TASKS = {
         ("app-store-finance-charts", "Top finance apps by country", "App Store Finance Apps Charts Scraper", "Apple's top free and grossing Finance apps across several countries.", {"charts": ["top-free", "top-grossing"], "categories": ["finance"], "countries": ["us", "gb", "de"]}, ["charts", "categories", "countries"]),
         ("app-store-app-details", "Details for a list of apps", "App Store App Details Scraper", "Full App Store details for a list of apps: price, ratings, version, size, languages.", {"apps": ["324684580", "570060128", "389801252"]}, ["apps", "countries"]),
     ],
+    "vdhmgFwSd2C2D47pc": [  # YouTube Channel Scraper
+        ("youtube-influencers-with-email", "YouTube creators with a public email", "YouTube Influencer Email Finder", "YouTube creators in a niche with 10K-200K subscribers and a public contact email in their description.", {"searchQueries": ["home workout"], "maxChannelsPerSearch": 200, "minSubscribers": 10000, "maxSubscribers": 200000, "onlyWithEmail": True}, ["searchQueries", "minSubscribers", "maxSubscribers"]),
+        ("youtube-channel-details", "Details for a list of channels", "YouTube Channel Details Scraper", "Subscribers, total views, video count, country, join date and links for any YouTube channels.", {"channels": ["@mkbhd", "@veritasium", "@3blue1brown"]}, ["channels"]),
+        ("youtube-channel-search", "Find YouTube channels by keyword", "YouTube Channel Search Scraper", "YouTube channels for any keyword with subscribers, views, country and links.", {"searchQueries": ["home cooking"], "maxChannelsPerSearch": 100}, ["searchQueries", "maxChannelsPerSearch"]),
+        ("youtube-micro-influencers", "Micro-influencers on YouTube", "YouTube Micro-Influencer Finder", "Smaller YouTube creators (1K-50K subscribers) in a niche, with links and recent video views.", {"searchQueries": ["skincare routine"], "maxChannelsPerSearch": 200, "minSubscribers": 1000, "maxSubscribers": 50000, "includeRecentVideos": True}, ["searchQueries", "minSubscribers", "maxSubscribers"]),
+        ("youtube-channel-performance", "Channel stats with recent video views", "YouTube Channel Performance Checker", "YouTube channel stats plus their latest video and average views of the last 10 videos.", {"channels": ["@mkbhd", "@veritasium"], "includeRecentVideos": True}, ["channels", "includeRecentVideos"]),
+        ("youtube-channel-emails", "Public emails of YouTube channels", "YouTube Channel Email Scraper", "Contact emails YouTube channels publish in their description, plus their links and size.", {"searchQueries": ["real estate agent"], "maxChannelsPerSearch": 200, "onlyWithEmail": True}, ["searchQueries", "channels", "onlyWithEmail"]),
+    ],
 }
 
 def main(aid: str) -> None:

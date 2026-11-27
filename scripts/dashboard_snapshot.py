@@ -40,6 +40,7 @@ ACTORS = [  # id, name, short label
     ("7ROtswPIciOsBUXH1", "google-news-scraper", "Google News"),
     ("TYL5GucMPD5gQDLwA", "google-maps-scraper", "Google Maps"),
     ("okzqhWY9H5jc3PE2K", "app-store-scraper", "App Store Apps"),
+    ("vdhmgFwSd2C2D47pc", "youtube-channel-scraper", "YouTube Channels"),
 ]
 
 

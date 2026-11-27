@@ -1,0 +1,76 @@
+{
+  "title": "YouTube Channel Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "channels": {
+      "title": "Channels",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "@mkbhd",
+        "https://www.youtube.com/@veritasium"
+      ],
+      "description": "Channel links, @handles or channel ids (UC...), one per line."
+    },
+    "searchQueries": {
+      "title": "Find channels by search (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "YouTube channel searches, e.g. home cooking, fitness coach. Each result channel becomes a row."
+    },
+    "maxChannelsPerSearch": {
+      "title": "Maximum channels per search",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "description": "How many channels to take from each search."
+    },
+    "minSubscribers": {
+      "title": "Minimum subscribers",
+      "type": "integer",
+      "minimum": 0,
+      "description": "Leave out smaller channels (e.g. 10000 for micro-influencers and up). Channels left out are free."
+    },
+    "maxSubscribers": {
+      "title": "Maximum subscribers",
+      "type": "integer",
+      "minimum": 0,
+      "description": "Leave out bigger channels (e.g. 100000 to find smaller creators)."
+    },
+    "onlyWithEmail": {
+      "title": "Only channels with a public email",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep only channels that write an email address in their public description."
+    },
+    "includeRecentVideos": {
+      "title": "Add stats from recent videos",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds the latest video (title, link, age) and the average views of the last 10 videos. One extra request per channel."
+    },
+    "maxResults": {
+      "title": "Maximum channels",
+      "type": "integer",
+      "minimum": 1,
+      "default": 1000,
+      "description": "Hard cap on channels for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

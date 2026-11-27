@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "youtube-channel-scraper",
+  "title": "YouTube Channel Scraper",
+  "description": "YouTube channel details: subscribers, total views, video count, join date, country, description, links and public contact emails, from channel links or channel searches. Filter by subscriber count to find creators.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}
