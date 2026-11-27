@@ -1,0 +1,67 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Apps",
+      "transformation": {
+        "fields": [
+          "icon",
+          "name",
+          "developer",
+          "rank",
+          "rating",
+          "ratingCount",
+          "formattedPrice",
+          "genre",
+          "updatedDate",
+          "country",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "icon": {
+            "label": "Icon",
+            "format": "image"
+          },
+          "name": {
+            "label": "App"
+          },
+          "developer": {
+            "label": "Developer"
+          },
+          "rank": {
+            "label": "Rank",
+            "format": "number"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "ratingCount": {
+            "label": "Ratings",
+            "format": "number"
+          },
+          "formattedPrice": {
+            "label": "Price"
+          },
+          "genre": {
+            "label": "Category"
+          },
+          "updatedDate": {
+            "label": "Updated",
+            "format": "date"
+          },
+          "country": {
+            "label": "Country"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

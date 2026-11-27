@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "app-store-scraper",
+  "title": "App Store Scraper",
+  "description": "Apple App Store apps as data: search results, top charts by country and category, any app or developer catalog, with price, rating, rating count, category, version, size, languages, description and screenshots.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 256
+}

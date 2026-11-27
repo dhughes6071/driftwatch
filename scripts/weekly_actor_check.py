@@ -38,6 +38,7 @@ ACTORS = [
     "u562i7aQZBdEjwDd1",                          # youtube-video-scraper
     "7ROtswPIciOsBUXH1",                          # google-news-scraper
     "TYL5GucMPD5gQDLwA",                          # google-maps-scraper
+    "okzqhWY9H5jc3PE2K",                          # app-store-scraper
 ]
 
 
