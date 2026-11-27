@@ -1,0 +1,95 @@
+{
+  "title": "YouTube Transcript Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "YouTube links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One per line: video, Shorts or live links (youtube.com/watch?v=…, youtu.be/…, /shorts/…), channel links or @handles, playlist links, or bare video ids. Channels and playlists are expanded into their videos.",
+      "prefill": ["https://www.youtube.com/watch?v=UF8uR6Z6KLc", "https://www.youtube.com/@3blue1brown"]
+    },
+    "searchQueries": {
+      "title": "Search terms (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Get transcripts of the top YouTube search results for each term (videos only, YouTube's own order).",
+      "default": []
+    },
+    "maxVideosPerSource": {
+      "title": "Maximum videos per channel, playlist or search",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 20,
+      "prefill": 5,
+      "description": "Channels list newest first. Single video links are always included."
+    },
+    "channelContent": {
+      "title": "Channel content",
+      "type": "string",
+      "editor": "select",
+      "enum": ["videos", "shorts", "streams", "all"],
+      "enumTitles": ["Videos", "Shorts", "Past live streams", "All three"],
+      "default": "videos",
+      "description": "Which tab of each channel to take videos from."
+    },
+    "languages": {
+      "title": "Preferred languages",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Language codes in order of preference, e.g. en, es, de. \"en\" also matches en-US and en-GB.",
+      "default": ["en"],
+      "prefill": ["en"]
+    },
+    "fallbackToAnyLanguage": {
+      "title": "Any language if the preferred ones are missing",
+      "type": "boolean",
+      "default": true,
+      "description": "When a video has no transcript in your languages, return it in the video's own language instead of skipping it."
+    },
+    "transcriptType": {
+      "title": "Transcript type",
+      "type": "string",
+      "editor": "select",
+      "enum": ["any", "manual", "auto"],
+      "enumTitles": ["Any (human-made first)", "Human-made only", "Auto-generated only"],
+      "default": "any",
+      "description": "Human-made captions are more accurate and punctuated; auto-generated ones exist for most spoken videos."
+    },
+    "outputFormats": {
+      "title": "Extra formats",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["segments", "timestampedText", "srt", "vtt"],
+        "enumTitles": ["Timed segments (start, duration, text)", "Text with [m:ss] timestamps", "SRT subtitles", "WebVTT subtitles"]
+      },
+      "default": ["segments"],
+      "description": "Plain text is always included. Add any of these as extra fields."
+    },
+    "includeVideosWithoutTranscript": {
+      "title": "Include videos without a transcript (free)",
+      "type": "boolean",
+      "default": true,
+      "description": "Adds a free row with the video's details and the reason, for videos without captions or that are unavailable. You're only charged for transcripts."
+    },
+    "maxResults": {
+      "title": "Maximum transcripts",
+      "type": "integer",
+      "minimum": 1,
+      "default": 1000,
+      "description": "Hard cap on transcripts for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "US" },
+      "prefill": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "US" },
+      "description": "YouTube refuses most datacenter IPs. The default US residential proxy is included in the price."
+    }
+  }
+}

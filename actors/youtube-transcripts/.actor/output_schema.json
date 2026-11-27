@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "YouTube transcripts output",
+  "description": "One row per video in the default dataset, plus a SUMMARY record.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Transcripts",
+      "description": "Every video: transcript text (and any extra formats), language, and video details.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Videos found per source, transcripts delivered, videos without captions, and why the run stopped.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

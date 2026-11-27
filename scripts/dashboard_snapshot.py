@@ -32,6 +32,7 @@ ACTORS = [  # id, name, short label
     ("tgNRAa0VOc2cnjv09", "google-ads-transparency-scraper", "Google Ads Transparency"),
     ("x5Eo09vY2rNEEYfpJ", "google-trends-scraper", "Google Trends"),
     ("k42wX93KWKBQcx2TY", "google-flights-scraper", "Google Flights"),
+    ("N2OziuVaWgXTOhffk", "youtube-transcript-scraper", "YouTube Transcripts"),
 ]
 
 

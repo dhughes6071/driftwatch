@@ -31,6 +31,7 @@ ACTORS = [
     "tgNRAa0VOc2cnjv09",                          # google-ads-transparency-scraper
     "x5Eo09vY2rNEEYfpJ",                          # google-trends-scraper
     "k42wX93KWKBQcx2TY",                          # google-flights-scraper
+    "N2OziuVaWgXTOhffk",                          # youtube-transcript-scraper
 ]
 
 
