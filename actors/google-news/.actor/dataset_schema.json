@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Articles",
+      "transformation": {
+        "fields": [
+          "publishedAt",
+          "title",
+          "source",
+          "url",
+          "query"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "title": {
+            "label": "Headline"
+          },
+          "source": {
+            "label": "Publisher"
+          },
+          "url": {
+            "label": "Article",
+            "format": "link"
+          },
+          "query": {
+            "label": "Search or topic"
+          }
+        }
+      }
+    }
+  }
+}

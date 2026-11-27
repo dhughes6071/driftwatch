@@ -1,0 +1,233 @@
+{
+  "title": "Google News Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Search terms",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One search per line. Google's operators work: \"exact phrase\", OR, -exclude, site:bbc.com, intitle:word.",
+      "prefill": [
+        "artificial intelligence"
+      ]
+    },
+    "topics": {
+      "title": "Topics (optional)",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "TOP",
+          "WORLD",
+          "NATION",
+          "BUSINESS",
+          "TECHNOLOGY",
+          "ENTERTAINMENT",
+          "SPORTS",
+          "SCIENCE",
+          "HEALTH"
+        ],
+        "enumTitles": [
+          "Top stories",
+          "World",
+          "National (the edition's country)",
+          "Business",
+          "Technology",
+          "Entertainment",
+          "Sports",
+          "Science",
+          "Health"
+        ]
+      },
+      "default": [],
+      "description": "Google News sections for the chosen edition."
+    },
+    "topicUrls": {
+      "title": "Google News topic links (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "Any topic or section link copied from news.google.com, e.g. a company, place or person page."
+    },
+    "edition": {
+      "title": "Edition (country and language)",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "US:en",
+        "GB:en",
+        "CA:en",
+        "CA:fr",
+        "AU:en",
+        "IN:en",
+        "IN:hi",
+        "IE:en",
+        "NZ:en",
+        "ZA:en",
+        "SG:en",
+        "PH:en",
+        "NG:en",
+        "DE:de",
+        "AT:de",
+        "CH:de",
+        "FR:fr",
+        "BE:fr",
+        "ES:es",
+        "MX:es-419",
+        "AR:es-419",
+        "CO:es-419",
+        "BR:pt-419",
+        "PT:pt-150",
+        "IT:it",
+        "NL:nl",
+        "PL:pl",
+        "SE:sv",
+        "NO:no",
+        "TR:tr",
+        "RU:ru",
+        "UA:uk",
+        "JP:ja",
+        "KR:ko",
+        "CN:zh-Hans",
+        "TW:zh-Hant",
+        "HK:zh-Hant",
+        "ID:id",
+        "TH:th",
+        "VN:vi",
+        "IL:he",
+        "AE:ar",
+        "SA:ar",
+        "EG:ar"
+      ],
+      "enumTitles": [
+        "United States (English)",
+        "United Kingdom (English)",
+        "Canada (English)",
+        "Canada (French)",
+        "Australia",
+        "India (English)",
+        "India (Hindi)",
+        "Ireland",
+        "New Zealand",
+        "South Africa",
+        "Singapore",
+        "Philippines",
+        "Nigeria",
+        "Germany",
+        "Austria",
+        "Switzerland (German)",
+        "France",
+        "Belgium (French)",
+        "Spain",
+        "Mexico",
+        "Argentina",
+        "Colombia",
+        "Brazil",
+        "Portugal",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Sweden",
+        "Norway",
+        "Turkey",
+        "Russia",
+        "Ukraine",
+        "Japan",
+        "South Korea",
+        "China",
+        "Taiwan",
+        "Hong Kong",
+        "Indonesia",
+        "Thailand",
+        "Vietnam",
+        "Israel",
+        "United Arab Emirates",
+        "Saudi Arabia",
+        "Egypt"
+      ],
+      "default": "US:en",
+      "description": "Which Google News edition to read."
+    },
+    "timeframe": {
+      "title": "Time period",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1h",
+        "1d",
+        "7d",
+        "30d",
+        "1y"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Past hour",
+        "Past 24 hours",
+        "Past 7 days",
+        "Past 30 days",
+        "Past year"
+      ],
+      "default": "any",
+      "description": "For searches. Ignored when a date range is set."
+    },
+    "dateFrom": {
+      "title": "From date (optional)",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "For searches: only articles from this date (YYYY-MM-DD)."
+    },
+    "dateTo": {
+      "title": "To date (optional)",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "For searches: only articles before this date (YYYY-MM-DD)."
+    },
+    "maxArticlesPerQuery": {
+      "title": "Maximum articles per search or topic",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100,
+      "description": "Google returns up to 100 per search. Above 100, with a date range or a 7-day, 30-day or 1-year period, the search is split into smaller date windows to collect more."
+    },
+    "decodeUrls": {
+      "title": "Get the real article URLs",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns Google's redirect links into the publishers' own URLs. Included in the price."
+    },
+    "onlyNewArticles": {
+      "title": "Only articles new since this search last ran",
+      "type": "boolean",
+      "default": false,
+      "description": "For scheduled news alerts: skips articles this same search already delivered, so you never pay twice. The history is kept in your own Apify account."
+    },
+    "monitorName": {
+      "title": "Monitor name (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Keeps separate histories for searches with the same settings."
+    },
+    "maxResults": {
+      "title": "Maximum articles",
+      "type": "integer",
+      "minimum": 1,
+      "default": 5000,
+      "description": "Hard cap on articles for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

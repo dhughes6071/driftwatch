@@ -37,6 +37,7 @@ ACTORS = [  # id, name, short label
     ("YFGu5RVfAp98WeejW", "app-store-reviews-scraper", "App Store Reviews"),
     ("Mu5ZLoPw50EaMXsRZ", "youtube-comments-scraper", "YouTube Comments"),
     ("u562i7aQZBdEjwDd1", "youtube-video-scraper", "YouTube Scraper"),
+    ("7ROtswPIciOsBUXH1", "google-news-scraper", "Google News"),
 ]
 
 
