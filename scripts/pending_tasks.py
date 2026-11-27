@@ -1,0 +1,50 @@
+"""Public preset tasks for the Actors waiting on Apify's daily publish limit (27 Nov 2026).
+
+Run once per Actor after it is published:  python3 scripts/pending_tasks.py <actorId>
+Reads APIFY_TOKEN from the environment. Creates each task and makes it public.
+"""
+import json, os, sys, urllib.request, urllib.error
+
+TASKS = {
+    "7ROtswPIciOsBUXH1": [  # Google News Scraper
+        ("google-news-company-mentions", "Every news article about a company", "Google News Company Mentions Scraper", "Every Google News article about a company over a date range, with real article URLs.", {"queries": ["\"Nvidia\""], "timeframe": "30d", "maxArticlesPerQuery": 500}, ["queries", "timeframe", "maxArticlesPerQuery"]),
+        ("google-news-alerts", "Google News alert: only new articles", "Google News Alerts — New Articles Only", "Only the Google News articles published since the last run, for scheduled news alerts.", {"queries": ["artificial intelligence"], "timeframe": "1d", "onlyNewArticles": True}, ["queries", "edition", "onlyNewArticles"]),
+        ("google-news-top-stories", "Google News top stories by country", "Google News Top Stories Scraper", "Today's Google News top stories for any country and language edition.", {"topics": ["TOP"], "edition": "US:en"}, ["topics", "edition"]),
+        ("google-news-business-tech", "Business and technology headlines", "Google News Business & Technology Headlines", "Google News business and technology headlines for any edition, with publishers and times.", {"topics": ["BUSINESS", "TECHNOLOGY"], "edition": "GB:en"}, ["topics", "edition"]),
+        ("google-news-site-search", "News from specific publishers", "Google News by Publisher Scraper", "Google News articles from chosen publishers (site: search), with real URLs and dates.", {"queries": ["climate site:bbc.com OR site:reuters.com"], "timeframe": "7d"}, ["queries", "timeframe"]),
+        ("google-news-germany", "German news by keyword", "Google News Germany Scraper", "Google News Germany (DE:de) search results and topics, with real article URLs.", {"queries": ["Bundesliga"], "edition": "DE:de", "timeframe": "7d"}, ["queries", "edition", "timeframe"]),
+    ],
+    "TYL5GucMPD5gQDLwA": [  # Google Maps Scraper
+        ("google-maps-leads-no-website", "Local businesses without a website", "Google Maps Leads Without a Website", "Local businesses on Google Maps that list no website: web-design and marketing leads with phones.", {"searchTerms": ["restaurant"], "locations": ["Leeds, UK"], "country": "gb", "websiteFilter": "without", "onlyWithPhone": True, "maxPlacesPerSearch": 200}, ["searchTerms", "locations", "websiteFilter"]),
+        ("google-maps-dentists", "Dentists in any city", "Google Maps Dentists Scraper", "Dentists from Google Maps for any city, with phones, websites, ratings and hours.", {"searchTerms": ["dentists"], "locations": ["Austin, TX"], "maxPlacesPerSearch": 200}, ["searchTerms", "locations", "maxPlacesPerSearch"]),
+        ("google-maps-restaurants", "Restaurants in a city", "Google Maps Restaurants Scraper", "Restaurants from Google Maps with ratings, review counts, price level, hours and phones.", {"searchTerms": ["restaurants"], "locations": ["Chicago, IL"], "maxPlacesPerSearch": 300, "minRating": 4}, ["searchTerms", "locations", "minRating"]),
+        ("google-maps-contractors", "Contractors and trades leads", "Google Maps Contractors Leads Scraper", "Plumbers, electricians and roofers from Google Maps with phones and websites for lead lists.", {"searchTerms": ["plumbers", "electricians", "roofers"], "locations": ["Denver, CO"], "maxPlacesPerSearch": 200}, ["searchTerms", "locations", "maxPlacesPerSearch"]),
+        ("google-maps-zip-code", "Every business of a type in a ZIP code", "Google Maps Businesses by ZIP Code", "All businesses of one type in a ZIP code from Google Maps, using a grid search.", {"searchTerms": ["coffee"], "locations": ["78704"], "maxPlacesPerSearch": 300, "searchRadiusKm": 6}, ["searchTerms", "locations", "searchRadiusKm"]),
+        ("google-maps-low-reviews", "Businesses with few reviews", "Google Maps Low-Review Businesses Scraper", "Local businesses with few Google reviews, for reputation and marketing outreach.", {"searchTerms": ["hair salon"], "locations": ["Miami, FL"], "maxPlacesPerSearch": 300, "onlyWithPhone": True}, ["searchTerms", "locations", "minReviews"]),
+    ],
+    "okzqhWY9H5jc3PE2K": [  # App Store Scraper (apps)
+        ("app-store-top-grossing-games", "Top grossing iPhone games", "App Store Top Grossing Games Scraper", "Apple's top grossing iPhone games for any country, with ratings, prices and details.", {"charts": ["top-grossing"], "categories": ["games"], "countries": ["us"]}, ["charts", "categories", "countries"]),
+        ("app-store-top-free", "Top free iPhone apps", "App Store Top Free Apps Scraper", "Apple's top free iPhone apps by country and category, with full app details.", {"charts": ["top-free"], "categories": ["all"], "countries": ["us", "gb"]}, ["charts", "categories", "countries"]),
+        ("app-store-keyword-search", "Apps ranking for a keyword", "App Store Keyword Search Scraper", "Which App Store apps rank for a keyword, with ratings, rating counts and prices.", {"searchTerms": ["habit tracker"], "maxResultsPerQuery": 200}, ["searchTerms", "countries", "minRatingCount"]),
+        ("app-store-developer-apps", "Every app from a developer", "App Store Developer Apps Scraper", "All App Store apps from any developer, with ratings, versions and update dates.", {"apps": ["https://apps.apple.com/us/developer/google-llc/id281956209"]}, ["apps", "countries"]),
+        ("app-store-finance-charts", "Top finance apps by country", "App Store Finance Apps Charts Scraper", "Apple's top free and grossing Finance apps across several countries.", {"charts": ["top-free", "top-grossing"], "categories": ["finance"], "countries": ["us", "gb", "de"]}, ["charts", "categories", "countries"]),
+        ("app-store-app-details", "Details for a list of apps", "App Store App Details Scraper", "Full App Store details for a list of apps: price, ratings, version, size, languages.", {"apps": ["324684580", "570060128", "389801252"]}, ["apps", "countries"]),
+    ],
+}
+
+def main(aid: str) -> None:
+    token = os.environ["APIFY_TOKEN"]
+    h = {"Authorization": "Bearer " + token, "content-type": "application/json"}
+    def api(path, data, method="POST"):
+        req = urllib.request.Request("https://api.apify.com/v2" + path, data=json.dumps(data).encode(), method=method, headers=h)
+        return json.load(urllib.request.urlopen(req))["data"]
+    for name, title, seo, desc, inp, fields in TASKS[aid]:
+        try:
+            t = api("/actor-tasks", {"actId": aid, "name": name, "title": title, "description": desc, "input": inp, "options": {"memoryMbytes": 512, "timeoutSecs": 900}})
+            u = api(f"/actor-tasks/{t['id']}", {"isPublic": True, "publicConfig": {"seoTitle": seo, "seoDescription": desc, "inputSchemaFields": fields, "datasetView": "overview"}}, "PUT")
+            print(name, "public" if u.get("isPublic") else "private")
+        except urllib.error.HTTPError as e:
+            print(name, "ERR", e.read()[:200])
+
+if __name__ == "__main__":
+    main(sys.argv[1])
