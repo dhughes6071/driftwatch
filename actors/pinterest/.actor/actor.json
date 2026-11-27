@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "pinterest-scraper",
+  "title": "Pinterest Scraper",
+  "description": "Pinterest pins from searches, boards and profiles: title, description, outbound link and domain, product name, image, date, reactions, pinner and board. Plus profile stats: followers, monthly views, pins, boards, website.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

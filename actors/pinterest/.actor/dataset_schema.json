@@ -1,0 +1,62 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Pins",
+      "transformation": {
+        "fields": [
+          "imageUrl",
+          "title",
+          "domain",
+          "link",
+          "reactions",
+          "pinnerUsername",
+          "boardName",
+          "createdAt",
+          "url",
+          "source"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "domain": {
+            "label": "Domain"
+          },
+          "link": {
+            "label": "Link",
+            "format": "link"
+          },
+          "reactions": {
+            "label": "Reactions",
+            "format": "number"
+          },
+          "pinnerUsername": {
+            "label": "Pinner"
+          },
+          "boardName": {
+            "label": "Board"
+          },
+          "createdAt": {
+            "label": "Created",
+            "format": "date"
+          },
+          "url": {
+            "label": "Pin",
+            "format": "link"
+          },
+          "source": {
+            "label": "Source"
+          }
+        }
+      }
+    }
+  }
+}

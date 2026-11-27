@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Pinterest output",
+  "description": "One row per pin or profile in the default dataset, plus a SUMMARY record.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Pins and profiles",
+      "description": "Every pin and profile delivered (field `type` says which).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Rows per search, board and profile, and why the run stopped.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

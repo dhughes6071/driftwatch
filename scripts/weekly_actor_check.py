@@ -40,6 +40,7 @@ ACTORS = [
     "TYL5GucMPD5gQDLwA",                          # google-maps-scraper
     "okzqhWY9H5jc3PE2K",                          # app-store-scraper
     "vdhmgFwSd2C2D47pc",                          # youtube-channel-scraper
+    "dvBEtdCvmquBZ6Gwm",                          # pinterest-scraper
 ]
 
 

@@ -41,6 +41,7 @@ ACTORS = [  # id, name, short label
     ("TYL5GucMPD5gQDLwA", "google-maps-scraper", "Google Maps"),
     ("okzqhWY9H5jc3PE2K", "app-store-scraper", "App Store Apps"),
     ("vdhmgFwSd2C2D47pc", "youtube-channel-scraper", "YouTube Channels"),
+    ("dvBEtdCvmquBZ6Gwm", "pinterest-scraper", "Pinterest"),
 ]
 
 

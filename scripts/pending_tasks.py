@@ -38,6 +38,14 @@ TASKS = {
         ("youtube-channel-performance", "Channel stats with recent video views", "YouTube Channel Performance Checker", "YouTube channel stats plus their latest video and average views of the last 10 videos.", {"channels": ["@mkbhd", "@veritasium"], "includeRecentVideos": True}, ["channels", "includeRecentVideos"]),
         ("youtube-channel-emails", "Public emails of YouTube channels", "YouTube Channel Email Scraper", "Contact emails YouTube channels publish in their description, plus their links and size.", {"searchQueries": ["real estate agent"], "maxChannelsPerSearch": 200, "onlyWithEmail": True}, ["searchQueries", "channels", "onlyWithEmail"]),
     ],
+    "dvBEtdCvmquBZ6Gwm": [  # Pinterest Scraper
+        ("pinterest-search-pins", "Pinterest pins for any search", "Pinterest Search Pins Scraper", "Pinterest pins for any search with titles, descriptions, outbound links, images and dates.", {"searchQueries": ["living room ideas"], "maxPinsPerSource": 200}, ["searchQueries", "maxPinsPerSource"]),
+        ("pinterest-product-pins", "Products people pin (pins with a shop link)", "Pinterest Product Research Scraper", "Pinterest pins that link to shops like Amazon and Etsy, for product and trend research.", {"searchQueries": ["boho bedroom decor"], "maxPinsPerSource": 500, "onlyWithLink": True}, ["searchQueries", "onlyWithLink"]),
+        ("pinterest-board-pins", "Every pin on a Pinterest board", "Pinterest Board Scraper", "All pins on any public Pinterest board with links, images and dates.", {"urls": ["https://www.pinterest.com/marthastewart/letscelebrate-pin-party/"], "maxPinsPerSource": 1000}, ["urls", "maxPinsPerSource"]),
+        ("pinterest-profile-stats", "Pinterest profile followers and monthly views", "Pinterest Profile Scraper", "Followers, monthly views, pins, boards and website for any Pinterest profiles.", {"urls": ["marthastewart", "https://www.pinterest.com/bhg/"]}, ["urls"]),
+        ("pinterest-profile-pins", "A creator's latest Pinterest pins", "Pinterest User Pins Scraper", "A Pinterest profile's stats plus the pins it created, with links and images.", {"urls": ["marthastewart"], "includeProfilePins": True, "maxPinsPerSource": 200}, ["urls", "includeProfilePins", "maxPinsPerSource"]),
+        ("pinterest-recipe-pins", "Recipe pins and the sites they link to", "Pinterest Recipe Pins Scraper", "Recipe pins from Pinterest search with the food blogs and sites they link to.", {"searchQueries": ["easy dinner recipes"], "maxPinsPerSource": 300, "onlyWithLink": True}, ["searchQueries", "maxPinsPerSource"]),
+    ],
 }
 
 def main(aid: str) -> None:
