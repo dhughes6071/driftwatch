@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "youtube-video-scraper",
+  "title": "YouTube Scraper",
+  "description": "YouTube videos and channels as data: title, upload date, exact views and likes, comment count, duration, tags, hashtags, description and the channel's subscribers. From video, Shorts, channel or playlist links, or searches with YouTube's filters.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

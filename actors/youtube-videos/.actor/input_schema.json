@@ -1,0 +1,138 @@
+{
+  "title": "YouTube Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "YouTube links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One per line: video, Shorts or live links, channel links or @handles, playlist links, or bare video ids. Channels and playlists are expanded into their videos.",
+      "prefill": [
+        "@mkbhd"
+      ]
+    },
+    "searchQueries": {
+      "title": "Search terms (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "description": "YouTube searches; each result video becomes a row. Use the filters below to narrow them."
+    },
+    "maxVideosPerSource": {
+      "title": "Maximum videos per channel, playlist or search",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 20,
+      "description": "Channels list newest first. Single video links are always included."
+    },
+    "channelContent": {
+      "title": "Channel content",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "videos",
+        "shorts",
+        "streams",
+        "all"
+      ],
+      "enumTitles": [
+        "Videos",
+        "Shorts",
+        "Past live streams",
+        "All three"
+      ],
+      "default": "videos",
+      "description": "Which tab of each channel to take videos from."
+    },
+    "searchSort": {
+      "title": "Search: sort by",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "date",
+        "views",
+        "rating"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Upload date",
+        "View count",
+        "Rating"
+      ],
+      "default": "relevance",
+      "description": "Same as YouTube's search filters."
+    },
+    "uploadDate": {
+      "title": "Search: upload date",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "hour",
+        "today",
+        "week",
+        "month",
+        "year"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last hour",
+        "Today",
+        "This week",
+        "This month",
+        "This year"
+      ],
+      "default": "any",
+      "description": "Same as YouTube's search filters."
+    },
+    "videoLength": {
+      "title": "Search: length",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "under4",
+        "4to20",
+        "over20"
+      ],
+      "enumTitles": [
+        "Any length",
+        "Under 4 minutes",
+        "4 to 20 minutes",
+        "Over 20 minutes"
+      ],
+      "default": "any",
+      "description": "Same as YouTube's search filters."
+    },
+    "publishedAfter": {
+      "title": "Published after",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Only videos uploaded on or after this date (YYYY-MM-DD). Channels stop listing once they reach older videos. Older videos are free."
+    },
+    "maxResults": {
+      "title": "Maximum videos",
+      "type": "integer",
+      "minimum": 1,
+      "default": 1000,
+      "description": "Hard cap on videos for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Used for listings and watch pages; Apify's datacenter proxy is the default. One small call per video always goes through residential proxies. All proxy costs are included in the price."
+    }
+  }
+}

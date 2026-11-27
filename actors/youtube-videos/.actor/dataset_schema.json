@@ -1,0 +1,69 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Videos",
+      "transformation": {
+        "fields": [
+          "title",
+          "channelName",
+          "publishedDate",
+          "viewCount",
+          "likeCount",
+          "commentCount",
+          "duration",
+          "isShort",
+          "channelSubscribers",
+          "url",
+          "thumbnailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title"
+          },
+          "channelName": {
+            "label": "Channel"
+          },
+          "publishedDate": {
+            "label": "Published",
+            "format": "date"
+          },
+          "viewCount": {
+            "label": "Views",
+            "format": "number"
+          },
+          "likeCount": {
+            "label": "Likes",
+            "format": "number"
+          },
+          "commentCount": {
+            "label": "Comments",
+            "format": "number"
+          },
+          "duration": {
+            "label": "Length"
+          },
+          "isShort": {
+            "label": "Short",
+            "format": "boolean"
+          },
+          "channelSubscribers": {
+            "label": "Subscribers",
+            "format": "number"
+          },
+          "url": {
+            "label": "Video",
+            "format": "link"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail",
+            "format": "image"
+          }
+        }
+      }
+    }
+  }
+}
