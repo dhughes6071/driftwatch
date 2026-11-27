@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google Maps output",
+  "description": "One row per place in the default dataset, plus a SUMMARY record.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Places",
+      "description": "Every place delivered.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Places per search, map views used, places filtered out, and why the run stopped.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

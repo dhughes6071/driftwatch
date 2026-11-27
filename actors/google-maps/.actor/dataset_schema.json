@@ -1,0 +1,61 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Places",
+      "transformation": {
+        "fields": [
+          "name",
+          "category",
+          "address",
+          "phone",
+          "website",
+          "rating",
+          "reviewsCount",
+          "city",
+          "googleMapsUrl",
+          "searchTerm"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "name": {
+            "label": "Name"
+          },
+          "category": {
+            "label": "Category"
+          },
+          "address": {
+            "label": "Address"
+          },
+          "phone": {
+            "label": "Phone"
+          },
+          "website": {
+            "label": "Website",
+            "format": "link"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewsCount": {
+            "label": "Reviews",
+            "format": "number"
+          },
+          "city": {
+            "label": "City"
+          },
+          "googleMapsUrl": {
+            "label": "Maps",
+            "format": "link"
+          },
+          "searchTerm": {
+            "label": "Search"
+          }
+        }
+      }
+    }
+  }
+}

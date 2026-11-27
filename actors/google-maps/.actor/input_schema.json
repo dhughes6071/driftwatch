@@ -1,0 +1,136 @@
+{
+  "title": "Google Maps Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "editor": "stringList",
+      "description": "What to search for, one per line, as you would type it in Google Maps: dentists, coffee shops, plumbers.",
+      "prefill": [
+        "coffee shops"
+      ]
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Where to search, one per line: a city, neighborhood, ZIP or postal code, or address (\"Austin, TX\", \"Berlin\", \"10001\"). Each search term runs in each location.",
+      "prefill": [
+        "Austin, TX"
+      ]
+    },
+    "startUrls": {
+      "title": "Google Maps search links (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "Searches copied from Google Maps, e.g. https://www.google.com/maps/search/pizza/@40.73,-73.98,14z. The map view in the link is used."
+    },
+    "maxPlacesPerSearch": {
+      "title": "Maximum places per search",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100,
+      "prefill": 50,
+      "description": "Google Maps shows about 120 per map view. Above that, the area is covered with a grid of smaller views, nearest first."
+    },
+    "searchRadiusKm": {
+      "title": "Search radius (km, optional)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0,
+      "description": "How far from the location's center to search with the grid. 0 = automatic (one view, or a radius that grows with the maximum)."
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "editor": "textfield",
+      "default": "en",
+      "description": "Language for names, categories and hours, e.g. en, de, es, fr."
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "editor": "textfield",
+      "default": "us",
+      "description": "2-letter country code for Google, e.g. us, gb, de. Usually the country you search in."
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Only places rated at least this (1 to 5). Places left out are free."
+    },
+    "minReviews": {
+      "title": "Minimum number of reviews",
+      "type": "integer",
+      "minimum": 0,
+      "description": "Only places with at least this many reviews."
+    },
+    "categoryFilter": {
+      "title": "Only these categories (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "description": "Keep places whose category contains any of these words, e.g. dentist, orthodontist."
+    },
+    "websiteFilter": {
+      "title": "Website",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "with",
+        "without"
+      ],
+      "enumTitles": [
+        "Any",
+        "Only places with a website",
+        "Only places WITHOUT a website (web design leads)"
+      ],
+      "default": "any",
+      "description": "Filter by whether the place lists a website."
+    },
+    "onlyWithPhone": {
+      "title": "Only places with a phone number",
+      "type": "boolean",
+      "default": false,
+      "description": "Leave out places without a phone number."
+    },
+    "skipClosed": {
+      "title": "Skip closed places",
+      "type": "boolean",
+      "default": true,
+      "description": "Leave out places marked permanently or temporarily closed."
+    },
+    "maxResults": {
+      "title": "Maximum places",
+      "type": "integer",
+      "minimum": 1,
+      "default": 5000,
+      "description": "Hard cap on places for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "description": "Apify's residential proxy is the default and is included in the price. (Shared datacenter IPs work too, but are much slower for Maps.)"
+    }
+  }
+}

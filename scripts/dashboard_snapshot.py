@@ -38,6 +38,7 @@ ACTORS = [  # id, name, short label
     ("Mu5ZLoPw50EaMXsRZ", "youtube-comments-scraper", "YouTube Comments"),
     ("u562i7aQZBdEjwDd1", "youtube-video-scraper", "YouTube Scraper"),
     ("7ROtswPIciOsBUXH1", "google-news-scraper", "Google News"),
+    ("TYL5GucMPD5gQDLwA", "google-maps-scraper", "Google Maps"),
 ]
 
 

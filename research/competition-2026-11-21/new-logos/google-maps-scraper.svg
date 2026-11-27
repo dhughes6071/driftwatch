@@ -1,0 +1,4 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1F9D55'/><stop offset='1' stop-color='#0D6332'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/>
+<path d='M256 70 C190 70 140 120 140 184 C140 262 256 360 256 360 C256 360 372 262 372 184 C372 120 322 70 256 70 Z' fill='#fff'/>
+<circle cx='256' cy='184' r='44' fill='#E8453C'/>
+<text x='256' y='450' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='118' fill='#fff' letter-spacing='6'>MAPS</text></svg>
