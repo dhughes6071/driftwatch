@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "website-contact-scraper",
+  "title": "Website Contact Scraper",
+  "description": "Emails, phone numbers and social profiles from company websites: crawls each site's homepage and contact, about, team and legal pages. One clean row per website. Websites with nothing found are free.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 1024
+}

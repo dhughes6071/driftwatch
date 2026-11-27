@@ -1,0 +1,64 @@
+{
+  "title": "Website Contact Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": {
+      "title": "Websites",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "deardiary.coffee",
+        "https://www.mozartscoffee.com"
+      ],
+      "description": "Company websites or domains, one per line (example.com or https://example.com). Duplicates of the same site are removed."
+    },
+    "maxPagesPerSite": {
+      "title": "Maximum pages per website",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 6,
+      "description": "The homepage plus contact, about, team, imprint and legal pages, contact pages first."
+    },
+    "onlyWithEmail": {
+      "title": "Only websites with an email",
+      "type": "boolean",
+      "default": false,
+      "description": "Charge and keep only websites where an email address was found."
+    },
+    "includeEmptyResults": {
+      "title": "Include websites with nothing found (free)",
+      "type": "boolean",
+      "default": true,
+      "description": "Adds a free row for websites with no contact details or that couldn't be reached, with the reason."
+    },
+    "maxConcurrency": {
+      "title": "Websites at a time",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 25,
+      "description": "How many websites to check in parallel."
+    },
+    "maxResults": {
+      "title": "Maximum websites with contacts",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on charged rows for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default; sites that refuse it get one retry from a residential IP. Proxy costs are included in the price."
+    }
+  }
+}

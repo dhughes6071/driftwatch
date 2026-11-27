@@ -54,6 +54,14 @@ TASKS = {
         ("telegram-news-channels", "News from Telegram channels", "Telegram News Channels Scraper", "Recent posts from Telegram news channels with exact times, views and links.", {"channels": ["@bbcrussian"], "maxPostsPerChannel": 300, "includeChannelInfo": True}, ["channels", "maxPostsPerChannel", "includeChannelInfo"]),
         ("telegram-posts-for-ai", "Telegram posts for AI and analysis", "Telegram Posts for AI and Sentiment Analysis", "Clean, dated text from public Telegram channels for LLMs, research and sentiment analysis.", {"channels": ["https://t.me/durov"], "maxPostsPerChannel": 1000}, ["channels", "maxPostsPerChannel", "postsAfter"]),
     ],
+    "MHUXqem48CHRVOrKw": [  # Website Contact Scraper
+        ("website-emails-finder", "Find emails on company websites", "Website Email Finder", "Emails, phones and social profiles from a list of company websites, one row per site.", {"websites": ["deardiary.coffee", "mozartscoffee.com", "spokesmancoffee.com"]}, ["websites", "maxPagesPerSite"]),
+        ("website-emails-only", "Only companies with a public email", "Company Email Scraper (Emails Only)", "Company websites that publish an email address, with phones and social links. Sites without an email are free.", {"websites": ["deardiary.coffee", "mozartscoffee.com"], "onlyWithEmail": True}, ["websites", "onlyWithEmail"]),
+        ("website-social-profiles", "Social profiles of companies", "Company Social Media Profile Finder", "Facebook, Instagram, LinkedIn, X, YouTube and TikTok profiles found on company websites.", {"websites": ["deardiary.coffee", "fleetcoffee.com"]}, ["websites"]),
+        ("website-phone-numbers", "Phone numbers from company websites", "Company Phone Number Scraper", "Phone numbers from company websites' contact pages and structured data, one row per site.", {"websites": ["riverparkdentalatx.com", "kickbuttcoffee.com"]}, ["websites"]),
+        ("website-deep-contact-crawl", "Deeper crawl for hard-to-find emails", "Website Contact Deep Crawl", "Reads up to 15 contact, about, team and legal pages per website to find hidden emails and phones.", {"websites": ["stouthauscoffee.com"], "maxPagesPerSite": 15}, ["websites", "maxPagesPerSite"]),
+        ("website-leads-enrichment", "Enrich a lead list with contacts", "Lead List Contact Enrichment", "Add emails, phones and social profiles to a list of lead websites, for example from Google Maps.", {"websites": ["spokesmancoffee.com", "epochcoffee.com", "deardiary.coffee"], "maxPagesPerSite": 8}, ["websites", "onlyWithEmail"]),
+    ],
 }
 
 def main(aid: str) -> None:

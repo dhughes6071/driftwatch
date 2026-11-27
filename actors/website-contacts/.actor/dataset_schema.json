@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Contacts",
+      "transformation": {
+        "fields": [
+          "domain",
+          "companyName",
+          "emails",
+          "phones",
+          "socials",
+          "contactPageUrl",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Website"
+          },
+          "companyName": {
+            "label": "Company"
+          },
+          "emails": {
+            "label": "Emails",
+            "format": "array"
+          },
+          "phones": {
+            "label": "Phones",
+            "format": "array"
+          },
+          "socials": {
+            "label": "Social profiles",
+            "format": "object"
+          },
+          "contactPageUrl": {
+            "label": "Contact page",
+            "format": "link"
+          },
+          "error": {
+            "label": "Note"
+          }
+        }
+      }
+    }
+  }
+}

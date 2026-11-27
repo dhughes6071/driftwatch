@@ -43,6 +43,7 @@ ACTORS = [  # id, name, short label
     ("vdhmgFwSd2C2D47pc", "youtube-channel-scraper", "YouTube Channels"),
     ("dvBEtdCvmquBZ6Gwm", "pinterest-scraper", "Pinterest"),
     ("9TFWy4xGKScL4hI5i", "telegram-channel-scraper", "Telegram"),
+    ("MHUXqem48CHRVOrKw", "website-contact-scraper", "Website Contacts"),
 ]
 
 
