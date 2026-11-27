@@ -34,6 +34,7 @@ ACTORS = [
     "N2OziuVaWgXTOhffk",                          # youtube-transcript-scraper
     "dL4PyUG4O2HYUrwGK",                          # google-play-reviews-scraper
     "YFGu5RVfAp98WeejW",                          # app-store-reviews-scraper
+    "Mu5ZLoPw50EaMXsRZ",                          # youtube-comments-scraper
 ]
 
 

@@ -1,0 +1,32 @@
+// Saves comment fixtures (reply page, newest-first page, comments-off video) through Apify proxies.
+import { Actor } from "apify";
+import zlib from "node:zlib";
+import { writeFileSync } from "node:fs";
+import { YouTubeClient } from "../src/client.ts";
+import { commentsEntry, parseCommentPage } from "../src/comments.ts";
+await Actor.init();
+const proxy = await Actor.createProxyConfiguration({ useApifyProxy: true });
+const c = new YouTubeClient({ proxyUrl: (s) => proxy!.newUrl(s), log: console.log });
+const save = (n: string, o: unknown) => writeFileSync(new URL(`../test/fixtures/${n}`, import.meta.url), zlib.gzipSync(JSON.stringify(o)));
+const n = await c.next({ videoId: "UF8uR6Z6KLc" });
+const e = commentsEntry(n);
+console.log("entry", !!e.token, e.title);
+const p1 = parseCommentPage(await c.next({ continuation: e.token! }));
+console.log("p1", p1.comments.length, p1.totalText, "replies tokens", p1.replyTokens.size, "next", !!p1.next, "sort", Object.keys(p1.sortTokens));
+const [cid, rt] = [...p1.replyTokens.entries()][0];
+const r = await c.next({ continuation: rt });
+save("replies-page.json.gz", r);
+const rp = parseCommentPage(r);
+console.log("replies of", cid, rp.comments.length, "levels", [...new Set(rp.comments.map((x) => x.replyLevel))], "next", !!rp.next, rp.comments[0]?.text.slice(0, 60));
+const nw = await c.next({ continuation: p1.sortTokens.newest! });
+save("comments-newest.json.gz", nw);
+const np = parseCommentPage(nw);
+console.log("newest", np.comments.length, np.comments.slice(0, 3).map((x) => x.publishedTimeText));
+const p2 = parseCommentPage(await c.next({ continuation: p1.next! }));
+console.log("p2", p2.comments.length, "overlap", p2.comments.filter((x) => p1.comments.some((y) => y.commentId === x.commentId)).length);
+// A kids video (comments off)
+const off = await c.next({ videoId: "XqZsoesa55w" });
+save("next-comments-off.json.gz", off);
+console.log("comments off entry", commentsEntry(off));
+console.log("KB", Math.round(c.bytes / 1024), "requests", c.requests, "rotations", c.rotations);
+await Actor.exit();

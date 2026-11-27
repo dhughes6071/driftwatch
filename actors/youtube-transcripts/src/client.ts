@@ -196,6 +196,11 @@ export class YouTubeClient {
     return this.web("search", payload);
   }
 
+  /** The watch page's data call: video info, and comment pages through `continuation`. */
+  next(payload: { videoId?: string; continuation?: string }) {
+    return this.web("next", payload);
+  }
+
   /** Turns an @handle, /c/ or /user/ link into a channel id. */
   async resolveChannel(url: string): Promise<string | null> {
     const j = await this.web("navigation/resolve_url", { url });

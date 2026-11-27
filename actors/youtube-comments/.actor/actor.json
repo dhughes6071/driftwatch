@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "youtube-comments-scraper",
+  "title": "YouTube Comments Scraper",
+  "description": "YouTube comments and replies in bulk: text, author, likes, reply count, age, pinned and hearted flags. Paste video, Shorts, channel or playlist links, or search terms. Top or newest first, keyword filter.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

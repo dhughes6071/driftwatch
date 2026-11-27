@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Comments",
+      "transformation": {
+        "fields": [
+          "videoTitle",
+          "text",
+          "author",
+          "likeCount",
+          "replyCount",
+          "publishedTimeText",
+          "isReply",
+          "isPinned",
+          "isHearted",
+          "commentUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "videoTitle": {
+            "label": "Video"
+          },
+          "text": {
+            "label": "Comment"
+          },
+          "author": {
+            "label": "Author"
+          },
+          "likeCount": {
+            "label": "Likes",
+            "format": "number"
+          },
+          "replyCount": {
+            "label": "Replies",
+            "format": "number"
+          },
+          "publishedTimeText": {
+            "label": "Posted"
+          },
+          "isReply": {
+            "label": "Is reply",
+            "format": "boolean"
+          },
+          "isPinned": {
+            "label": "Pinned",
+            "format": "boolean"
+          },
+          "isHearted": {
+            "label": "Hearted",
+            "format": "boolean"
+          },
+          "commentUrl": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
