@@ -41,6 +41,7 @@ ACTORS = [
     "okzqhWY9H5jc3PE2K",                          # app-store-scraper
     "vdhmgFwSd2C2D47pc",                          # youtube-channel-scraper
     "dvBEtdCvmquBZ6Gwm",                          # pinterest-scraper
+    "9TFWy4xGKScL4hI5i",                          # telegram-channel-scraper
 ]
 
 

@@ -1,0 +1,50 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Posts",
+      "transformation": {
+        "fields": [
+          "channel",
+          "date",
+          "text",
+          "views",
+          "reactions",
+          "links",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "channel": {
+            "label": "Channel"
+          },
+          "date": {
+            "label": "Date",
+            "format": "date"
+          },
+          "text": {
+            "label": "Text"
+          },
+          "views": {
+            "label": "Views",
+            "format": "number"
+          },
+          "reactions": {
+            "label": "Reactions",
+            "format": "number"
+          },
+          "links": {
+            "label": "Links",
+            "format": "array"
+          },
+          "url": {
+            "label": "Post",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

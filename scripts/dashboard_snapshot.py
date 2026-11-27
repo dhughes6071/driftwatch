@@ -42,6 +42,7 @@ ACTORS = [  # id, name, short label
     ("okzqhWY9H5jc3PE2K", "app-store-scraper", "App Store Apps"),
     ("vdhmgFwSd2C2D47pc", "youtube-channel-scraper", "YouTube Channels"),
     ("dvBEtdCvmquBZ6Gwm", "pinterest-scraper", "Pinterest"),
+    ("9TFWy4xGKScL4hI5i", "telegram-channel-scraper", "Telegram"),
 ]
 
 

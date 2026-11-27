@@ -1,0 +1,69 @@
+{
+  "title": "Telegram Channel Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "channels": {
+      "title": "Telegram channels",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "https://t.me/durov",
+        "@telegram"
+      ],
+      "description": "Public channel links or @usernames, one per line (t.me/name, t.me/s/name or @name)."
+    },
+    "maxPostsPerChannel": {
+      "title": "Maximum posts per channel",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 100,
+      "description": "Newest first. Channels can have tens of thousands of posts."
+    },
+    "postsAfter": {
+      "title": "Only posts after",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Stop at posts older than this date (YYYY-MM-DD)."
+    },
+    "searchInChannel": {
+      "title": "Search inside the channels (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only posts matching these words, using Telegram's own channel search."
+    },
+    "includeChannelInfo": {
+      "title": "Add a row per channel",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds one row per channel: title, description, subscribers, photo, video, file and link counts, verified badge."
+    },
+    "onlyChannelInfo": {
+      "title": "Only channel info (no posts)",
+      "type": "boolean",
+      "default": false,
+      "description": "Just the channel rows, for checking many channels' size quickly."
+    },
+    "maxResults": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

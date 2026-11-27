@@ -46,6 +46,14 @@ TASKS = {
         ("pinterest-profile-pins", "A creator's latest Pinterest pins", "Pinterest User Pins Scraper", "A Pinterest profile's stats plus the pins it created, with links and images.", {"urls": ["marthastewart"], "includeProfilePins": True, "maxPinsPerSource": 200}, ["urls", "includeProfilePins", "maxPinsPerSource"]),
         ("pinterest-recipe-pins", "Recipe pins and the sites they link to", "Pinterest Recipe Pins Scraper", "Recipe pins from Pinterest search with the food blogs and sites they link to.", {"searchQueries": ["easy dinner recipes"], "maxPinsPerSource": 300, "onlyWithLink": True}, ["searchQueries", "maxPinsPerSource"]),
     ],
+    "9TFWy4xGKScL4hI5i": [  # Telegram Channel Scraper
+        ("telegram-channel-posts", "Latest posts from Telegram channels", "Telegram Channel Posts Scraper", "Latest posts from public Telegram channels with text, views, reactions, links and media.", {"channels": ["https://t.me/durov", "@telegram"], "maxPostsPerChannel": 100}, ["channels", "maxPostsPerChannel"]),
+        ("telegram-channel-archive", "A Telegram channel's posts since a date", "Telegram Channel Archive Scraper", "Every post a public Telegram channel published since a date, with views and links.", {"channels": ["@bbcrussian"], "postsAfter": "2026-11-01", "maxPostsPerChannel": 5000}, ["channels", "postsAfter", "maxPostsPerChannel"]),
+        ("telegram-channel-subscribers", "Subscriber counts for Telegram channels", "Telegram Channel Subscribers Checker", "Subscribers, description and media counts for any public Telegram channels.", {"channels": ["durov", "telegram", "bbcrussian"], "onlyChannelInfo": True}, ["channels"]),
+        ("telegram-keyword-search", "Telegram posts mentioning a keyword", "Telegram Channel Keyword Search", "Posts in public Telegram channels that mention your keyword, using Telegram's channel search.", {"channels": ["@telegram"], "searchInChannel": "stars", "maxPostsPerChannel": 200}, ["channels", "searchInChannel"]),
+        ("telegram-news-channels", "News from Telegram channels", "Telegram News Channels Scraper", "Recent posts from Telegram news channels with exact times, views and links.", {"channels": ["@bbcrussian"], "maxPostsPerChannel": 300, "includeChannelInfo": True}, ["channels", "maxPostsPerChannel", "includeChannelInfo"]),
+        ("telegram-posts-for-ai", "Telegram posts for AI and analysis", "Telegram Posts for AI and Sentiment Analysis", "Clean, dated text from public Telegram channels for LLMs, research and sentiment analysis.", {"channels": ["https://t.me/durov"], "maxPostsPerChannel": 1000}, ["channels", "maxPostsPerChannel", "postsAfter"]),
+    ],
 }
 
 def main(aid: str) -> None:

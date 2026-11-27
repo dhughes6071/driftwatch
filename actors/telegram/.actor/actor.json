@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "telegram-channel-scraper",
+  "title": "Telegram Channel Scraper",
+  "description": "Posts from public Telegram channels: text, date, views, reactions, links, hashtags, photos, videos, forwards and replies. Plus channel subscribers and description. Search inside a channel, date cutoff, no login.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 256
+}
