@@ -1,0 +1,99 @@
+{
+  "title": "Substack Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "publications": {
+      "title": "Newsletters",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Substack newsletters: a subdomain (lenny), a substack.com address, or a custom domain (https://www.lennysnewsletter.com).",
+      "prefill": [
+        "lenny"
+      ]
+    },
+    "postUrls": {
+      "title": "Post links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Individual posts (\u2026/p/<slug>)."
+    },
+    "searchQueries": {
+      "title": "Find newsletters by keyword",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Topics or names, e.g. ai agents, personal finance. Each found newsletter is a row."
+    },
+    "categories": {
+      "title": "Category leaderboards",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Substack categories: culture, technology, business, us-politics, finance, food, podcast, sports, art, world-politics, health-politics, news, fashion, music, faith, climate, science, literature, fiction, health, design, travel, parenting, philosophy, comics, international, crypto, history, humor, education, film-and-tv, home-garden, games, beauty, photography. Gives the top paid newsletters in each."
+    },
+    "maxPublicationsPerSearch": {
+      "title": "Newsletters per keyword or category",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "description": "How many newsletters to take from each search or leaderboard."
+    },
+    "scrapeFoundPublications": {
+      "title": "Also get posts of found newsletters",
+      "type": "boolean",
+      "default": false,
+      "description": "Read the posts of every newsletter found by keyword or category, as if you had listed them."
+    },
+    "maxPostsPerPublication": {
+      "title": "Maximum posts per newsletter",
+      "type": "integer",
+      "minimum": 1,
+      "default": 50,
+      "description": "Newest first."
+    },
+    "postedAfter": {
+      "title": "Posted after",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Only posts published after this date (YYYY-MM-DD)."
+    },
+    "includeContent": {
+      "title": "Full post text",
+      "type": "boolean",
+      "default": false,
+      "description": "Add each post's full text and HTML. Paid posts give the free preview that Substack shows everyone. Charged as a post with content instead of a post."
+    },
+    "includeComments": {
+      "title": "Comments",
+      "type": "boolean",
+      "default": false,
+      "description": "Add every comment and reply of each post as its own row."
+    },
+    "maxCommentsPerPost": {
+      "title": "Maximum comments per post",
+      "type": "integer",
+      "minimum": 1,
+      "default": 200,
+      "description": "Best comments first, with their replies."
+    },
+    "maxResults": {
+      "title": "Maximum rows in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

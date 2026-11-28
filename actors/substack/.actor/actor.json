@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "substack-scraper",
+  "title": "Substack Scraper",
+  "description": "Posts from any Substack newsletter, custom domains included: date, authors, likes, comments, restacks, full text and every comment. Find newsletters by keyword or category. From $0.30 per 1,000.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

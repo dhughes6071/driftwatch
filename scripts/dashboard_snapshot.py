@@ -53,6 +53,7 @@ ACTORS = [  # id, name, short label
     ("prtuQ2hWcbT8tYd2x", "wellfound-jobs-scraper", "Wellfound"),
     ("0d7eSu1U2fdu9jNVy", "vinted-scraper", "Vinted"),
     ("aCfxL4kg9ZugX2b44", "yahoo-finance-scraper", "Yahoo Finance"),
+    ("KpfCKPbdfgFf0vFUb", "substack-scraper", "Substack"),
 ]
 
 

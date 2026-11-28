@@ -1,0 +1,62 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Data",
+      "transformation": {
+        "fields": [
+          "dataType",
+          "title",
+          "name",
+          "authors",
+          "publishedAt",
+          "likes",
+          "comments",
+          "isPaid",
+          "body",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "dataType": {
+            "label": "Type"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "name": {
+            "label": "Newsletter"
+          },
+          "authors": {
+            "label": "Authors",
+            "format": "array"
+          },
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "likes": {
+            "label": "Likes",
+            "format": "number"
+          },
+          "comments": {
+            "label": "Comments",
+            "format": "number"
+          },
+          "isPaid": {
+            "label": "Paid"
+          },
+          "body": {
+            "label": "Comment"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -134,6 +134,14 @@ TASKS = {
         ("yahoo-finance-options-chain", "Options chain", "Yahoo Finance Options Chain", "Calls and puts with strike, bid, ask, volume, open interest and implied volatility.", {"symbols": ["TSLA"], "include": ["options"], "optionExpirations": 3}, ["symbols", "include", "optionExpirations"]),
         ("yahoo-finance-crypto-prices", "Crypto prices", "Yahoo Finance Crypto Prices", "Bitcoin, Ethereum and other crypto quotes with 1 year of daily prices.", {"symbols": ["BTC-USD", "ETH-USD", "SOL-USD"], "include": ["quote", "history"], "historyRange": "1y"}, ["symbols", "include", "historyRange"]),
     ],
+    "KpfCKPbdfgFf0vFUb": [  # Substack Scraper
+        ("substack-newsletter-posts", "All posts of a newsletter", "Substack Newsletter Posts", "Every post of the newsletters you list with likes, comments, restacks and word count.", {"publications": ["lenny", "noahpinion"], "maxPostsPerPublication": 200}, ["publications", "maxPostsPerPublication"]),
+        ("substack-full-text", "Posts with full text", "Substack Posts Full Text", "Newsletter posts with their full text and HTML, for analysis or AI.", {"publications": ["pragmaticengineer"], "maxPostsPerPublication": 50, "includeContent": True}, ["publications", "includeContent"]),
+        ("substack-comments", "Comments on posts", "Substack Comments Scraper", "Every comment and reply on a newsletter's recent posts.", {"publications": ["noahpinion"], "maxPostsPerPublication": 20, "includeComments": True}, ["publications", "includeComments"]),
+        ("substack-top-newsletters", "Top newsletters by category", "Top Substack Newsletters by Category", "The top paid newsletters in Substack's categories, with author and subscriber range.", {"categories": ["technology", "finance", "business"], "maxPublicationsPerSearch": 50}, ["categories", "maxPublicationsPerSearch"]),
+        ("substack-find-newsletters", "Find newsletters by topic", "Find Substack Newsletters", "Newsletters about any topic, with description, author and links, for outreach or sponsorships.", {"searchQueries": ["ai agents", "personal finance"], "maxPublicationsPerSearch": 50}, ["searchQueries", "maxPublicationsPerSearch"]),
+        ("substack-new-posts", "New posts since a date", "Substack New Posts Monitor", "Posts published after a date by the newsletters you follow.", {"publications": ["lenny", "thegeneralist", "astralcodexten"], "postedAfter": "2026-11-01", "maxPostsPerPublication": 100}, ["publications", "postedAfter"]),
+    ],
 }
 
 def main(aid: str) -> None:
