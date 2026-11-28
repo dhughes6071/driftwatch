@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "yahoo-finance-scraper",
+  "title": "Yahoo Finance Scraper",
+  "description": "Yahoo Finance data for stocks, ETFs, indexes, crypto and currencies: quotes, profile and stats, price history, financials, options, news and screeners. From $0.20 per 1,000 rows.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

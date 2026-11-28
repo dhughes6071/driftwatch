@@ -51,6 +51,7 @@ ACTORS = [
     "vm2wdR7qbKttFQwMt",                          # zillow-scraper
     "prtuQ2hWcbT8tYd2x",                          # wellfound-jobs-scraper
     "0d7eSu1U2fdu9jNVy",                          # vinted-scraper
+    "aCfxL4kg9ZugX2b44",                          # yahoo-finance-scraper
 ]
 
 

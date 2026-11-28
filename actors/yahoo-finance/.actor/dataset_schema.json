@@ -1,0 +1,66 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Data",
+      "transformation": {
+        "fields": [
+          "dataType",
+          "symbol",
+          "name",
+          "price",
+          "changePercent",
+          "marketCap",
+          "date",
+          "close",
+          "volume",
+          "sector",
+          "title"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "dataType": {
+            "label": "Type"
+          },
+          "symbol": {
+            "label": "Symbol"
+          },
+          "name": {
+            "label": "Name"
+          },
+          "price": {
+            "label": "Price",
+            "format": "number"
+          },
+          "changePercent": {
+            "label": "Change %",
+            "format": "number"
+          },
+          "marketCap": {
+            "label": "Market cap",
+            "format": "number"
+          },
+          "date": {
+            "label": "Date"
+          },
+          "close": {
+            "label": "Close",
+            "format": "number"
+          },
+          "volume": {
+            "label": "Volume",
+            "format": "number"
+          },
+          "sector": {
+            "label": "Sector"
+          },
+          "title": {
+            "label": "Headline"
+          }
+        }
+      }
+    }
+  }
+}

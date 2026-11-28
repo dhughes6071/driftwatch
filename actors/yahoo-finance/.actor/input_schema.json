@@ -1,0 +1,210 @@
+{
+  "title": "Yahoo Finance Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "symbols": {
+      "title": "Symbols",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Yahoo Finance tickers: stocks (AAPL), ETFs (SPY), indexes (^GSPC), crypto (BTC-USD), currencies (EURUSD=X), futures (GC=F), non-US stocks (SAP.DE, 7203.T).",
+      "prefill": [
+        "AAPL",
+        "MSFT",
+        "NVDA"
+      ]
+    },
+    "searchQueries": {
+      "title": "Company names",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Names to look up (e.g. Tesla, Novo Nordisk); the best-matching symbol is used."
+    },
+    "screeners": {
+      "title": "Screeners",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "day_gainers",
+          "day_losers",
+          "most_actives",
+          "most_shorted_stocks",
+          "undervalued_growth_stocks",
+          "growth_technology_stocks",
+          "undervalued_large_caps",
+          "aggressive_small_caps",
+          "small_cap_gainers",
+          "conservative_foreign_funds",
+          "high_yield_bond",
+          "top_mutual_funds",
+          "portfolio_anchors",
+          "solid_large_growth_funds",
+          "all_cryptocurrencies_us"
+        ],
+        "enumTitles": [
+          "Day gainers",
+          "Day losers",
+          "Most actives",
+          "Most shorted stocks",
+          "Undervalued growth stocks",
+          "Growth technology stocks",
+          "Undervalued large caps",
+          "Aggressive small caps",
+          "Small cap gainers",
+          "Conservative foreign funds",
+          "High yield bond funds",
+          "Top mutual funds",
+          "Portfolio anchors",
+          "Solid large growth funds",
+          "All cryptocurrencies (US)"
+        ]
+      },
+      "description": "Yahoo's ready-made lists. Every symbol in them is added."
+    },
+    "screenerLimit": {
+      "title": "Symbols per screener",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "description": "How many symbols to take from each screener."
+    },
+    "include": {
+      "title": "Data to get",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "quote",
+          "profile",
+          "history",
+          "financials",
+          "options",
+          "news"
+        ],
+        "enumTitles": [
+          "Quote (price, change, volume, market cap, P/E\u2026)",
+          "Company profile and key statistics",
+          "Price history (OHLCV)",
+          "Financial statements",
+          "Options chains",
+          "News"
+        ]
+      },
+      "default": [
+        "quote",
+        "profile"
+      ],
+      "description": "Pick one or more. Quote and profile give one row per symbol; history, financials, options and news give many rows per symbol."
+    },
+    "historyRange": {
+      "title": "History range",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "1d",
+        "5d",
+        "1mo",
+        "3mo",
+        "6mo",
+        "1y",
+        "2y",
+        "5y",
+        "10y",
+        "ytd",
+        "max"
+      ],
+      "default": "1y",
+      "description": "How far back, unless you set a start date."
+    },
+    "historyInterval": {
+      "title": "History interval",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "1m",
+        "2m",
+        "5m",
+        "15m",
+        "30m",
+        "60m",
+        "90m",
+        "1h",
+        "1d",
+        "5d",
+        "1wk",
+        "1mo",
+        "3mo"
+      ],
+      "default": "1d",
+      "description": "Bar size. Yahoo keeps 1-minute bars for 7 days and other intraday bars for 60 days."
+    },
+    "startDate": {
+      "title": "History start date",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Optional, instead of the range (YYYY-MM-DD)."
+    },
+    "endDate": {
+      "title": "History end date",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Optional (YYYY-MM-DD). Defaults to today."
+    },
+    "financialsPeriod": {
+      "title": "Financial statements",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "annual",
+        "quarterly",
+        "both"
+      ],
+      "enumTitles": [
+        "Annual",
+        "Quarterly",
+        "Both"
+      ],
+      "default": "annual",
+      "description": "Revenue, profit, EPS, assets, debt, cash flow and more, one row per period."
+    },
+    "optionExpirations": {
+      "title": "Option expirations",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 1,
+      "description": "How many expiration dates per symbol, nearest first."
+    },
+    "newsCount": {
+      "title": "News per symbol",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10,
+      "description": "Latest news articles per symbol."
+    },
+    "maxResults": {
+      "title": "Maximum rows in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

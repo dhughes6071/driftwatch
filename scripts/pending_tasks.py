@@ -126,6 +126,14 @@ TASKS = {
         ("vinted-new-with-tags", "New with tags only", "Vinted New With Tags Items", "Only new-with-tags listings for a brand, cheapest first.", {"searches": ["zara"], "country": "ES", "conditions": ["newWithTags"], "sort": "priceLow"}, ["searches", "country", "conditions", "sort"]),
         ("vinted-item-details", "Listings with description and seller", "Vinted Listings with Details", "Vinted listings with description, colour, category and the seller's rating and reviews.", {"searches": ["ralph lauren"], "country": "IT", "includeDetails": True, "maxItemsPerSearch": 100}, ["searches", "country", "includeDetails"]),
     ],
+    "aCfxL4kg9ZugX2b44": [  # Yahoo Finance Scraper
+        ("yahoo-finance-stock-quotes", "Stock quotes with fundamentals", "Yahoo Finance Stock Quotes", "Live quotes with company profile, key statistics and analyst targets for your symbols.", {"symbols": ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"], "include": ["quote", "profile"]}, ["symbols", "include"]),
+        ("yahoo-finance-day-gainers", "Today's top gainers", "Yahoo Finance Day Gainers", "Today's biggest gainers on Yahoo Finance with price, change, volume and market cap.", {"screeners": ["day_gainers"], "include": ["quote"]}, ["screeners", "include"]),
+        ("yahoo-finance-historical-prices", "Historical stock prices (OHLCV)", "Yahoo Finance Historical Prices", "Daily open, high, low, close, adjusted close and volume for 10 years.", {"symbols": ["AAPL", "SPY"], "include": ["history"], "historyRange": "10y", "historyInterval": "1d"}, ["symbols", "include", "historyRange", "historyInterval"]),
+        ("yahoo-finance-financial-statements", "Financial statements", "Yahoo Finance Financial Statements", "Annual and quarterly revenue, profit, EPS, balance sheet and cash flow.", {"symbols": ["AAPL", "MSFT"], "include": ["financials"], "financialsPeriod": "both"}, ["symbols", "include", "financialsPeriod"]),
+        ("yahoo-finance-options-chain", "Options chain", "Yahoo Finance Options Chain", "Calls and puts with strike, bid, ask, volume, open interest and implied volatility.", {"symbols": ["TSLA"], "include": ["options"], "optionExpirations": 3}, ["symbols", "include", "optionExpirations"]),
+        ("yahoo-finance-crypto-prices", "Crypto prices", "Yahoo Finance Crypto Prices", "Bitcoin, Ethereum and other crypto quotes with 1 year of daily prices.", {"symbols": ["BTC-USD", "ETH-USD", "SOL-USD"], "include": ["quote", "history"], "historyRange": "1y"}, ["symbols", "include", "historyRange"]),
+    ],
 }
 
 def main(aid: str) -> None:
