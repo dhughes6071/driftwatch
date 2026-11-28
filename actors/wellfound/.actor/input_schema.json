@@ -1,0 +1,111 @@
+{
+  "title": "Wellfound Jobs Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "roles": {
+      "title": "Roles",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Job roles as Wellfound names them, e.g. software engineer, product designer, data scientist, product manager, sales. One per line.",
+      "prefill": [
+        "software engineer"
+      ]
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Cities (San Francisco, New York, London, Berlin\u2026) or \"remote\". Each role is searched in each location. Leave empty for all locations.",
+      "prefill": [
+        "San Francisco",
+        "remote"
+      ]
+    },
+    "startUrls": {
+      "title": "Wellfound links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Wellfound role, location or remote pages (wellfound.com/role/\u2026, /location/\u2026) or company pages (wellfound.com/company/\u2026) for all of a company's jobs."
+    },
+    "jobTypes": {
+      "title": "Job types",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "full-time",
+          "contract",
+          "internship",
+          "cofounder"
+        ],
+        "enumTitles": [
+          "Full-time",
+          "Contract",
+          "Internship",
+          "Cofounder"
+        ]
+      },
+      "description": "Keep only these. Empty for all."
+    },
+    "remoteOnly": {
+      "title": "Remote jobs only",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep only jobs that can be done remotely."
+    },
+    "minSalary": {
+      "title": "Minimum salary",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "Keep jobs whose top of the salary range is at least this (in the job's currency, yearly)."
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "Keep jobs posted in the last N days."
+    },
+    "maxJobsPerSearch": {
+      "title": "Maximum jobs per search",
+      "type": "integer",
+      "minimum": 1,
+      "default": 500,
+      "description": "Cap per role/location search or link. Wellfound shows 20 companies per page, with up to 3 matching jobs each."
+    },
+    "includeCompanyDetails": {
+      "title": "Company details",
+      "type": "boolean",
+      "default": false,
+      "description": "Open each company's page for its website, domain, LinkedIn, Twitter, total raised, markets and open job count. Charged as a job with company details instead of a plain job."
+    },
+    "allCompanyJobs": {
+      "title": "All jobs of each company",
+      "type": "boolean",
+      "default": false,
+      "description": "With company details on: also add the company's other open jobs (Wellfound's search shows up to 3 per company). They come with a short description and matchedSearch: false."
+    },
+    "maxResults": {
+      "title": "Maximum jobs in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Keep the default: Apify datacenter IPs, with residential as a fallback for security checks. Included in the price."
+    }
+  }
+}

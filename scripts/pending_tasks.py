@@ -110,6 +110,14 @@ TASKS = {
         ("zillow-property-details", "Property details by zpid", "Zillow Property Details Scraper", "Full property details for Zillow homes: description, price history, photos, facts and listing contact.", {"zpids": ["70344560"]}, ["zpids"]),
         ("zillow-zip-code", "Homes in a zip code", "Zillow Zip Code Scraper", "Every home for sale in a zip code with property details.", {"locations": ["78704"], "includeDetails": True, "maxItemsPerSearch": 300}, ["locations", "includeDetails"]),
     ],
+    "prtuQ2hWcbT8tYd2x": [  # Wellfound Jobs Scraper
+        ("wellfound-remote-engineering-jobs", "Remote engineering jobs at startups", "Remote Startup Engineering Jobs", "Remote software engineering jobs at startups on Wellfound, with salary and equity ranges.", {"roles": ["software engineer"], "locations": ["remote"], "maxJobsPerSearch": 500}, ["roles", "locations", "maxJobsPerSearch"]),
+        ("wellfound-san-francisco-jobs", "Startup jobs in San Francisco", "San Francisco Startup Jobs", "Startup jobs in San Francisco by role, with salary, equity and company stage.", {"roles": ["software engineer", "product manager", "product designer"], "locations": ["San Francisco"]}, ["roles", "locations"]),
+        ("wellfound-new-york-jobs", "All startup jobs in New York", "New York Startup Jobs", "Every startup job listed on Wellfound in New York.", {"locations": ["New York"], "maxJobsPerSearch": 2000}, ["locations", "maxJobsPerSearch"]),
+        ("wellfound-funded-startups-hiring", "Funded startups hiring, with company details", "Funded Startups Hiring (Leads)", "Startups hiring now with website, LinkedIn, total raised and markets, for sales and recruiting.", {"roles": ["sales"], "locations": ["remote"], "includeCompanyDetails": True}, ["roles", "locations", "includeCompanyDetails"]),
+        ("wellfound-high-salary-jobs", "Startup jobs paying $150k+", "High-Salary Startup Jobs ($150K+)", "Startup jobs with a salary range reaching $150,000 or more, posted in the last 30 days.", {"roles": ["software engineer", "data scientist"], "locations": ["remote", "San Francisco"], "minSalary": 150000, "postedWithinDays": 30}, ["roles", "locations", "minSalary", "postedWithinDays"]),
+        ("wellfound-company-jobs", "All jobs at a startup", "Wellfound Company Jobs", "Every open job at the startups you list, with company website, LinkedIn and funding.", {"startUrls": ["https://wellfound.com/company/tasklet"]}, ["startUrls"]),
+    ],
 }
 
 def main(aid: str) -> None:

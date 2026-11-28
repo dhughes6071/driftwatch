@@ -1,0 +1,65 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Jobs",
+      "transformation": {
+        "fields": [
+          "companyLogo",
+          "title",
+          "companyName",
+          "salaryText",
+          "equityText",
+          "remotePolicy",
+          "locations",
+          "jobType",
+          "companyStage",
+          "postedAt",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyLogo": {
+            "label": "Logo",
+            "format": "image"
+          },
+          "title": {
+            "label": "Job"
+          },
+          "companyName": {
+            "label": "Company"
+          },
+          "salaryText": {
+            "label": "Salary"
+          },
+          "equityText": {
+            "label": "Equity"
+          },
+          "remotePolicy": {
+            "label": "Remote"
+          },
+          "locations": {
+            "label": "Locations",
+            "format": "array"
+          },
+          "jobType": {
+            "label": "Type"
+          },
+          "companyStage": {
+            "label": "Stage"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

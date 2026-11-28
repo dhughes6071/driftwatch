@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#E8590C'/><stop offset='1' stop-color='#8F2D06'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/>
+<path d='M256 96 C300 140 318 196 312 256 L200 256 C194 196 212 140 256 96 Z' fill='none' stroke='#fff' stroke-width='20' stroke-linejoin='round'/>
+<circle cx='256' cy='178' r='22' fill='#fff'/>
+<path d='M204 230 L162 280 L210 270 Z M308 230 L350 280 L302 270 Z' fill='#fff'/>
+<path d='M228 270 Q256 330 284 270' fill='#FFC93C'/>
+<text x='256' y='380' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='40' fill='#fff' letter-spacing='6' opacity='0.9'>STARTUP</text>
+<text x='256' y='446' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='68' fill='#fff' letter-spacing='4'>JOBS</text></svg>
