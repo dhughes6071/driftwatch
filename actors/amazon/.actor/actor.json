@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-product-scraper",
+  "title": "Amazon Product Scraper",
+  "description": "Amazon products from search, category, Best Sellers and product pages on 21 marketplaces: price, rating, reviews, bought past month, seller, sales rank, specs. Past the 7-page limit. From $1 per 1,000.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 2048
+}

@@ -47,6 +47,7 @@ ACTORS = [
     "r1FIm8vP5lUdf18so",                          # website-content-crawler-markdown
     "uHp550vtkguEp5JpQ",                          # seek-jobs-scraper
     "GD1o8oZjopnJIngEC",                          # website-screenshot-generator
+    "E7Or0738PrCNhs1mP",                          # amazon-product-scraper
 ]
 
 

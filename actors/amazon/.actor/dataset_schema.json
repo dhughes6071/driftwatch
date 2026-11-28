@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Products",
+      "transformation": {
+        "fields": [
+          "image",
+          "title",
+          "price",
+          "currency",
+          "listPrice",
+          "rating",
+          "reviewsCount",
+          "boughtPastMonth",
+          "brand",
+          "rank",
+          "asin",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "image": {
+            "label": "Image",
+            "format": "image"
+          },
+          "title": {
+            "label": "Product"
+          },
+          "price": {
+            "label": "Price",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency"
+          },
+          "listPrice": {
+            "label": "List price",
+            "format": "number"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewsCount": {
+            "label": "Ratings",
+            "format": "number"
+          },
+          "boughtPastMonth": {
+            "label": "Bought last month",
+            "format": "number"
+          },
+          "brand": {
+            "label": "Brand"
+          },
+          "rank": {
+            "label": "Best Sellers rank",
+            "format": "number"
+          },
+          "asin": {
+            "label": "ASIN"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

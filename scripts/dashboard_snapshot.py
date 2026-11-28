@@ -48,6 +48,7 @@ ACTORS = [  # id, name, short label
     ("r1FIm8vP5lUdf18so", "website-content-crawler-markdown", "Website Markdown"),
     ("uHp550vtkguEp5JpQ", "seek-jobs-scraper", "SEEK Jobs"),
     ("GD1o8oZjopnJIngEC", "website-screenshot-generator", "Screenshots"),
+    ("E7Or0738PrCNhs1mP", "amazon-product-scraper", "Amazon"),
 ]
 
 

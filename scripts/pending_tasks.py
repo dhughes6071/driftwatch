@@ -94,6 +94,14 @@ TASKS = {
         ("element-screenshot", "Screenshot of one element", "Element Screenshot (CSS Selector)", "Capture just one part of a page, such as a header or pricing table, by CSS selector.", {"urls": ["https://www.python.org"], "selector": "header"}, ["urls", "selector"]),
         ("dark-mode-screenshot", "Dark mode screenshots", "Dark Mode Website Screenshot", "Screenshots of websites in their dark theme, as JPEG.", {"urls": ["https://github.com", "https://developer.mozilla.org"], "darkMode": True, "format": "jpeg"}, ["urls", "darkMode", "format"]),
     ],
+    "E7Or0738PrCNhs1mP": [  # Amazon Product Scraper
+        ("amazon-search-scraper", "Amazon search results", "Amazon Search Results Scraper", "Products from Amazon searches with price, list price, rating, ratings count and bought in past month.", {"keywords": ["wireless earbuds", "standing desk"], "maxResultsPerSearch": 200}, ["keywords", "maxResultsPerSearch"]),
+        ("amazon-best-sellers", "Amazon Best Sellers top 100", "Amazon Best Sellers Scraper", "The top 100 Best Sellers in an Amazon category, with rank, price and rating.", {"startUrls": ["https://www.amazon.com/Best-Sellers-Kitchen-Dining/zgbs/kitchen"]}, ["startUrls"]),
+        ("amazon-product-details", "Amazon product details by ASIN", "Amazon Product Details by ASIN", "Full product details for a list of ASINs: seller, sales rank, bullet points, images, variants and specs.", {"asins": ["B0BQPNMXQV", "0593135202"]}, ["asins", "marketplace"]),
+        ("amazon-price-tracker", "Amazon price tracking", "Amazon Price Tracker", "Current price, list price and deal badges for products in a search, cheapest first.", {"keywords": ["air fryer"], "sort": "price-low", "maxResultsPerSearch": 100}, ["keywords", "sort", "maxResultsPerSearch"]),
+        ("amazon-uk-scraper", "Amazon UK products", "Amazon UK Product Scraper", "Products from amazon.co.uk searches with prices in GBP as UK shoppers see them.", {"keywords": ["dog bed"], "marketplace": "UK", "maxResultsPerSearch": 100}, ["keywords", "marketplace"]),
+        ("amazon-germany-scraper", "Amazon Germany products", "Amazon.de Product Scraper", "Products from amazon.de searches with prices in EUR as German shoppers see them.", {"keywords": ["kaffeemaschine"], "marketplace": "DE", "maxResultsPerSearch": 100}, ["keywords", "marketplace"]),
+    ],
 }
 
 def main(aid: str) -> None:

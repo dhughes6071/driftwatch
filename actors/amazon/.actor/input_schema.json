@@ -1,0 +1,159 @@
+{
+  "title": "Amazon Product Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Search keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One search per line, as you'd type it on Amazon.",
+      "prefill": [
+        "wireless earbuds"
+      ]
+    },
+    "startUrls": {
+      "title": "Amazon links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Search results, category pages (/b?node=…), Best Sellers / New Releases / Movers & Shakers lists, or product pages, from any Amazon marketplace. The marketplace is taken from each link."
+    },
+    "asins": {
+      "title": "ASINs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Product IDs (10 letters and digits, e.g. B0BQPNMXQV) to fetch with full details, on the marketplace below."
+    },
+    "marketplace": {
+      "title": "Marketplace",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "US",
+        "UK",
+        "DE",
+        "FR",
+        "IT",
+        "ES",
+        "NL",
+        "BE",
+        "SE",
+        "PL",
+        "IE",
+        "CA",
+        "MX",
+        "BR",
+        "AU",
+        "JP",
+        "IN",
+        "SG",
+        "AE",
+        "SA",
+        "TR"
+      ],
+      "enumTitles": [
+        "United States (amazon.com)",
+        "United Kingdom (amazon.co.uk)",
+        "Germany (amazon.de)",
+        "France (amazon.fr)",
+        "Italy (amazon.it)",
+        "Spain (amazon.es)",
+        "Netherlands (amazon.nl)",
+        "Belgium (amazon.com.be)",
+        "Sweden (amazon.se)",
+        "Poland (amazon.pl)",
+        "Ireland (amazon.ie)",
+        "Canada (amazon.ca)",
+        "Mexico (amazon.com.mx)",
+        "Brazil (amazon.com.br)",
+        "Australia (amazon.com.au)",
+        "Japan (amazon.co.jp)",
+        "India (amazon.in)",
+        "Singapore (amazon.sg)",
+        "UAE (amazon.ae)",
+        "Saudi Arabia (amazon.sa)",
+        "Turkey (amazon.com.tr)"
+      ],
+      "default": "US",
+      "description": "For keywords and ASINs. Prices come in that marketplace's currency, seen from that country."
+    },
+    "sort": {
+      "title": "Sort by",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "featured",
+        "price-low",
+        "price-high",
+        "reviews",
+        "newest",
+        "bestsellers"
+      ],
+      "enumTitles": [
+        "Featured (Amazon's default)",
+        "Price: low to high",
+        "Price: high to low",
+        "Average customer review",
+        "Newest arrivals",
+        "Best sellers"
+      ],
+      "default": "featured",
+      "description": "Order of search results."
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "integer",
+      "minimum": 0,
+      "description": "In the marketplace's currency, whole units.",
+      "nullable": true
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "integer",
+      "minimum": 0,
+      "description": "In the marketplace's currency, whole units.",
+      "nullable": true
+    },
+    "maxResultsPerSearch": {
+      "title": "Maximum products per search or list",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "description": "Amazon shows about 7 pages (~330 products) per search. Above that, the Actor continues search by search through price ranges to get more."
+    },
+    "includeDetails": {
+      "title": "Full product details",
+      "type": "boolean",
+      "default": false,
+      "description": "Open each product's page for seller, availability, delivery, sales rank, rating breakdown, bullet points, description, all images, variants and specs. Charged as a product with details ($3 per 1,000 on amazon.com, $6 on other marketplaces) instead of a search row."
+    },
+    "maxResults": {
+      "title": "Maximum products in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "maxConcurrency": {
+      "title": "Parallel product pages",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 10,
+      "description": "How many product pages to load at once."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Keep the default: amazon.com uses Apify datacenter IPs with US residential as a fallback; other marketplaces use residential IPs in their own country. Included in the price."
+    }
+  }
+}
