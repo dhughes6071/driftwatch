@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Screenshots",
+      "transformation": {
+        "fields": [
+          "screenshotUrl",
+          "url",
+          "title",
+          "statusCode",
+          "format",
+          "bytes",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "screenshotUrl": {
+            "label": "Screenshot",
+            "format": "image"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "statusCode": {
+            "label": "HTTP",
+            "format": "number"
+          },
+          "format": {
+            "label": "Format"
+          },
+          "bytes": {
+            "label": "Bytes",
+            "format": "number"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  }
+}

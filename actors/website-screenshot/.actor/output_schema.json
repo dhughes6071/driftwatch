@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Screenshot output",
+  "description": "One row per URL in the default dataset; the images in the default key-value store.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Screenshots",
+      "description": "One row per page with a link to its screenshot.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "files": {
+      "type": "string",
+      "title": "Image files",
+      "description": "The screenshot files.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Screenshots taken, failed and blocked.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "website-screenshot-generator",
+  "title": "Website Screenshot Generator",
+  "description": "Screenshots of any web page with a real Chrome browser: full page or visible area, desktop or mobile (iPhone), PNG, JPEG or PDF, one element only, dark mode, cookie banners hidden, lazy images loaded. $3 per 1,000 screenshots.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 1024,
+  "maxMemoryMbytes": 8192,
+  "defaultMemoryMbytes": 4096
+}

@@ -86,6 +86,14 @@ TASKS = {
         ("seek-high-salary-jobs", "Jobs paying $150k+ in Australia", "SEEK High-Salary Jobs ($150K+)", "SEEK jobs paying $150,000 a year or more, with salary text, company profile and full descriptions.", {"keywords": ["manager"], "salaryMin": 150000, "maxJobsPerSearch": 500}, ["keywords", "salaryMin", "maxJobsPerSearch"]),
         ("seek-recruiter-leads", "Employers hiring today, with contacts", "SEEK Hiring Companies & Contacts", "Jobs listed today on SEEK with advertiser, verified status, company size and any emails or phones in the ad.", {"keywords": ["sales"], "postedWithinDays": "1", "maxJobsPerSearch": 500}, ["keywords", "postedWithinDays"]),
     ],
+    "GD1o8oZjopnJIngEC": [  # Website Screenshot Generator
+        ("full-page-screenshot", "Full-page screenshots of websites", "Full-Page Website Screenshot", "Full-page PNG screenshots of any list of websites, cookie banners hidden.", {"urls": ["https://apify.com", "https://www.python.org"], "fullPage": True}, ["urls", "fullPage"]),
+        ("mobile-screenshot", "Mobile (iPhone) screenshots", "Mobile Website Screenshot (iPhone)", "Screenshots of websites as they look on an iPhone, at 3x sharpness.", {"urls": ["https://stripe.com", "https://vercel.com"], "device": "mobile", "fullPage": False}, ["urls", "device", "fullPage"]),
+        ("website-to-pdf", "Save web pages as PDF", "Website to PDF Converter", "Save any web page as a PDF with backgrounds, for archives and records.", {"urls": ["https://en.wikipedia.org/wiki/Web_scraping"], "format": "pdf"}, ["urls", "format"]),
+        ("competitor-homepage-screenshots", "Competitor homepage screenshots", "Competitor Homepage Screenshots", "Desktop screenshots of competitor homepages to track design and offer changes over time.", {"urls": ["https://www.shopify.com", "https://www.wix.com", "https://www.squarespace.com"], "fullPage": True, "scrollToBottom": True}, ["urls", "scrollToBottom"]),
+        ("element-screenshot", "Screenshot of one element", "Element Screenshot (CSS Selector)", "Capture just one part of a page, such as a header or pricing table, by CSS selector.", {"urls": ["https://www.python.org"], "selector": "header"}, ["urls", "selector"]),
+        ("dark-mode-screenshot", "Dark mode screenshots", "Dark Mode Website Screenshot", "Screenshots of websites in their dark theme, as JPEG.", {"urls": ["https://github.com", "https://developer.mozilla.org"], "darkMode": True, "format": "jpeg"}, ["urls", "darkMode", "format"]),
+    ],
 }
 
 def main(aid: str) -> None:

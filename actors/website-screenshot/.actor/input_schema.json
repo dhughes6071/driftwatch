@@ -1,0 +1,170 @@
+{
+  "title": "Website Screenshot Generator",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "https://apify.com",
+        "https://www.python.org"
+      ],
+      "description": "Web pages to capture, one per line."
+    },
+    "format": {
+      "title": "Format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "png",
+        "jpeg",
+        "pdf"
+      ],
+      "enumTitles": [
+        "PNG (sharp, larger)",
+        "JPEG (smaller files)",
+        "PDF (printable document)"
+      ],
+      "default": "png",
+      "description": "Image or document type."
+    },
+    "fullPage": {
+      "title": "Full page",
+      "type": "boolean",
+      "default": true,
+      "description": "Capture the whole page top to bottom. Off = only the visible area (the viewport)."
+    },
+    "maxHeight": {
+      "title": "Maximum page height (px)",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 30000,
+      "default": 10000,
+      "description": "Full-page shots of very long pages are cut here (endless feeds would otherwise be enormous)."
+    },
+    "device": {
+      "title": "Device",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "desktop",
+        "mobile"
+      ],
+      "enumTitles": [
+        "Desktop",
+        "Mobile (iPhone, 390×844 at 3×)"
+      ],
+      "default": "desktop",
+      "description": "Desktop uses the width and height below."
+    },
+    "viewportWidth": {
+      "title": "Viewport width",
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 3840,
+      "default": 1280,
+      "description": "Desktop browser width in pixels."
+    },
+    "viewportHeight": {
+      "title": "Viewport height",
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 4320,
+      "default": 800,
+      "description": "Desktop browser height in pixels (the visible area when Full page is off)."
+    },
+    "scale": {
+      "title": "Pixel density",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "default": 1,
+      "description": "2 or 3 for retina-sharp desktop images (bigger files)."
+    },
+    "waitUntil": {
+      "title": "Wait until",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "load",
+        "networkidle",
+        "domcontentloaded"
+      ],
+      "enumTitles": [
+        "Page loaded (recommended)",
+        "Network idle (slow pages, charts)",
+        "HTML ready (fastest)"
+      ],
+      "default": "load",
+      "description": "When to take the screenshot. Pages that never finish loading are captured after 30 seconds anyway."
+    },
+    "delay": {
+      "title": "Extra delay (ms)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "default": 0,
+      "description": "Wait this long after loading, for animations or late content."
+    },
+    "scrollToBottom": {
+      "title": "Scroll to load lazy images",
+      "type": "boolean",
+      "default": false,
+      "description": "Scroll through the page first so lazy-loaded images and sections appear in full-page shots."
+    },
+    "selector": {
+      "title": "Only this element (CSS selector)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Capture just one element, e.g. #pricing or .chart. The first match is used."
+    },
+    "hideCookieBanners": {
+      "title": "Hide cookie banners and chat widgets",
+      "type": "boolean",
+      "default": true,
+      "description": "Hides common consent banners (OneTrust, Cookiebot and others) and chat bubbles with CSS. Nothing is clicked or accepted."
+    },
+    "selectorsToHide": {
+      "title": "Also hide these elements",
+      "type": "string",
+      "editor": "textarea",
+      "description": "CSS selectors to hide, one per line or comma separated."
+    },
+    "darkMode": {
+      "title": "Dark mode",
+      "type": "boolean",
+      "default": false,
+      "description": "Ask the page for its dark theme (works on sites that support it)."
+    },
+    "timeoutSecs": {
+      "title": "Page timeout (seconds)",
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 180,
+      "default": 45,
+      "description": "Give up on a page after this long. Failed pages are free."
+    },
+    "maxConcurrency": {
+      "title": "Pages in parallel",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 6,
+      "description": "More is faster but needs more memory."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}
