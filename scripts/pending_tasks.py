@@ -102,6 +102,14 @@ TASKS = {
         ("amazon-uk-scraper", "Amazon UK products", "Amazon UK Product Scraper", "Products from amazon.co.uk searches with prices in GBP as UK shoppers see them.", {"keywords": ["dog bed"], "marketplace": "UK", "maxResultsPerSearch": 100}, ["keywords", "marketplace"]),
         ("amazon-germany-scraper", "Amazon Germany products", "Amazon.de Product Scraper", "Products from amazon.de searches with prices in EUR as German shoppers see them.", {"keywords": ["kaffeemaschine"], "marketplace": "DE", "maxResultsPerSearch": 100}, ["keywords", "marketplace"]),
     ],
+    "vm2wdR7qbKttFQwMt": [  # Zillow Scraper
+        ("zillow-homes-for-sale", "Every home for sale in a city", "Zillow Homes for Sale Scraper", "All homes for sale in a city or zip code with price, beds, baths, Zestimate and price cuts.", {"locations": ["Austin, TX"], "maxItemsPerSearch": 5000}, ["locations", "maxItemsPerSearch"]),
+        ("zillow-rentals", "Rentals with price and beds", "Zillow Rentals Scraper", "Homes and apartment buildings for rent with monthly rent, beds and the leasing phone.", {"locations": ["Brooklyn, NY"], "listingType": "forRent", "maxPrice": 3000, "minBeds": 1}, ["locations", "listingType", "maxPrice", "minBeds"]),
+        ("zillow-sold-homes", "Recently sold homes (comps)", "Zillow Sold Homes Scraper", "Homes sold in the last 90 days, with sale date, price and Zestimate, for comps.", {"locations": ["Phoenix, AZ"], "listingType": "sold", "daysOnZillow": "90", "maxItemsPerSearch": 1000}, ["locations", "listingType", "daysOnZillow"]),
+        ("zillow-new-listings", "New listings this week", "Zillow New Listings Scraper", "Homes listed on Zillow in the last 7 days, newest first.", {"locations": ["Miami, FL"], "daysOnZillow": "7", "sort": "newest"}, ["locations", "daysOnZillow", "sort"]),
+        ("zillow-property-details", "Property details by zpid", "Zillow Property Details Scraper", "Full property details for Zillow homes: description, price history, photos, facts and listing contact.", {"zpids": ["70344560"]}, ["zpids"]),
+        ("zillow-zip-code", "Homes in a zip code", "Zillow Zip Code Scraper", "Every home for sale in a zip code with property details.", {"locations": ["78704"], "includeDetails": True, "maxItemsPerSearch": 300}, ["locations", "includeDetails"]),
+    ],
 }
 
 def main(aid: str) -> None:

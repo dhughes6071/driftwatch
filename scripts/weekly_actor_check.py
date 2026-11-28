@@ -48,6 +48,7 @@ ACTORS = [
     "uHp550vtkguEp5JpQ",                          # seek-jobs-scraper
     "GD1o8oZjopnJIngEC",                          # website-screenshot-generator
     "E7Or0738PrCNhs1mP",                          # amazon-product-scraper
+    "vm2wdR7qbKttFQwMt",                          # zillow-scraper
 ]
 
 

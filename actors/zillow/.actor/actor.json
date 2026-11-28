@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "zillow-scraper",
+  "title": "Zillow Scraper",
+  "description": "Zillow homes for sale, for rent and sold for any city, zip, county or Zillow link: price, beds, baths, Zestimate, price cuts, agent. Every home, past the 20-page limit. $1 per 1,000 homes.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512
+}

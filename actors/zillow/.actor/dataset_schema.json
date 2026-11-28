@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Homes",
+      "transformation": {
+        "fields": [
+          "image",
+          "address",
+          "price",
+          "status",
+          "beds",
+          "baths",
+          "livingArea",
+          "homeType",
+          "zestimate",
+          "daysOnZillow",
+          "brokerName",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "image": {
+            "label": "Photo",
+            "format": "image"
+          },
+          "address": {
+            "label": "Address"
+          },
+          "price": {
+            "label": "Price",
+            "format": "number"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "beds": {
+            "label": "Beds",
+            "format": "number"
+          },
+          "baths": {
+            "label": "Baths",
+            "format": "number"
+          },
+          "livingArea": {
+            "label": "Sq ft",
+            "format": "number"
+          },
+          "homeType": {
+            "label": "Type"
+          },
+          "zestimate": {
+            "label": "Zestimate",
+            "format": "number"
+          },
+          "daysOnZillow": {
+            "label": "Days on Zillow",
+            "format": "number"
+          },
+          "brokerName": {
+            "label": "Broker"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

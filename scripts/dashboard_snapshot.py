@@ -49,6 +49,7 @@ ACTORS = [  # id, name, short label
     ("uHp550vtkguEp5JpQ", "seek-jobs-scraper", "SEEK Jobs"),
     ("GD1o8oZjopnJIngEC", "website-screenshot-generator", "Screenshots"),
     ("E7Or0738PrCNhs1mP", "amazon-product-scraper", "Amazon"),
+    ("vm2wdR7qbKttFQwMt", "zillow-scraper", "Zillow"),
 ]
 
 

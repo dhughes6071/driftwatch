@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3B5BDB'/><stop offset='1' stop-color='#1B2A6B'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/>
+<path d='M118 246 L256 128 L394 246' fill='none' stroke='#fff' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M150 222 V362 H362 V222' fill='none' stroke='#fff' stroke-width='22' stroke-linejoin='round'/>
+<rect x='226' y='282' width='60' height='80' rx='6' fill='#fff'/>
+<rect x='178' y='252' width='40' height='36' rx='4' fill='none' stroke='#fff' stroke-width='10'/>
+<g transform='translate(318 132)'><circle r='46' fill='#FFC93C'/><text y='17' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='52' fill='#1B2A6B'>$</text></g>
+<text x='256' y='452' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='70' fill='#fff' letter-spacing='3'>HOMES</text></svg>

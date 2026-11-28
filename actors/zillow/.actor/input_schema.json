@@ -1,0 +1,208 @@
+{
+  "title": "Zillow Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Places as you'd type them on Zillow: a city (Austin, TX), zip code (78704), neighborhood, county or state. One per line.",
+      "prefill": [
+        "Austin, TX"
+      ]
+    },
+    "startUrls": {
+      "title": "Zillow links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Zillow search links (with your map area and filters, e.g. zillow.com/austin-tx/rentals/) or home pages (zillow.com/homedetails/\u2026). Search links keep their own filters."
+    },
+    "zpids": {
+      "title": "Zillow property IDs (zpid)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Homes to fetch with full details, by the number in their link (\u2026/70344560_zpid/)."
+    },
+    "listingType": {
+      "title": "Listing type",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "forSale",
+        "forRent",
+        "sold"
+      ],
+      "enumTitles": [
+        "For sale",
+        "For rent",
+        "Recently sold"
+      ],
+      "default": "forSale",
+      "description": "For locations."
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "integer",
+      "minimum": 0,
+      "description": "In dollars. For rentals: monthly rent.",
+      "nullable": true
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "integer",
+      "minimum": 0,
+      "description": "In dollars. For rentals: monthly rent.",
+      "nullable": true
+    },
+    "minBeds": {
+      "title": "Minimum bedrooms",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "nullable": true,
+      "description": "For locations."
+    },
+    "minBaths": {
+      "title": "Minimum bathrooms",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "nullable": true,
+      "description": "For locations."
+    },
+    "homeTypes": {
+      "title": "Home types",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "house",
+          "townhouse",
+          "multiFamily",
+          "condo",
+          "land",
+          "apartment",
+          "manufactured"
+        ],
+        "enumTitles": [
+          "Houses",
+          "Townhomes",
+          "Multi-family",
+          "Condos / co-ops",
+          "Lots / land",
+          "Apartments",
+          "Manufactured"
+        ]
+      },
+      "description": "Leave empty for all types."
+    },
+    "daysOnZillow": {
+      "title": "Listed (or sold) within",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1",
+        "7",
+        "14",
+        "30",
+        "90",
+        "6m",
+        "12m",
+        "24m",
+        "36m"
+      ],
+      "enumTitles": [
+        "Any time",
+        "1 day",
+        "7 days",
+        "14 days",
+        "30 days",
+        "90 days",
+        "6 months",
+        "12 months",
+        "24 months",
+        "36 months"
+      ],
+      "default": "any",
+      "description": "For sold homes: sold within."
+    },
+    "sort": {
+      "title": "Sort by",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "newest",
+        "priceLow",
+        "priceHigh",
+        "bedrooms",
+        "bathrooms",
+        "size",
+        "lotSize"
+      ],
+      "enumTitles": [
+        "Homes for you (Zillow's default)",
+        "Newest",
+        "Price: low to high",
+        "Price: high to low",
+        "Bedrooms",
+        "Bathrooms",
+        "Square feet",
+        "Lot size"
+      ],
+      "default": "relevance",
+      "description": "Matters when you cap the number of homes."
+    },
+    "maxItemsPerSearch": {
+      "title": "Maximum homes per search",
+      "type": "integer",
+      "minimum": 1,
+      "default": 500,
+      "description": "Set it high (e.g. 100000) to get every home: the Actor splits big areas into smaller ones so it isn't stuck at Zillow's 20 pages (~820 homes)."
+    },
+    "includeDetails": {
+      "title": "Property details",
+      "type": "boolean",
+      "default": false,
+      "description": "Open each home's page for the description, year built, HOA, price history, all photos, facts, MLS and listing contact. Charged as a home with details instead of a search row. Apartment communities have no single property page and stay plain rows."
+    },
+    "maxResults": {
+      "title": "Maximum homes in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "maxConcurrency": {
+      "title": "Parallel property pages",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 8,
+      "description": "How many property pages to load at once."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "US"
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "US"
+      },
+      "description": "Keep the default: Zillow refuses datacenter IPs. US residential proxy is included in the price."
+    }
+  }
+}
