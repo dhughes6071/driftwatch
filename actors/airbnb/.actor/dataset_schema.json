@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Listings",
+      "transformation": {
+        "fields": ["name", "title", "price", "pricePerNight", "priceQualifier", "rating", "reviewsCount", "bedrooms", "beds", "bathrooms", "isGuestFavorite", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "name": { "label": "Name" },
+          "title": { "label": "Type and area" },
+          "price": { "label": "Price", "format": "number" },
+          "pricePerNight": { "label": "Per night", "format": "number" },
+          "priceQualifier": { "label": "For" },
+          "rating": { "label": "Rating", "format": "number" },
+          "reviewsCount": { "label": "Reviews", "format": "number" },
+          "bedrooms": { "label": "Bedrooms", "format": "number" },
+          "beds": { "label": "Beds", "format": "number" },
+          "bathrooms": { "label": "Baths", "format": "number" },
+          "isGuestFavorite": { "label": "Guest favorite", "format": "boolean" },
+          "url": { "label": "Listing", "format": "link" }
+        }
+      }
+    }
+  }
+}

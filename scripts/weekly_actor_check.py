@@ -43,6 +43,7 @@ ACTORS = [
     "dvBEtdCvmquBZ6Gwm",                          # pinterest-scraper
     "9TFWy4xGKScL4hI5i",                          # telegram-channel-scraper
     "MHUXqem48CHRVOrKw",                          # website-contact-scraper
+    "6UU5AHRfnBuSdD7XM",                          # airbnb-scraper
 ]
 
 

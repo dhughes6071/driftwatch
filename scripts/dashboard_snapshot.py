@@ -44,6 +44,7 @@ ACTORS = [  # id, name, short label
     ("dvBEtdCvmquBZ6Gwm", "pinterest-scraper", "Pinterest"),
     ("9TFWy4xGKScL4hI5i", "telegram-channel-scraper", "Telegram"),
     ("MHUXqem48CHRVOrKw", "website-contact-scraper", "Website Contacts"),
+    ("6UU5AHRfnBuSdD7XM", "airbnb-scraper", "Airbnb"),
 ]
 
 

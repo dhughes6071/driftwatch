@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "airbnb-scraper",
+  "title": "Airbnb Scraper",
+  "description": "Airbnb listings for any city or search link: price for your dates and guests, rating, reviews, bedrooms, beds, baths, coordinates, photos. Optional details: description, amenities, house rules, sub-ratings, host. Goes past the 270-result cap.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512
+}

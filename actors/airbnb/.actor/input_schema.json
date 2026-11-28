@@ -1,0 +1,157 @@
+{
+  "title": "Airbnb Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "Austin, TX"
+      ],
+      "description": "Cities, neighborhoods or regions, as you would type them in Airbnb's search box (e.g. Austin, TX or Lisbon, Portugal)."
+    },
+    "startUrls": {
+      "title": "Airbnb links (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Airbnb search links (airbnb.com/s/...) with your own filters, or listing links (airbnb.com/rooms/123) for full details of those listings."
+    },
+    "checkIn": {
+      "title": "Check-in",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Gives real prices for these dates (YYYY-MM-DD). Leave empty to see listings without dates."
+    },
+    "checkOut": {
+      "title": "Check-out",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Required when Check-in is set."
+    },
+    "adults": {
+      "title": "Adults",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "description": "Number of adult guests."
+    },
+    "children": {
+      "title": "Children",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "description": "Ages 2 to 12."
+    },
+    "infants": {
+      "title": "Infants",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Under 2."
+    },
+    "pets": {
+      "title": "Pets",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Only listings that allow pets."
+    },
+    "roomType": {
+      "title": "Type of place",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "entire",
+        "private",
+        "shared",
+        "hotel"
+      ],
+      "enumTitles": [
+        "Any type",
+        "Entire home",
+        "Private room",
+        "Shared room",
+        "Hotel room"
+      ],
+      "default": "any",
+      "description": "Airbnb's own place-type filter."
+    },
+    "priceMin": {
+      "title": "Minimum price per night",
+      "type": "integer",
+      "minimum": 0,
+      "description": "In the chosen currency, before fees."
+    },
+    "priceMax": {
+      "title": "Maximum price per night",
+      "type": "integer",
+      "minimum": 1,
+      "description": "In the chosen currency, before fees."
+    },
+    "minBedrooms": {
+      "title": "Minimum bedrooms",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50,
+      "description": "Only listings with at least this many bedrooms."
+    },
+    "minBeds": {
+      "title": "Minimum beds",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50,
+      "description": "Only listings with at least this many beds."
+    },
+    "minBathrooms": {
+      "title": "Minimum bathrooms",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50,
+      "description": "Only listings with at least this many bathrooms."
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "editor": "textfield",
+      "default": "USD",
+      "description": "Three-letter code: USD, EUR, GBP, CAD, AUD, MXN and so on."
+    },
+    "maxListingsPerSearch": {
+      "title": "Maximum listings per search",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 100,
+      "description": "Airbnb shows at most 270 results per search; above that the Actor splits the search into price ranges to reach more listings."
+    },
+    "includeDetails": {
+      "title": "Include listing details",
+      "type": "boolean",
+      "default": false,
+      "description": "Also reads each listing's page: full description, amenities, house rules, safety notes, sub-ratings, review highlights, host (superhost, rating, years hosting, response rate) and the full photo tour. Priced per listing with details."
+    },
+    "maxResults": {
+      "title": "Maximum listings in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

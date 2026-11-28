@@ -62,6 +62,14 @@ TASKS = {
         ("website-deep-contact-crawl", "Deeper crawl for hard-to-find emails", "Website Contact Deep Crawl", "Reads up to 15 contact, about, team and legal pages per website to find hidden emails and phones.", {"websites": ["stouthauscoffee.com"], "maxPagesPerSite": 15}, ["websites", "maxPagesPerSite"]),
         ("website-leads-enrichment", "Enrich a lead list with contacts", "Lead List Contact Enrichment", "Add emails, phones and social profiles to a list of lead websites, for example from Google Maps.", {"websites": ["spokesmancoffee.com", "epochcoffee.com", "deardiary.coffee"], "maxPagesPerSite": 8}, ["websites", "onlyWithEmail"]),
     ],
+    "6UU5AHRfnBuSdD7XM": [  # Airbnb Scraper
+        ("airbnb-city-prices", "Airbnb prices in a city for your dates", "Airbnb Prices by City", "Every Airbnb listing in a city with the total and nightly price for your dates and guests, rating and rooms.", {"locations": ["Nashville, TN"], "checkIn": "2027-03-12", "checkOut": "2027-03-14", "adults": 2, "maxListingsPerSearch": 300}, ["locations", "checkIn", "checkOut", "adults", "maxListingsPerSearch"]),
+        ("airbnb-listing-details", "Airbnb listings with amenities and host", "Airbnb Listing Details Scraper", "Airbnb listings with description, amenities, house rules, sub-ratings, review highlights and host details.", {"locations": ["Austin, TX"], "includeDetails": True, "maxListingsPerSearch": 50}, ["locations", "includeDetails", "maxListingsPerSearch"]),
+        ("airbnb-large-homes", "Large entire homes on Airbnb", "Airbnb Large Homes Finder", "Entire homes with 4+ bedrooms in a destination, with prices, ratings and coordinates.", {"locations": ["Lake Tahoe"], "roomType": "entire", "minBedrooms": 4, "maxListingsPerSearch": 200}, ["locations", "roomType", "minBedrooms"]),
+        ("airbnb-market-research", "Short-term rental market data", "Airbnb Market Research (STR Data)", "Up to 1,000 listings per city for short-term rental investors: prices, ratings, reviews, bedrooms and locations.", {"locations": ["Miami, FL"], "checkIn": "2027-01-15", "checkOut": "2027-01-18", "maxListingsPerSearch": 1000}, ["locations", "checkIn", "checkOut", "maxListingsPerSearch"]),
+        ("airbnb-europe-eur", "Airbnb listings in Europe in euros", "Airbnb Europe Scraper (EUR)", "Airbnb listings in a European city with prices in euros, ratings, rooms and photos.", {"locations": ["Lisbon, Portugal"], "currency": "EUR", "adults": 2, "maxListingsPerSearch": 200}, ["locations", "currency", "adults"]),
+        ("airbnb-budget-stays", "Cheap Airbnb stays under a price", "Airbnb Budget Stays Finder", "Airbnb listings under a nightly price with the best ratings, for your dates.", {"locations": ["New York, NY"], "checkIn": "2026-12-18", "checkOut": "2026-12-21", "priceMax": 120, "maxListingsPerSearch": 200}, ["locations", "checkIn", "checkOut", "priceMax"]),
+    ],
 }
 
 def main(aid: str) -> None:
