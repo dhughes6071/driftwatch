@@ -44,6 +44,7 @@ ACTORS = [
     "9TFWy4xGKScL4hI5i",                          # telegram-channel-scraper
     "MHUXqem48CHRVOrKw",                          # website-contact-scraper
     "6UU5AHRfnBuSdD7XM",                          # airbnb-scraper
+    "r1FIm8vP5lUdf18so",                          # website-content-crawler-markdown
 ]
 
 

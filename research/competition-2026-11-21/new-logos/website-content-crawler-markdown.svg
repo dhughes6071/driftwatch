@@ -1,0 +1,5 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2B2F3A'/><stop offset='1' stop-color='#0E1016'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/>
+<rect x='92' y='92' width='328' height='252' rx='26' fill='none' stroke='#fff' stroke-width='20'/>
+<path d='M144 290 V150 L190 206 L236 150 V290' fill='none' stroke='#fff' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'/>
+<path d='M326 150 V284 M290 248 L326 286 L362 248' fill='none' stroke='#3DDC97' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'/>
+<text x='256' y='450' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='72' fill='#fff' letter-spacing='3'>MARKDOWN</text></svg>

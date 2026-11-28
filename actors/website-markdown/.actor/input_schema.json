@@ -1,0 +1,123 @@
+{
+  "title": "Website Content Crawler to Markdown",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "https://docs.apify.com/academy/web-scraping-for-beginners"
+      ],
+      "description": "Websites or sections to crawl. The crawler follows links on the same site, staying under each start URL's path unless you turn that off."
+    },
+    "maxCrawlPages": {
+      "title": "Maximum pages",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100,
+      "prefill": 100,
+      "description": "Total pages to save in this run: your cost control. Several sites share it in turns."
+    },
+    "maxCrawlDepth": {
+      "title": "Maximum link depth",
+      "type": "integer",
+      "minimum": 0,
+      "default": 20,
+      "description": "How many links away from a start URL to go. 0 = only the start URLs."
+    },
+    "stayWithinStartPath": {
+      "title": "Stay under the start URL's path",
+      "type": "boolean",
+      "default": true,
+      "description": "For https://example.com/docs, only crawl https://example.com/docs/... pages. Turn off to crawl the whole site."
+    },
+    "includeUrlGlobs": {
+      "title": "Only URLs matching (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Patterns like https://example.com/blog/** (** = anything, * = anything except /). Start URLs are always read."
+    },
+    "excludeUrlGlobs": {
+      "title": "Skip URLs matching (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Patterns like https://example.com/tag/** to skip."
+    },
+    "useSitemaps": {
+      "title": "Use sitemaps",
+      "type": "boolean",
+      "default": false,
+      "description": "Also add every page listed in the site's sitemap (from robots.txt or /sitemap.xml). Finds pages that aren't linked."
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "default": true,
+      "description": "Skip pages the site's robots.txt asks crawlers not to read."
+    },
+    "htmlTransformer": {
+      "title": "Main content extraction",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "readability",
+        "main",
+        "none"
+      ],
+      "enumTitles": [
+        "Readability (article text, recommended)",
+        "Main element (keep the whole main area)",
+        "None (whole page minus removed elements)"
+      ],
+      "default": "readability",
+      "description": "How to find the page's main content before turning it into Markdown."
+    },
+    "removeElementsCssSelector": {
+      "title": "Remove these elements",
+      "type": "string",
+      "editor": "textarea",
+      "default": "nav, footer, script, style, noscript, svg, iframe, form, button, dialog, [role=dialog], [role=navigation], [role=banner], [role=contentinfo], [aria-hidden=true], .cookie, .cookies, #cookie-banner, .cookie-banner, .cookie-consent, #onetrust-consent-sdk, .modal, .popup, .advert, .ads, .ad",
+      "description": "CSS selectors removed before conversion: navigation, footers, cookie banners, scripts and so on."
+    },
+    "saveMarkdown": {
+      "title": "Save Markdown",
+      "type": "boolean",
+      "default": true,
+      "description": "The page as Markdown, with headings, lists, tables, links and images."
+    },
+    "saveText": {
+      "title": "Save plain text",
+      "type": "boolean",
+      "default": true,
+      "description": "The page as plain text."
+    },
+    "saveHtml": {
+      "title": "Save cleaned HTML",
+      "type": "boolean",
+      "default": false,
+      "description": "The main content's HTML."
+    },
+    "maxConcurrency": {
+      "title": "Parallel requests",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 20,
+      "description": "Lower it for small or slow sites."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price. Sites that refuse it with a 403 are read from residential IPs automatically, also included."
+    }
+  }
+}

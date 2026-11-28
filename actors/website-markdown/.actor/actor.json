@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "website-content-crawler-markdown",
+  "title": "Website Content Crawler to Markdown",
+  "description": "Crawl any website and get every page as clean Markdown and text for LLMs, RAG, vector databases and AI agents. Title, description, language, canonical URL. Sitemaps, URL patterns, robots.txt. Fast HTTP crawler, $1 per 1,000 pages.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 2048
+}

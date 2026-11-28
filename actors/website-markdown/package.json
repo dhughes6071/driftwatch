@@ -1,0 +1,23 @@
+{
+  "name": "website-markdown",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Apify actor: crawl websites to clean Markdown and text for AI and RAG.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/main.ts",
+    "local": "CRAWLEE_STORAGE_DIR=./storage ACTOR_TEST_PAY_PER_EVENT=1 node --experimental-strip-types src/main.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "apify": "^3.7.2",
+    "https-proxy-agent": "^7.0.6",
+    "linkedom": "^0.18.15",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}

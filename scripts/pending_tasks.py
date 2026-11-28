@@ -70,6 +70,14 @@ TASKS = {
         ("airbnb-europe-eur", "Airbnb listings in Europe in euros", "Airbnb Europe Scraper (EUR)", "Airbnb listings in a European city with prices in euros, ratings, rooms and photos.", {"locations": ["Lisbon, Portugal"], "currency": "EUR", "adults": 2, "maxListingsPerSearch": 200}, ["locations", "currency", "adults"]),
         ("airbnb-budget-stays", "Cheap Airbnb stays under a price", "Airbnb Budget Stays Finder", "Airbnb listings under a nightly price with the best ratings, for your dates.", {"locations": ["New York, NY"], "checkIn": "2026-12-18", "checkOut": "2026-12-21", "priceMax": 120, "maxListingsPerSearch": 200}, ["locations", "checkIn", "checkOut", "priceMax"]),
     ],
+    "r1FIm8vP5lUdf18so": [  # Website Content Crawler to Markdown
+        ("docs-to-markdown-rag", "Documentation site to Markdown for RAG", "Docs to Markdown for RAG", "Crawl a documentation site and get every page as clean Markdown for a vector database or custom GPT.", {"startUrls": ["https://docs.python.org/3/tutorial/"], "maxCrawlPages": 200}, ["startUrls", "maxCrawlPages"]),
+        ("help-center-knowledge-base", "Help center to an AI knowledge base", "Help Center to AI Knowledge Base", "Turn a help center or FAQ into clean Markdown articles for an AI support assistant.", {"startUrls": ["https://docs.apify.com/platform"], "maxCrawlPages": 300}, ["startUrls", "maxCrawlPages"]),
+        ("blog-sitemap-markdown", "Every blog post via the sitemap", "Blog to Markdown (Sitemap Crawl)", "All posts of a blog from its sitemap, as Markdown and text with title, date-ready metadata and canonical URL.", {"startUrls": ["https://blog.cloudflare.com/"], "useSitemaps": True, "excludeUrlGlobs": ["https://blog.cloudflare.com/tag/**"], "maxCrawlPages": 500}, ["startUrls", "useSitemaps", "excludeUrlGlobs", "maxCrawlPages"]),
+        ("single-pages-to-markdown", "Convert a list of web pages to Markdown", "Web Page to Markdown Converter", "Just the pages you list, converted to clean Markdown and text, no crawling.", {"startUrls": ["https://en.wikipedia.org/wiki/Web_scraping", "https://react.dev/learn"], "maxCrawlDepth": 0}, ["startUrls"]),
+        ("whole-website-text", "Whole website text export", "Whole Website Text Extractor", "Crawl an entire website and export the text of every page, for analysis or AI training.", {"startUrls": ["https://www.python.org/"], "stayWithinStartPath": False, "maxCrawlPages": 500}, ["startUrls", "maxCrawlPages"]),
+        ("seo-content-audit", "Titles, descriptions and content for SEO", "Website SEO Content Audit", "Every page's title, meta description, canonical URL, language and text for an SEO content audit.", {"startUrls": ["https://www.postgresql.org/about/"], "saveMarkdown": False, "maxCrawlPages": 300}, ["startUrls", "maxCrawlPages"]),
+    ],
 }
 
 def main(aid: str) -> None:
