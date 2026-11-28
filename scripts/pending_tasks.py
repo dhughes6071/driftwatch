@@ -118,6 +118,14 @@ TASKS = {
         ("wellfound-high-salary-jobs", "Startup jobs paying $150k+", "High-Salary Startup Jobs ($150K+)", "Startup jobs with a salary range reaching $150,000 or more, posted in the last 30 days.", {"roles": ["software engineer", "data scientist"], "locations": ["remote", "San Francisco"], "minSalary": 150000, "postedWithinDays": 30}, ["roles", "locations", "minSalary", "postedWithinDays"]),
         ("wellfound-company-jobs", "All jobs at a startup", "Wellfound Company Jobs", "Every open job at the startups you list, with company website, LinkedIn and funding.", {"startUrls": ["https://wellfound.com/company/tasklet"]}, ["startUrls"]),
     ],
+    "0d7eSu1U2fdu9jNVy": [  # Vinted Scraper
+        ("vinted-france-search", "Vinted France search", "Vinted France Scraper", "Listings from vinted.fr for your searches with brand, size, condition, price and favourites.", {"searches": ["nike air max"], "country": "FR", "maxItemsPerSearch": 500}, ["searches", "country", "maxItemsPerSearch"]),
+        ("vinted-uk-search", "Vinted UK search", "Vinted UK Scraper", "Listings from vinted.co.uk with prices in GBP, brand, size and condition.", {"searches": ["levis 501"], "country": "UK", "maxItemsPerSearch": 500}, ["searches", "country"]),
+        ("vinted-germany-search", "Vinted Germany search", "Vinted Germany Scraper", "Listings from vinted.de with prices in EUR, brand, size and condition.", {"searches": ["adidas"], "country": "DE", "maxItemsPerSearch": 500}, ["searches", "country"]),
+        ("vinted-new-listings", "Newest listings under a price", "Vinted New Listings Alert", "The newest Vinted listings for a search under a price, for deal alerts.", {"searches": ["carhartt jacket"], "country": "FR", "sort": "newest", "maxPrice": 40, "maxItemsPerSearch": 200}, ["searches", "country", "sort", "maxPrice"]),
+        ("vinted-new-with-tags", "New with tags only", "Vinted New With Tags Items", "Only new-with-tags listings for a brand, cheapest first.", {"searches": ["zara"], "country": "ES", "conditions": ["newWithTags"], "sort": "priceLow"}, ["searches", "country", "conditions", "sort"]),
+        ("vinted-item-details", "Listings with description and seller", "Vinted Listings with Details", "Vinted listings with description, colour, category and the seller's rating and reviews.", {"searches": ["ralph lauren"], "country": "IT", "includeDetails": True, "maxItemsPerSearch": 100}, ["searches", "country", "includeDetails"]),
+    ],
 }
 
 def main(aid: str) -> None:

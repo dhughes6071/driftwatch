@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "vinted-scraper",
+  "title": "Vinted Scraper",
+  "description": "Vinted listings from 23 countries by keywords or links: title, brand, size, condition, price with buyer fee, favourites, photos, seller. Past the 960-result limit. $1 per 1,000 items.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 1024
+}

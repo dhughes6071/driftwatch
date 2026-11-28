@@ -1,0 +1,5 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0FA3A3'/><stop offset='1' stop-color='#075A5E'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/>
+<path d='M256 150 a30 30 0 1 1 30 -30' fill='none' stroke='#fff' stroke-width='18' stroke-linecap='round'/>
+<path d='M256 150 V176 L104 270 a14 14 0 0 0 8 26 H400 a14 14 0 0 0 8 -26 L256 176' fill='none' stroke='#fff' stroke-width='20' stroke-linejoin='round' stroke-linecap='round'/>
+<g transform='translate(318 280) rotate(18)'><path d='M0 0 H70 L94 26 L70 52 H0 Z' fill='#FFC93C'/><circle cx='72' cy='26' r='7' fill='#075A5E'/><text x='32' y='37' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='32' fill='#075A5E'>€</text></g>
+<text x='256' y='446' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='64' fill='#fff' letter-spacing='3'>RESALE</text></svg>

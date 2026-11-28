@@ -1,0 +1,66 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Listings",
+      "transformation": {
+        "fields": [
+          "image",
+          "title",
+          "brand",
+          "size",
+          "condition",
+          "price",
+          "currency",
+          "totalPrice",
+          "favourites",
+          "country",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "image": {
+            "label": "Photo",
+            "format": "image"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "brand": {
+            "label": "Brand"
+          },
+          "size": {
+            "label": "Size"
+          },
+          "condition": {
+            "label": "Condition"
+          },
+          "price": {
+            "label": "Price",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency"
+          },
+          "totalPrice": {
+            "label": "With buyer fee",
+            "format": "number"
+          },
+          "favourites": {
+            "label": "Favourites",
+            "format": "number"
+          },
+          "country": {
+            "label": "Site"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

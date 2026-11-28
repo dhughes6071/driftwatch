@@ -28,7 +28,8 @@ QUERIES = ["jobs", "job scraper", "jobs api", "job listings", "greenhouse", "lev
            "screenshot", "website screenshot", "screenshot url",
            "amazon", "amazon product scraper", "amazon search", "amazon best sellers",
            "zillow", "zillow scraper", "real estate", "zillow rentals",
-           "wellfound", "angellist", "startup jobs"]
+           "wellfound", "angellist", "startup jobs",
+           "vinted", "vinted scraper"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "research", "data", "store_rankings.csv")
 
 today = datetime.date.today().isoformat()

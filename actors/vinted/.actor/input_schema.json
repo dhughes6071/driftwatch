@@ -1,0 +1,175 @@
+{
+  "title": "Vinted Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searches": {
+      "title": "Searches",
+      "type": "array",
+      "editor": "stringList",
+      "description": "What you'd type in Vinted's search box, e.g. nike air max, levis 501, zara robe. One per line.",
+      "prefill": [
+        "nike air max"
+      ]
+    },
+    "startUrls": {
+      "title": "Vinted links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Vinted catalog/search links with your own filters (brand, size, category, colour…) from any country site, or item links. Links keep their own filters."
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "FR",
+        "DE",
+        "UK",
+        "IT",
+        "ES",
+        "NL",
+        "BE",
+        "PL",
+        "LT",
+        "CZ",
+        "SK",
+        "AT",
+        "LU",
+        "PT",
+        "SE",
+        "DK",
+        "FI",
+        "RO",
+        "HU",
+        "HR",
+        "GR",
+        "IE",
+        "US"
+      ],
+      "enumTitles": [
+        "France (vinted.fr)",
+        "Germany (vinted.de)",
+        "United Kingdom (vinted.co.uk)",
+        "Italy (vinted.it)",
+        "Spain (vinted.es)",
+        "Netherlands (vinted.nl)",
+        "Belgium (vinted.be)",
+        "Poland (vinted.pl)",
+        "Lithuania (vinted.lt)",
+        "Czechia (vinted.cz)",
+        "Slovakia (vinted.sk)",
+        "Austria (vinted.at)",
+        "Luxembourg (vinted.lu)",
+        "Portugal (vinted.pt)",
+        "Sweden (vinted.se)",
+        "Denmark (vinted.dk)",
+        "Finland (vinted.fi)",
+        "Romania (vinted.ro)",
+        "Hungary (vinted.hu)",
+        "Croatia (vinted.hr)",
+        "Greece (vinted.gr)",
+        "Ireland (vinted.ie)",
+        "United States (vinted.com)"
+      ],
+      "default": "FR",
+      "description": "Vinted site for the searches above. Prices come in that site's currency."
+    },
+    "sort": {
+      "title": "Sort by",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "newest",
+        "priceLow",
+        "priceHigh"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Newest first",
+        "Price: low to high",
+        "Price: high to low"
+      ],
+      "default": "relevance",
+      "description": "For searches."
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "In the site's currency."
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "In the site's currency."
+    },
+    "conditions": {
+      "title": "Condition",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "newWithTags",
+          "newWithoutTags",
+          "veryGood",
+          "good",
+          "satisfactory"
+        ],
+        "enumTitles": [
+          "New with tags",
+          "New without tags",
+          "Very good",
+          "Good",
+          "Satisfactory"
+        ]
+      },
+      "description": "Keep only these conditions. Empty for all."
+    },
+    "maxItemsPerSearch": {
+      "title": "Maximum items per search",
+      "type": "integer",
+      "minimum": 1,
+      "default": 500,
+      "description": "Vinted shows at most 960 results per search; above that the Actor continues through price ranges."
+    },
+    "includeDetails": {
+      "title": "Item details",
+      "type": "boolean",
+      "default": false,
+      "description": "Open each item's page for its description, colour, category, upload time, reserved/sold status and the seller's name, rating and reviews. Charged as an item with details instead of a search row."
+    },
+    "maxResults": {
+      "title": "Maximum items in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "maxConcurrency": {
+      "title": "Parallel item pages",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 8,
+      "description": "How many item pages to load at once."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Keep the default: residential IPs in each Vinted site's country are used automatically and included in the price."
+    }
+  }
+}

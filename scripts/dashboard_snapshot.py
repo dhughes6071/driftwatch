@@ -51,6 +51,7 @@ ACTORS = [  # id, name, short label
     ("E7Or0738PrCNhs1mP", "amazon-product-scraper", "Amazon"),
     ("vm2wdR7qbKttFQwMt", "zillow-scraper", "Zillow"),
     ("prtuQ2hWcbT8tYd2x", "wellfound-jobs-scraper", "Wellfound"),
+    ("0d7eSu1U2fdu9jNVy", "vinted-scraper", "Vinted"),
 ]
 
 

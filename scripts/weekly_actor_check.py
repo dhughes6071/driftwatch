@@ -50,6 +50,7 @@ ACTORS = [
     "E7Or0738PrCNhs1mP",                          # amazon-product-scraper
     "vm2wdR7qbKttFQwMt",                          # zillow-scraper
     "prtuQ2hWcbT8tYd2x",                          # wellfound-jobs-scraper
+    "0d7eSu1U2fdu9jNVy",                          # vinted-scraper
 ]
 
 
