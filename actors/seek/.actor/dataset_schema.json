@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Jobs",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "location",
+          "salary",
+          "workTypes",
+          "workArrangement",
+          "classification",
+          "listedAt",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Job"
+          },
+          "company": {
+            "label": "Company"
+          },
+          "location": {
+            "label": "Location"
+          },
+          "salary": {
+            "label": "Salary"
+          },
+          "workTypes": {
+            "label": "Work type",
+            "format": "array"
+          },
+          "workArrangement": {
+            "label": "Remote"
+          },
+          "classification": {
+            "label": "Classification"
+          },
+          "listedAt": {
+            "label": "Listed",
+            "format": "date"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

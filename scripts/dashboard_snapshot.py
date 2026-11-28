@@ -46,6 +46,7 @@ ACTORS = [  # id, name, short label
     ("MHUXqem48CHRVOrKw", "website-contact-scraper", "Website Contacts"),
     ("6UU5AHRfnBuSdD7XM", "airbnb-scraper", "Airbnb"),
     ("r1FIm8vP5lUdf18so", "website-content-crawler-markdown", "Website Markdown"),
+    ("uHp550vtkguEp5JpQ", "seek-jobs-scraper", "SEEK Jobs"),
 ]
 
 

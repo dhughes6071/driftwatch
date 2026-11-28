@@ -1,0 +1,255 @@
+{
+  "title": "SEEK Jobs Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "registered nurse"
+      ],
+      "description": "One search per line, as you would type them on SEEK (job title, skill or company)."
+    },
+    "startUrls": {
+      "title": "SEEK search links (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Links copied from seek.com.au or seek.co.nz search results; their filters are used as they are."
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "AU",
+        "NZ"
+      ],
+      "enumTitles": [
+        "Australia (seek.com.au)",
+        "New Zealand (seek.co.nz)"
+      ],
+      "default": "AU",
+      "description": "Which SEEK site to search (links choose their own)."
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "editor": "textfield",
+      "description": "A city, region or state as on SEEK, e.g. Sydney NSW, Melbourne VIC, Queensland, Auckland. Empty = the whole country."
+    },
+    "classification": {
+      "title": "Classification",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1200",
+        "6251",
+        "6304",
+        "1203",
+        "1204",
+        "7019",
+        "6163",
+        "1206",
+        "6076",
+        "6263",
+        "6123",
+        "1209",
+        "6205",
+        "1210",
+        "1211",
+        "1212",
+        "6317",
+        "6281",
+        "1214",
+        "1216",
+        "6092",
+        "6008",
+        "6058",
+        "1220",
+        "6043",
+        "6362",
+        "1223",
+        "6261",
+        "6246",
+        "1225"
+      ],
+      "enumTitles": [
+        "Any classification",
+        "Accounting",
+        "Administration & Office Support",
+        "Advertising, Arts & Media",
+        "Banking & Financial Services",
+        "Call Centre & Customer Service",
+        "CEO & General Management",
+        "Community Services & Development",
+        "Construction",
+        "Consulting & Strategy",
+        "Design & Architecture",
+        "Education & Training",
+        "Engineering",
+        "Farming, Animals & Conservation",
+        "Government & Defence",
+        "Healthcare & Medical",
+        "Hospitality & Tourism",
+        "Human Resources & Recruitment",
+        "Information & Communication Technology",
+        "Insurance & Superannuation",
+        "Legal",
+        "Manufacturing, Transport & Logistics",
+        "Marketing & Communications",
+        "Mining, Resources & Energy",
+        "Real Estate & Property",
+        "Retail & Consumer Products",
+        "Sales",
+        "Science & Technology",
+        "Self Employment",
+        "Sport & Recreation",
+        "Trades & Services"
+      ],
+      "default": "any",
+      "description": "SEEK's job category. With no keywords, this alone lists every job in the category."
+    },
+    "workType": {
+      "title": "Work type",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "fulltime",
+        "parttime",
+        "contract",
+        "casual"
+      ],
+      "enumTitles": [
+        "Any",
+        "Full time",
+        "Part time",
+        "Contract/Temp",
+        "Casual/Vacation"
+      ],
+      "default": "any",
+      "description": "SEEK's work type filter."
+    },
+    "workArrangement": {
+      "title": "Remote options",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "onsite",
+        "hybrid",
+        "remote"
+      ],
+      "enumTitles": [
+        "Any",
+        "On-site",
+        "Hybrid",
+        "Remote"
+      ],
+      "default": "any",
+      "description": "SEEK's work arrangement filter."
+    },
+    "postedWithinDays": {
+      "title": "Listed in the last",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "0",
+        "1",
+        "3",
+        "7",
+        "14",
+        "31"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Today",
+        "3 days",
+        "7 days",
+        "14 days",
+        "30 days"
+      ],
+      "default": "0",
+      "description": "Only jobs listed recently."
+    },
+    "salaryMin": {
+      "title": "Minimum salary",
+      "type": "integer",
+      "minimum": 0,
+      "description": "Paid at least this much (annual or hourly, see below)."
+    },
+    "salaryMax": {
+      "title": "Maximum salary",
+      "type": "integer",
+      "minimum": 0,
+      "description": "Paid at most this much."
+    },
+    "salaryType": {
+      "title": "Salary is",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "annual",
+        "hourly"
+      ],
+      "enumTitles": [
+        "Annual",
+        "Hourly"
+      ],
+      "default": "annual",
+      "description": "Whether the salary filter is per year or per hour."
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "date"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Newest first"
+      ],
+      "default": "relevance",
+      "description": "Order of results."
+    },
+    "maxJobsPerSearch": {
+      "title": "Maximum jobs per search",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 100,
+      "description": "SEEK shows about 550 results per search; above that the Actor splits the search by classification, work type and state to reach more."
+    },
+    "includeDetails": {
+      "title": "Include full job details",
+      "type": "boolean",
+      "default": true,
+      "description": "Full description, expiry, apply on SEEK or external, verified advertiser, contacts in the ad, screening questions and company profile. Included in the price; turn off only for faster runs."
+    },
+    "maxResults": {
+      "title": "Maximum jobs in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

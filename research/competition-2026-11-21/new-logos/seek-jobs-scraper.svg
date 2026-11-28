@@ -1,0 +1,6 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1F6FEB'/><stop offset='1' stop-color='#0B2F7A'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/>
+<rect x='104' y='160' width='304' height='190' rx='28' fill='none' stroke='#fff' stroke-width='22'/>
+<path d='M204 160 V132 a22 22 0 0 1 22 -22 h60 a22 22 0 0 1 22 22 V160' fill='none' stroke='#fff' stroke-width='22' stroke-linejoin='round'/>
+<path d='M104 244 H408' stroke='#fff' stroke-width='18'/>
+<circle cx='370' cy='330' r='54' fill='#FFC93C'/><circle cx='364' cy='324' r='20' fill='none' stroke='#0B2F7A' stroke-width='10'/><path d='M379 339 L396 356' stroke='#0B2F7A' stroke-width='11' stroke-linecap='round'/>
+<text x='256' y='452' text-anchor='middle' font-family='Helvetica Neue, Arial, sans-serif' font-weight='800' font-size='80' fill='#fff' letter-spacing='3'>AU · NZ</text></svg>

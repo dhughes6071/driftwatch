@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "seek-jobs-scraper",
+  "title": "SEEK Jobs Scraper",
+  "description": "Job ads from SEEK Australia and New Zealand with full descriptions, salary, expiry, verified advertiser, screening questions and company profile. Keywords, links or filters; goes past SEEK's 550-result cap. $1 per 1,000 jobs.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

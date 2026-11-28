@@ -78,6 +78,14 @@ TASKS = {
         ("whole-website-text", "Whole website text export", "Whole Website Text Extractor", "Crawl an entire website and export the text of every page, for analysis or AI training.", {"startUrls": ["https://www.python.org/"], "stayWithinStartPath": False, "maxCrawlPages": 500}, ["startUrls", "maxCrawlPages"]),
         ("seo-content-audit", "Titles, descriptions and content for SEO", "Website SEO Content Audit", "Every page's title, meta description, canonical URL, language and text for an SEO content audit.", {"startUrls": ["https://www.postgresql.org/about/"], "saveMarkdown": False, "maxCrawlPages": 300}, ["startUrls", "maxCrawlPages"]),
     ],
+    "uHp550vtkguEp5JpQ": [  # SEEK Jobs Scraper
+        ("seek-nursing-jobs-sydney", "Nursing jobs in Sydney this week", "SEEK Nursing Jobs Scraper", "Registered nurse jobs on SEEK in Sydney listed in the last 7 days, with full descriptions and salaries.", {"keywords": ["registered nurse"], "location": "Sydney NSW", "postedWithinDays": "7", "maxJobsPerSearch": 300}, ["keywords", "location", "postedWithinDays", "maxJobsPerSearch"]),
+        ("seek-remote-it-jobs", "Remote IT jobs in Australia", "SEEK Remote IT Jobs", "Every remote Information & Communication Technology job on SEEK Australia, with full details.", {"classification": "6281", "workArrangement": "remote", "maxJobsPerSearch": 1000}, ["classification", "workArrangement", "maxJobsPerSearch"]),
+        ("seek-new-zealand-jobs", "Jobs in New Zealand (seek.co.nz)", "SEEK New Zealand Jobs Scraper", "Job ads from SEEK New Zealand for your keywords, with full descriptions, salary and company details.", {"keywords": ["software developer", "accountant"], "country": "NZ", "maxJobsPerSearch": 200}, ["keywords", "country", "maxJobsPerSearch"]),
+        ("seek-trades-jobs-queensland", "Trades jobs in Queensland", "SEEK Trades & Services Jobs", "Electrician, plumber and other trades jobs on SEEK in Queensland, newest first.", {"keywords": ["electrician", "plumber"], "location": "Queensland", "sortBy": "date", "maxJobsPerSearch": 300}, ["keywords", "location", "maxJobsPerSearch"]),
+        ("seek-high-salary-jobs", "Jobs paying $150k+ in Australia", "SEEK High-Salary Jobs ($150K+)", "SEEK jobs paying $150,000 a year or more, with salary text, company profile and full descriptions.", {"keywords": ["manager"], "salaryMin": 150000, "maxJobsPerSearch": 500}, ["keywords", "salaryMin", "maxJobsPerSearch"]),
+        ("seek-recruiter-leads", "Employers hiring today, with contacts", "SEEK Hiring Companies & Contacts", "Jobs listed today on SEEK with advertiser, verified status, company size and any emails or phones in the ad.", {"keywords": ["sales"], "postedWithinDays": "1", "maxJobsPerSearch": 500}, ["keywords", "postedWithinDays"]),
+    ],
 }
 
 def main(aid: str) -> None:
