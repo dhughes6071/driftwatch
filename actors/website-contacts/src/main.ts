@@ -12,6 +12,10 @@
 import { Actor, log } from "apify";
 import { Fetcher } from "./fetch.ts";
 import { extract, siteKey, startUrl, uniquePhones, type PageContacts } from "./extract.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["website", "domain"]);
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/website-contact-scraper";
 const EVENT = "website";

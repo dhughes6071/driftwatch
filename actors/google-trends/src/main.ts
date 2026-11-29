@@ -13,6 +13,10 @@ import {
   TrendsClient, exploreLink, exploreUrl, geoCode, guarded, parseGeo, parseRelated, parseTimeline, parseTrending, parseWidgets,
   parseSearchLine, parseTrendingPage, timeRange, trendingPageUrl, trendingUrl, TRENDING_HOURS, type ExploreQuery, type Related,
 } from "./trends.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard("json");
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/google-trends-scraper";
 

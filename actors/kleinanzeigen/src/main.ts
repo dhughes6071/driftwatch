@@ -16,6 +16,10 @@
 import { Actor, log } from "apify";
 import { Blocked, Client } from "./client.ts";
 import { KA, adIdOf, isBlocked, isSearchLink, keywordUrl, pageUrl, parseAd, parseSearch, type Ad } from "./ka.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["adId"]);
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/kleinanzeigen-scraper";
 const EV_AD = "ad";

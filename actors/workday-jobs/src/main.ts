@@ -28,6 +28,10 @@ import {
   type Site,
 } from "./workday.ts";
 import { MONITOR_STORE, SeenPostings, monitorKey, postingKey, type MonitorState } from "./monitor.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["id"]);
 
 /** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/workday-jobs-scraper";

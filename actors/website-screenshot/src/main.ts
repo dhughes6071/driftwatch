@@ -12,6 +12,10 @@
 import { Actor, log } from "apify";
 import { chromium, type Browser, type BrowserContext } from "playwright";
 import { COOKIE_SELECTORS, DESKTOP_UA, MOBILE, hideCss, isTracker, looksBlocked, normalizeUrl, recordKey } from "./shot.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["url"]);
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/website-screenshot-generator";
 const EVENT = "screenshot";

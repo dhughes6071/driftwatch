@@ -15,6 +15,10 @@
 import { Actor, log } from "apify";
 import { Blocked, YahooClient } from "./client.ts";
 import { SCREENERS, SUMMARY_MODULES, parseChart, parseOptions, parseQuotes, parseScreener, parseSearch, parseSummary, parseTimeseries, statementTypes, urls } from "./yahoo.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["dataType", "symbol", "date", "interval", "contractSymbol", "period", "periodEnd", "uuid"]);
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/yahoo-finance-scraper";
 const EV_QUOTE = "quote";

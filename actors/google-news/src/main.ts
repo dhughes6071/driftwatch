@@ -16,6 +16,10 @@ import { Actor, log } from "apify";
 import { Blocked, Client } from "./client.ts";
 import { MONITOR_STORE, SeenIds, monitorKey, type MonitorState } from "./monitor.ts";
 import { TOPICS, articleSignature, decodeBody, feedFromLink, parseDecoded, parseFeed, searchUrl, topicUrl, withDates, type Article, type Topic } from "./news.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["url", "googleNewsUrl"]);
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/google-news-scraper";
 const EVENT = "article";

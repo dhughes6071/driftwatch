@@ -18,6 +18,10 @@ import {
   appleLookupUrl, appleParseLookup, appleParseRss, appleRssUrl, gpDetailsUrl, gpParseDetails, gpParseReviews, gpReviewsBody, gpReviewsUrl, parseApp,
   type AppDetails, type AppRef, type Review, type Store,
 } from "./stores.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["type", "appId", "reviewId"]);
 
 const FIXED_STORE = (process.env.FIXED_STORE ?? "") as Store | "";
 const STORE_LISTING = process.env.STORE_LISTING || "app-reviews-scraper";

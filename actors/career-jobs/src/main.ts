@@ -16,6 +16,10 @@ import { descriptionsFor, httpFetcher, search, type Query } from "./search.ts";
 import { readFile } from "node:fs/promises";
 import { BadRequest, fieldEnums, fieldKinds, serveStandby } from "./standby.ts";
 import { MONITOR_STORE, monitorKey, type MonitorState } from "./monitor.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["id"]);
 
 /** Asked only after a run that delivered results. The Store has no reviews link until the first review exists, so this points to the listing. */
 /**

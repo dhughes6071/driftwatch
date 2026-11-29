@@ -13,6 +13,10 @@ import { FlightsClient } from "./client.ts";
 import { buildSearches, clock, type Search } from "./input.ts";
 import { extractData, parseFlights, parseInsights, type Flight } from "./parse.ts";
 import { SEATS, encodeTfs, flightsUrl } from "./tfs.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard("json");
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/google-flights-scraper";
 

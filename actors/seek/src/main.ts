@@ -12,6 +12,10 @@
 import { Actor, log } from "apify";
 import { Client } from "./client.ts";
 import { ARRANGEMENTS, AU_STATES, CLASSIFICATIONS, WORK_TYPES, classificationId, fromSearchLink, graphqlRequest, parseDetails, parseSearch, searchUrl, SITES, type Country, type Filters, type SearchJob } from "./seek.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["id"]);
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/seek-jobs-scraper";
 const EVENT = "job";

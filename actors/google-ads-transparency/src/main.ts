@@ -17,6 +17,10 @@ import {
 import { classify, dateWindow, type Target } from "./input.ts";
 import { parseAdText, type AdText } from "./adtext.ts";
 import { MONITOR_STORE, SeenAds, monitorKey, type MonitorState } from "./monitor.ts";
+import { restartGuard } from "./resume.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["creativeId", "advertiserId"]);
 
 const REVIEW_ASK = "Found this useful? A short review on the Store page helps others find it: https://apify.com/viridian_layout_ea2/google-ads-transparency-scraper";
 
