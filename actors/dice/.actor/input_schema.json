@@ -1,0 +1,158 @@
+{
+  "title": "Dice Jobs Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Job searches, one per line, e.g. python developer, data engineer, devops.",
+      "prefill": [
+        "python developer"
+      ]
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "editor": "textfield",
+      "description": "City, state or zip, e.g. New York, Texas, 94105. Leave empty for all of the US."
+    },
+    "radius": {
+      "title": "Radius (miles)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "nullable": true,
+      "description": "Distance around the location."
+    },
+    "postedWithinDays": {
+      "title": "Posted within",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1",
+        "3",
+        "7"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Today",
+        "Last 3 days",
+        "Last 7 days"
+      ],
+      "default": "any",
+      "description": "Dice's posted-date filter."
+    },
+    "employmentTypes": {
+      "title": "Employment type",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "fulltime",
+          "parttime",
+          "contract",
+          "thirdparty"
+        ],
+        "enumTitles": [
+          "Full-time",
+          "Part-time",
+          "Contract",
+          "Third party"
+        ]
+      },
+      "description": "Empty for all."
+    },
+    "workplaceTypes": {
+      "title": "Workplace",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "remote",
+          "hybrid",
+          "onsite"
+        ],
+        "enumTitles": [
+          "Remote",
+          "Hybrid",
+          "On-site"
+        ]
+      },
+      "description": "Empty for all."
+    },
+    "employerTypes": {
+      "title": "Employer type",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "recruiter"
+        ],
+        "enumTitles": [
+          "Direct hire",
+          "Recruiter"
+        ]
+      },
+      "description": "Empty for both."
+    },
+    "easyApply": {
+      "title": "Easy Apply only",
+      "type": "boolean",
+      "default": false,
+      "description": "Only jobs with Dice's Easy Apply."
+    },
+    "startUrls": {
+      "title": "Dice links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Dice search links (dice.com/jobs?\u2026, keep their own filters) or job links (dice.com/job-detail/\u2026)."
+    },
+    "maxJobsPerSearch": {
+      "title": "Maximum jobs per search",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100,
+      "description": "Newest and most relevant first, 30 per page."
+    },
+    "includeDetails": {
+      "title": "Full description and skills",
+      "type": "boolean",
+      "default": true,
+      "description": "Open each job page for the full description, skills list, expiry date and postal code. Included in the price."
+    },
+    "maxResults": {
+      "title": "Maximum jobs in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "maxConcurrency": {
+      "title": "Parallel job pages",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 10,
+      "description": "How many job pages to load at once."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Apify's datacenter proxy is the default and is included in the price."
+    }
+  }
+}

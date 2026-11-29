@@ -1,0 +1,67 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Jobs",
+      "transformation": {
+        "fields": [
+          "companyLogo",
+          "title",
+          "company",
+          "location",
+          "employmentType",
+          "workplaceTypes",
+          "salary",
+          "salaryMax",
+          "skills",
+          "postedAt",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyLogo": {
+            "label": "Logo",
+            "format": "image"
+          },
+          "title": {
+            "label": "Job"
+          },
+          "company": {
+            "label": "Company"
+          },
+          "location": {
+            "label": "Location"
+          },
+          "employmentType": {
+            "label": "Type"
+          },
+          "workplaceTypes": {
+            "label": "Workplace",
+            "format": "array"
+          },
+          "salary": {
+            "label": "Salary"
+          },
+          "skills": {
+            "label": "Skills",
+            "format": "array"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          },
+          "salaryMax": {
+            "label": "Max pay",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}

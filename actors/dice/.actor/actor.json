@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "dice-jobs-scraper",
+  "title": "Dice Jobs Scraper",
+  "description": "Tech jobs from Dice.com by keywords, location and Dice's filters (posted date, contract or full-time, remote, easy apply), with full description, skills, salary, company and expiry date included.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}
