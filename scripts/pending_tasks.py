@@ -142,6 +142,30 @@ TASKS = {
         ("substack-find-newsletters", "Find newsletters by topic", "Find Substack Newsletters", "Newsletters about any topic, with description, author and links, for outreach or sponsorships.", {"searchQueries": ["ai agents", "personal finance"], "maxPublicationsPerSearch": 50}, ["searchQueries", "maxPublicationsPerSearch"]),
         ("substack-new-posts", "New posts since a date", "Substack New Posts Monitor", "Posts published after a date by the newsletters you follow.", {"publications": ["lenny", "thegeneralist", "astralcodexten"], "postedAfter": "2026-11-01", "maxPostsPerPublication": 100}, ["publications", "postedAfter"]),
     ],
+    "gNWkiEhsI7OpiDEbS": [  # Dice Jobs Scraper
+        ("dice-remote-contract-jobs", "Remote contract tech jobs", "Dice Remote Contract Jobs", "Remote contract tech jobs on Dice posted in the last 3 days, with skills and hourly rates.", {"keywords": ["python developer"], "postedWithinDays": "3", "employmentTypes": ["contract"], "workplaceTypes": ["remote"]}, ["keywords", "postedWithinDays", "employmentTypes"]),
+        ("dice-jobs-by-city", "Tech jobs in a city", "Dice Tech Jobs by City", "Dice tech jobs around any US city with full description, skills and salary.", {"keywords": ["data engineer"], "location": "Dallas, TX", "radius": 50}, ["keywords", "location", "radius"]),
+        ("dice-direct-hire-jobs", "Direct-hire jobs only (no recruiters)", "Dice Direct Hire Jobs", "Dice jobs posted by the hiring company itself, not staffing agencies.", {"keywords": ["software engineer"], "employerTypes": ["direct"], "employmentTypes": ["fulltime"]}, ["keywords", "employerTypes"]),
+        ("dice-skills-demand", "Skills in demand for a role", "Dice Skills Demand Scraper", "Skills lists from hundreds of Dice jobs for a role, for skills and hiring-demand research.", {"keywords": ["devops engineer"], "maxJobsPerSearch": 300}, ["keywords", "maxJobsPerSearch"]),
+        ("dice-new-jobs-today", "New tech jobs posted today", "Dice New Jobs Today", "Tech jobs posted on Dice today for your keywords, for daily alerts.", {"keywords": ["java developer", "salesforce"], "postedWithinDays": "1"}, ["keywords", "postedWithinDays"]),
+        ("dice-easy-apply-jobs", "Easy apply jobs", "Dice Easy Apply Jobs", "Dice jobs with easy apply for quick applications, with salary and skills.", {"keywords": ["qa engineer"], "easyApply": True}, ["keywords", "easyApply"]),
+    ],
+    "eBG4qY4cqzI3S0ARF": [  # Kleinanzeigen Scraper
+        ("kleinanzeigen-price-research", "Prices for an item", "Kleinanzeigen Price Research", "Kleinanzeigen ads for an item with prices as numbers, VB and city, for price research.", {"keywords": ["iphone 15"], "maxAdsPerSearch": 500}, ["keywords", "maxAdsPerSearch"]),
+        ("kleinanzeigen-private-deals", "Private sellers under a price", "Kleinanzeigen Private Seller Deals", "Ads from private sellers under a maximum price, for resellers and bargain hunters.", {"keywords": ["playstation 5"], "maxPrice": 300, "sellerType": "private", "skipTopAds": True}, ["keywords", "maxPrice", "sellerType"]),
+        ("kleinanzeigen-category", "Every ad in a category", "Kleinanzeigen Category Scraper", "All ads from a Kleinanzeigen category link, past the 50-page limit.", {"startUrls": ["https://www.kleinanzeigen.de/s-fahrraeder/c217"], "maxAdsPerSearch": 2000}, ["startUrls", "maxAdsPerSearch"]),
+        ("kleinanzeigen-ad-details", "Ads with full description and photos", "Kleinanzeigen Ads with Details", "Kleinanzeigen ads with full description, attributes, all photos and seller info.", {"keywords": ["sofa"], "maxAdsPerSearch": 100, "includeDetails": True}, ["keywords", "includeDetails"]),
+        ("kleinanzeigen-commercial-sellers", "Shops and commercial sellers", "Kleinanzeigen Commercial Sellers", "Ads from shops and commercial sellers in a search, with shop names and links.", {"keywords": ["e-bike"], "sellerType": "commercial", "maxAdsPerSearch": 300}, ["keywords", "sellerType"]),
+        ("kleinanzeigen-new-ads", "Newest ads for a search", "Kleinanzeigen New Ads Monitor", "The newest ads for your searches, for scheduled deal alerts.", {"keywords": ["macbook", "nintendo switch"], "maxAdsPerSearch": 50, "skipTopAds": True}, ["keywords", "maxAdsPerSearch"]),
+    ],
+    "YF2oupPMuo83xXDl3": [  # Truth Social Scraper
+        ("truth-social-trump-posts", "Donald Trump's latest posts", "Trump Truth Social Posts", "Donald Trump's latest Truth Social posts with likes, retruths, replies and media.", {"profiles": ["realDonaldTrump"], "maxPostsPerProfile": 200}, ["profiles", "maxPostsPerProfile"]),
+        ("truth-social-since-date", "All posts since a date", "Truth Social Posts Since a Date", "Every post an account made since a date, replies included, for research archives.", {"profiles": ["realDonaldTrump"], "postedAfter": "2026-11-01", "includeReplies": True, "maxPostsPerProfile": 5000}, ["profiles", "postedAfter", "includeReplies"]),
+        ("truth-social-white-house", "White House posts", "White House Truth Social Posts", "Posts from the White House Truth Social account with engagement and media.", {"profiles": ["WhiteHouse"], "maxPostsPerProfile": 200}, ["profiles", "maxPostsPerProfile"]),
+        ("truth-social-original-posts", "Original posts only (no retruths)", "Truth Social Original Posts", "Only posts written by the accounts themselves, without retruths.", {"profiles": ["realDonaldTrump", "DonaldJTrumpJr"], "includeRetruths": False, "maxPostsPerProfile": 100}, ["profiles", "includeRetruths"]),
+        ("truth-social-media-posts", "Posts with photos and videos", "Truth Social Media Posts", "Truth Social posts that include photos or videos, with media links.", {"profiles": ["WhiteHouse"], "onlyWithMedia": True, "maxPostsPerProfile": 200}, ["profiles", "onlyWithMedia"]),
+        ("truth-social-profiles", "Account followers and bios", "Truth Social Profile Scraper", "Followers, following, post count, bio and join date for Truth Social accounts, with recent posts.", {"profiles": ["realDonaldTrump", "WhiteHouse", "DonaldJTrumpJr"], "maxPostsPerProfile": 10}, ["profiles"]),
+    ],
 }
 
 def main(aid: str) -> None:

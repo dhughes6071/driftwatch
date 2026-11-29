@@ -1,0 +1,45 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Posts",
+      "transformation": {
+        "fields": ["createdAt", "author", "text", "likes", "retruths", "replies", "isRetruth", "media", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "createdAt": { "label": "Posted", "format": "date" },
+          "author": { "label": "Account" },
+          "text": { "label": "Text" },
+          "likes": { "label": "Likes", "format": "number" },
+          "retruths": { "label": "Retruths", "format": "number" },
+          "replies": { "label": "Replies", "format": "number" },
+          "isRetruth": { "label": "Retruth", "format": "boolean" },
+          "media": { "label": "Media", "format": "array" },
+          "url": { "label": "Link", "format": "link" }
+        }
+      }
+    },
+    "profiles": {
+      "title": "Profiles",
+      "transformation": {
+        "fields": ["avatar", "username", "displayName", "followers", "following", "posts", "verified", "createdAt", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "avatar": { "label": "Avatar", "format": "image" },
+          "username": { "label": "Username" },
+          "displayName": { "label": "Name" },
+          "followers": { "label": "Followers", "format": "number" },
+          "following": { "label": "Following", "format": "number" },
+          "posts": { "label": "Posts", "format": "number" },
+          "verified": { "label": "Verified", "format": "boolean" },
+          "createdAt": { "label": "Joined", "format": "date" },
+          "url": { "label": "Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

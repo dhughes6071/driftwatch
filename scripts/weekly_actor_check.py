@@ -53,6 +53,9 @@ ACTORS = [
     "0d7eSu1U2fdu9jNVy",                          # vinted-scraper
     "aCfxL4kg9ZugX2b44",                          # yahoo-finance-scraper
     "KpfCKPbdfgFf0vFUb",                          # substack-scraper
+    "gNWkiEhsI7OpiDEbS",                          # dice-jobs-scraper
+    "eBG4qY4cqzI3S0ARF",                          # kleinanzeigen-scraper
+    "YF2oupPMuo83xXDl3",                          # truth-social-scraper
 ]
 
 

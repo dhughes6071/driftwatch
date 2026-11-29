@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "truth-social-scraper",
+  "title": "Truth Social Scraper",
+  "description": "Posts and profiles from any Truth Social account: text, date, likes, retruths, replies, media, links, hashtags and mentions, plus followers and bio. Filter by date, include or skip replies and retruths.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

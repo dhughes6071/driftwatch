@@ -54,6 +54,9 @@ ACTORS = [  # id, name, short label
     ("0d7eSu1U2fdu9jNVy", "vinted-scraper", "Vinted"),
     ("aCfxL4kg9ZugX2b44", "yahoo-finance-scraper", "Yahoo Finance"),
     ("KpfCKPbdfgFf0vFUb", "substack-scraper", "Substack"),
+    ("gNWkiEhsI7OpiDEbS", "dice-jobs-scraper", "Dice"),
+    ("eBG4qY4cqzI3S0ARF", "kleinanzeigen-scraper", "Kleinanzeigen"),
+    ("YF2oupPMuo83xXDl3", "truth-social-scraper", "Truth Social"),
 ]
 
 
