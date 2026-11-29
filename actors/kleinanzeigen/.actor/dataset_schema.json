@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Ads",
+      "transformation": {
+        "fields": [
+          "image",
+          "title",
+          "price",
+          "negotiable",
+          "location",
+          "postedAt",
+          "sellerType",
+          "shippingPossible",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "image": {
+            "label": "Photo",
+            "format": "image"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "price": {
+            "label": "Price (\u20ac)",
+            "format": "number"
+          },
+          "negotiable": {
+            "label": "VB"
+          },
+          "location": {
+            "label": "Location"
+          },
+          "postedAt": {
+            "label": "Posted"
+          },
+          "sellerType": {
+            "label": "Seller"
+          },
+          "shippingPossible": {
+            "label": "Shipping"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

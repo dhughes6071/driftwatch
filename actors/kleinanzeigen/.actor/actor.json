@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "kleinanzeigen-scraper",
+  "title": "Kleinanzeigen Scraper",
+  "description": "Classified ads from Kleinanzeigen.de (formerly eBay Kleinanzeigen) by keywords or any search link: title, price, VB, postcode and city, date, shipping, private or commercial seller. Past the 50-page limit. Optional full ad details.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./ACTOR.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "defaultMemoryMbytes": 512
+}

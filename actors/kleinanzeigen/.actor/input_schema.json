@@ -1,0 +1,99 @@
+{
+  "title": "Kleinanzeigen Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Searches as you'd type them on Kleinanzeigen, e.g. iphone 15, e-bike, sofa. Searches all of Germany.",
+      "prefill": [
+        "iphone 15"
+      ]
+    },
+    "startUrls": {
+      "title": "Kleinanzeigen links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Search links from kleinanzeigen.de with your category, location, radius and filters (they keep them), or ad links (…/s-anzeige/…)."
+    },
+    "minPrice": {
+      "title": "Minimum price (€)",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "Applies to all searches."
+    },
+    "maxPrice": {
+      "title": "Maximum price (€)",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "Applies to all searches."
+    },
+    "sellerType": {
+      "title": "Seller",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "private",
+        "commercial"
+      ],
+      "enumTitles": [
+        "Any",
+        "Private only",
+        "Commercial (PRO) only"
+      ],
+      "default": "any",
+      "description": "Keep ads from private sellers, shops, or both."
+    },
+    "skipTopAds": {
+      "title": "Skip paid top ads",
+      "type": "boolean",
+      "default": false,
+      "description": "Leave out the promoted ads shown at the top of each page."
+    },
+    "maxAdsPerSearch": {
+      "title": "Maximum ads per search",
+      "type": "integer",
+      "minimum": 1,
+      "default": 250,
+      "description": "Kleinanzeigen shows 50 pages (~1,250 ads) per search; above that the Actor continues through price ranges."
+    },
+    "includeDetails": {
+      "title": "Full ad details",
+      "type": "boolean",
+      "default": false,
+      "description": "Open each ad for the full description, attributes (condition, type…), region, seller name, rating badges, member since and all photos. Charged as an ad with details instead of a search row."
+    },
+    "maxResults": {
+      "title": "Maximum ads in total",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Hard cap on rows for the whole run: your cost control."
+    },
+    "maxConcurrency": {
+      "title": "Parallel ad pages",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 8,
+      "description": "How many ad pages to load at once."
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "description": "Keep the default: German residential IPs are used automatically and included in the price."
+    }
+  }
+}
