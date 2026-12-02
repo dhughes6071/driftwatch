@@ -25,6 +25,23 @@ export const USER_AGENT = "Mozilla/5.0 (compatible; CMMResearchBot/1.0; +mailto:
 const DAY = 86_400_000;
 /** Days until the next check, by outcome. */
 const RECHECK: Record<Status, number> = { new: 0, live: 14, password: 21, closed: 45, not_shopify: 90, robots: 60, error: 21 };
+/** A store check is a handful of 20 s requests; one that takes longer than this is stuck. */
+export const STORE_DEADLINE_MS = 5 * 60_000;
+/** How long past the time budget to wait for stuck workers before finishing anyway. */
+const RUN_GRACE_MS = 15 * 60_000;
+
+/**
+ * Rejects with `message` if `p` hasn't settled within `ms`. The timer holds Node open
+ * on purpose (a hung fetch doesn't) and is always cleared once `p` settles.
+ */
+export function withDeadline<T>(ms: number, message: string, p: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([p, deadline]).finally(() => clearTimeout(timer));
+}
+
 /** robots.txt rarely changes; re-read it monthly. */
 const ROBOTS_DAYS = 30;
 
@@ -230,6 +247,8 @@ export interface EnrichOptions {
   requestsPerSecond: number;
   /** Keep waiting for newly discovered stores until the time budget ends, instead of stopping when none are due. */
   follow?: boolean;
+  /** Give up on one store after this long (default STORE_DEADLINE_MS). */
+  storeDeadlineMs?: number;
   http?: Http;
 }
 
@@ -238,6 +257,7 @@ export async function enrich(db: Db, o: EnrichOptions) {
   const http = limitedHttp(o.http ?? fetchHttp, limiter);
   const run = startRun(db, "enrich");
   const t0 = Date.now();
+  const storeDeadline = o.storeDeadlineMs ?? STORE_DEADLINE_MS;
   const throttle = new Throttle(o.concurrency);
   const due = db.prepare(`
     SELECT domain, first_seen, fails, CASE WHEN robots_at >= ? THEN robots END AS robots FROM stores
@@ -281,7 +301,7 @@ export async function enrich(db: Db, o: EnrichOptions) {
         await new Promise((r) => setTimeout(r, 60_000));
         continue;
       }
-      const r = await checkStore(s.domain, s.first_seen, http, (st) => {
+      const r = await withDeadline(storeDeadline, `${s.domain}: no answer in ${Math.round(storeDeadline / 1000)} s, giving up on it`, checkStore(s.domain, s.first_seen, http, (st) => {
         // A store that refused us before has its own bot protection; its refusals say
         // nothing about Shopify's limit. From 7 Nov 2026 ~2,500 such stores, queued
         // first as "new", stopped every run within minutes while normal stores got 200s.
@@ -290,7 +310,7 @@ export async function enrich(db: Db, o: EnrichOptions) {
         // The request rate follows the throttle both ways: down when refused, back up as it recovers.
         limiter.perSecond = Math.max(1, (o.requestsPerSecond * throttle.limit) / o.concurrency);
         if (msg) log(`${msg} (${limiter.perSecond.toFixed(1)} requests/s)`);
-      }, Date.now(), s.robots ?? undefined).catch((err): CheckResult => {
+      }, Date.now(), s.robots ?? undefined)).catch((err): CheckResult => {
         // A parsing bug on one store's page must never stop the whole crawl.
         log(`${s.domain}: ${err instanceof Error ? err.message : String(err)}`);
         return { status: "error", record: null, shopId: null, refused: false };
@@ -319,7 +339,15 @@ export async function enrich(db: Db, o: EnrichOptions) {
       }
     }
   };
-  await Promise.all(Array.from({ length: o.concurrency }, (_, i) => worker(i)));
+  // Backstop: if a worker is still stuck well after the budget, finish without it.
+  // On 21 Nov 2026 one request never settled and the run sat idle for 10 days, which
+  // also stopped launchd from starting any later daily run.
+  const workers = Promise.all(Array.from({ length: o.concurrency }, (_, i) => worker(i)));
+  if (Number.isFinite(o.budgetMs)) {
+    await withDeadline(o.budgetMs + RUN_GRACE_MS, "workers still busy after the time budget", workers).catch((err) => log(`${err.message}; finishing without them`));
+  } else {
+    await workers;
+  }
   // Anything still marked in-flight from this run goes back in the queue.
   for (const s of queue) retryLater.run(new Date().toISOString(), s.domain);
   const stats = { checked, outcomes, refusedStores, refusals: throttle.refusals, stoppedForRefusals: throttle.stopped, secs: Math.round((Date.now() - t0) / 1000) };
@@ -347,5 +375,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
   clearInterval(keepAlive);
   db.close();
-  if (stats.stoppedForRefusals) process.exit(3);
+  // Exit explicitly: an abandoned request could otherwise keep Node running.
+  process.exit(stats.stoppedForRefusals ? 3 : 0);
 }

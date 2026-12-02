@@ -160,3 +160,22 @@ test("two runs starting in the same millisecond get different ids", () => {
   assert.equal(new Set(ids).size, 5);
   db.close();
 });
+
+test("a request that never answers can't hang the run (21 Nov 2026)", async () => {
+  const dir = tmp();
+  const db = openDb(join(dir, "t.db"));
+  const list = join(dir, "vertices.txt.gz");
+  const domains = ["stuck.test", "fine.test"];
+  writeFileSync(list, gzipSync(domains.map((d, i) => `${i}\t${d.split(".").reverse().join(".")}\t1`).join("\n")));
+  await discover(db, { file: list, kind: "cc", budgetMs: Infinity, maxDomains: Infinity, concurrency: 2, resolve4: async () => ["23.227.38.32"] });
+  const web = fakeWeb();
+  const hangs: Http = { get: (url) => (url.includes("stuck.test") ? new Promise(() => {}) : web.get(url)) };
+
+  const started = Date.now();
+  const stats = await enrich(db, { budgetMs: 60_000, maxStores: Infinity, concurrency: 2, requestsPerSecond: 1000, storeDeadlineMs: 200, http: hangs });
+  assert.ok(Date.now() - started < 5_000, "the stuck store is given up on, not waited for");
+  assert.equal(stats.checked, 2);
+  const stuck = db.prepare("SELECT status, fails FROM stores WHERE domain = 'stuck.test'").get() as { status: string; fails: number };
+  assert.equal(stuck.status, "error");
+  assert.equal(stuck.fails, 1);
+});

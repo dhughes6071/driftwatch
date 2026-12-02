@@ -55,6 +55,12 @@ NODE="$(command -v node || echo /opt/homebrew/bin/node)"
 drops=$("$NODE" --experimental-strip-types actors/career-jobs/crawler/source-drops.ts 2>/dev/null)
 [[ -n "$drops" ]] && problems+=("${(f)drops}")
 
+# 5. Stuck Shopify run? A normal run takes ~16 h. While one is stuck, launchd starts no
+# new daily run, so nothing else alerts: from 21 Nov 2026 one sat idle for 10 days.
+if [[ -d data/shopify-stores.lock ]] && [[ -n "$(find data/shopify-stores.lock -maxdepth 0 -mmin +1260)" ]]; then
+  problems+=("the Shopify store run has been going for over 21 hours (stuck? pid $(cat data/shopify-stores.lock/pid 2>/dev/null))")
+fi
+
 if (( ${#problems} )); then
   msg="${(j:; :)problems}"
   echo "$(date '+%Y-%m-%d %H:%M') ALERT: $msg" >> data/logs/alerts.log
