@@ -1,0 +1,1152 @@
+{
+ "company-career-site-jobs": {
+  "ours": {
+   "key": "viridian_layout_ea2/company-career-site-jobs",
+   "title": "Greenhouse, Lever, Ashby & Workday Jobs Scraper \u2014 with Salaries",
+   "desc": "Every open job from 5,300+ companies on Greenhouse, Lever, Ashby and Workday (Stripe, NVIDIA, CVS and more), read from their public JSON APIs so it doesn't break. Salaries on nearly half of jobs, pay and remote filters, only-new-jobs mode. $1.50 per 1,000 jobs.",
+   "pic": "https://images.apifyusercontent.com/s21_SfumVpP-IfX2-Esa1ApGTGMKpe8b15l-E3nepgE/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vOVVZTHJXR1FGQnNvdGFNaGMtYWN0b3ItejhiWExzWkxmT0dxdVhBMFUtMmR6S1BLd0NNcS1jbW1faWNvbi5wbmc.webp",
+   "u30": 63,
+   "u": 138,
+   "rev": 0,
+   "rating": 0,
+   "bm": 0,
+   "prim": [
+    [
+     "job",
+     0.0015
+    ]
+   ],
+   "start": 5e-05,
+   "ranks": {
+    "greenhouse": 24,
+    "ashby": 13,
+    "workday jobs": 8,
+    "workday": 15
+   },
+   "agentic": true,
+   "badge": null
+  },
+  "rivals": [
+   {
+    "key": "factpipe/ats-jobs-feed",
+    "title": "Jobs Feed API \u2014 Workday, Greenhouse, Lever & Ashby Jobs",
+    "desc": "Job listings API: 790,000+ live job postings from 19,000+ companies' Workday, Greenhouse, Lever, Ashby, Personio, Teamtailor, Workable and Recruitee boards. Salary, seniority, remote filters. $5 per 1,000 jobs.",
+    "pic": "https://images.apifyusercontent.com/1ZtB3qiswYIiR6frB0zx1-OetwmPt6X7CttbE_G_wm0/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vUXFKelFwS3d3RmdqQ21VYWstYWN0b3ItNXRHZk04bjdUY0Vad213YVAtakNOZkFIbFRSTi1hdHMtam9icy1mZWVkLnBuZw.webp",
+    "u30": 169,
+    "u": 271,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job-result",
+      0.005
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "greenhouse": 4,
+     "lever jobs": 2,
+     "ashby": 3,
+     "workday": 4,
+     "jobs api": 19
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "yugenox/ats-jobs-search",
+    "title": "Greenhouse, Lever & Ashby Jobs Scraper \u2014 Salaries, No Login",
+    "desc": "Live job search across 12,000+ company career sites on Greenhouse, Lever and Ashby. Filter by keyword, location, remote, salary and posting date, or pull every open job from the companies you name. Salary ranges, full descriptions, apply links, daily new-jobs mode. No login.",
+    "pic": null,
+    "u30": 166,
+    "u": 254,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job",
+      0.002
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "greenhouse": 8,
+     "lever jobs": 3,
+     "ashby": 6
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "fantastic-jobs/greenhouse-jobs-api",
+    "title": "Greenhouse Jobs API",
+    "desc": "The perfect Greenhouse Job Scraper API! Direct postings from thousands of company career sites. Enriched with AI and LinkedIn company data, with up to 60 fields per job! Powered by Fantastic.jobs",
+    "pic": "https://images.apifyusercontent.com/nPpeezlPlPElUUiw112bDo5pU2UtNht5soZfHTJl044/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vNDgyTHpZcEhDYzM2ek5hM2YtYWN0b3ItRnltZUxBZmZvN1VZTFdhZ00tT2hNZEhVT2JwaS1Db3B5X29mX0NvcHlfb2ZfTGlua2VkSW5fSm9ic19BUEklMjgxJTI5LnBuZw.webp",
+    "u30": 127,
+    "u": 1110,
+    "rev": 1,
+    "rating": 3,
+    "bm": 16,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.002
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "greenhouse": 2,
+     "jobs api": 10
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "fantastic-jobs/ashby-jobs-api",
+    "title": "Ashby Jobs API",
+    "desc": "The perfect Ashby Job Scraper API! Direct postings from thousands of company career sites. Enriched with AI and LinkedIn company data, with up to 60 fields per job! Powered by Fantastic.jobs",
+    "pic": "https://images.apifyusercontent.com/IGYfh55dkAof93fgsVCp6BFjupFpOjlbTNPRztZT34k/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vNDgyTHpZcEhDYzM2ek5hM2YtYWN0b3ItVWRqaGtSRmF5Q25OVWpRbjktQTNsVVp5b2NHNi1Db3B5X29mX0NvcHlfb2ZfTGlua2VkSW5fSm9ic19BUEklMjgyJTI5LnBuZw.webp",
+    "u30": 93,
+    "u": 602,
+    "rev": 0,
+    "rating": 0,
+    "bm": 17,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.002
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "ashby": 2,
+     "jobs api": 13
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "jtpalms/ats-jobs-index",
+    "title": "Career Site Jobs: ATS Job Postings API for Greenhouse, Lever",
+    "desc": "Job postings from 17,000+ company career sites, read from the official job-board APIs of Greenhouse, Ashby, Lever, Workable, Teamtailor and other ATS platforms, indexed twice a day. Filter by keyword, location, remote, department, job type, posted date, company, domain or pay. USD 3 per 1,000 jobs.",
+    "pic": "https://images.apifyusercontent.com/yG0OQfIdHjzVifKqpzth3SHvJobIZtzYvlWSyNKHOEo/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vQmpETDJEQnE1NG5jTWR0eTItYWN0b3ItRkpFZ2ZLNWVVTVM1VVV2aFYtaGNVQkVXMWZZOC1hdHMtam9icy1pbmRleC5wbmc.webp",
+    "u30": 88,
+    "u": 156,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job",
+      0.003
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "greenhouse": 9,
+     "career site jobs": 8,
+     "jobs api": 30
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "bovi/greenhouse-lever-ashby-job-scraper",
+    "title": "Greenhouse, Lever & Ashby Job Scraper API | $1.50/1K",
+    "desc": "Scrape public Greenhouse, Lever, and Ashby jobs into structured records with titles, locations, salary, and application links. Run with company slugs or preset lists; no buyer login or API key. Pricing: $0.0015 per returned job on Free.",
+    "pic": "https://images.apifyusercontent.com/f0Bfu0IkmJxBlBsWyotqyWObUvyPwCgXAfQCMfaQ_Fk/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vNXpaSmFydGROVHpHcDZ1VTktYWN0b3ItR2VRSzB1ZXBSc2plQVZ6bmUtYkpBUDdZenZtNC1pbWFnZS0xNzgwMTg4MzI2MjE4LnBuZw.webp",
+    "u30": 74,
+    "u": 600,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job-result",
+      0.0015
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "greenhouse": 3,
+     "lever jobs": 1,
+     "ashby": 1,
+     "jobs api": 12
+    },
+    "agentic": true,
+    "badge": null
+   }
+  ]
+ },
+ "workday-jobs-scraper": {
+  "ours": {
+   "key": "viridian_layout_ea2/workday-jobs-scraper",
+   "title": "Workday Jobs Scraper \u2014 Any myworkdayjobs Site, with Salaries",
+   "desc": "Every open role from any Workday career site (myworkdayjobs.com): NVIDIA, Salesforce, CVS and 4,100+ built in. Gets past Workday's hidden 2,000-job cap. Salaries, pay filters and an only-new-jobs mode. Uses Workday's JSON API, so no browser or proxies.",
+   "pic": "https://images.apifyusercontent.com/z64z6TbB8_gbF6GiScwNpyx8nwSa3tYES4DizPngTrg/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vOVVZTHJXR1FGQnNvdGFNaGMtYWN0b3ItOVlGaExxVDZBN3FUZ3hienQtbXdoOWVONEgzRy1jbW1faWNvbi5wbmc.webp",
+   "u30": 1,
+   "u": 2,
+   "rev": 0,
+   "rating": 0,
+   "bm": 0,
+   "prim": [
+    [
+     "job",
+     0.0015
+    ]
+   ],
+   "start": 5e-05,
+   "ranks": {
+    "hospital jobs": 12
+   },
+   "agentic": true,
+   "badge": null
+  },
+  "rivals": [
+   {
+    "key": "fantastic-jobs/workday-jobs-api",
+    "title": "Workday Jobs API",
+    "desc": "The perfect Workday Job Scraper API! Direct postings from thousands of company career sites. Enriched with AI and LinkedIn company data, with up to 60 fields per job! Powered by Fantastic.jobs",
+    "pic": "https://images.apifyusercontent.com/c2ZyqpIyPoj_WbodZ7FSiV2kXvGm28HvSyKiJ8dN6Z4/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vNDgyTHpZcEhDYzM2ek5hM2YtYWN0b3ItRkpLUTVocU1qandFVlhkSEctcnE5MmFCVnBmZS1Db3B5X29mX0NvcHlfb2ZfTGlua2VkSW5fSm9ic19BUEklMjgzJTI5LnBuZw.webp",
+    "u30": 195,
+    "u": 1004,
+    "rev": 1,
+    "rating": 5,
+    "bm": 22,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.002
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "workday jobs": 1,
+     "workday": 1,
+     "jobs api": 6
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "factpipe/ats-jobs-feed",
+    "title": "Jobs Feed API \u2014 Workday, Greenhouse, Lever & Ashby Jobs",
+    "desc": "Job listings API: 790,000+ live job postings from 19,000+ companies' Workday, Greenhouse, Lever, Ashby, Personio, Teamtailor, Workable and Recruitee boards. Salary, seniority, remote filters. $5 per 1,000 jobs.",
+    "pic": "https://images.apifyusercontent.com/1ZtB3qiswYIiR6frB0zx1-OetwmPt6X7CttbE_G_wm0/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vUXFKelFwS3d3RmdqQ21VYWstYWN0b3ItNXRHZk04bjdUY0Vad213YVAtakNOZkFIbFRSTi1hdHMtam9icy1mZWVkLnBuZw.webp",
+    "u30": 169,
+    "u": 271,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job-result",
+      0.005
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "greenhouse": 4,
+     "lever jobs": 2,
+     "ashby": 3,
+     "workday": 4,
+     "jobs api": 19
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "glitchbound/workday-jobs-scraper",
+    "title": "Workday Jobs Scraper: Any Workday Careers Site, By Name",
+    "desc": "Workday scraper and Workday API: job postings and salary ranges by company name (3,190 myworkdayjobs employers) or URL: any university or medical center. Plus 78,000 companies on Greenhouse, Lever, Ashby and 21 more career systems: NVIDIA, Netflix, JPMorgan, Boeing, Wells Fargo, Humana. No API key.",
+    "pic": "https://images.apifyusercontent.com/d6eb6JijtwRZjCecsmrYLyii0WZ05xZI1rdo4M1LkD4/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vWTNUWjhkVTZZcnNzRXk4SFMtYWN0b3ItTkJWMHBQazZXdUd2NElnQUktUmpTV2NnbkxpcC13b3JrZGF5LWpvYnMtc2NyYXBlci5wbmc.webp",
+    "u30": 120,
+    "u": 293,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "result",
+      0.002
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "workday jobs": 4,
+     "workday": 9
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "miladamirzadeh/workday-job-scraper-fast-edition",
+    "title": "Workday Jobs Scraper & API (Fast Edition)",
+    "desc": "Extract structured jobs from one or multiple public Workday career sites in a single run. Get titles, multiple locations, country, job IDs, posting dates, employment type, descriptions, qualifications, and direct URLs. Filter results, export datasets, use the API, or schedule recurring collection.",
+    "pic": "https://images.apifyusercontent.com/vVXD35FWwfqNhhE6kSlwapyiOXGS0R2WHGW3QzVLc4E/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vNlU4REJrdWgwVVByMGR4SlgtYWN0b3ItZTZTaE5JZGlRT2FKUHVlVmUtcDJpRjhiS1E3dC1pY29uMy5wbmc.webp",
+    "u30": 88,
+    "u": 301,
+    "rev": 4,
+    "rating": 4.881453061965392,
+    "bm": 0,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.001
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "workday jobs": 3,
+     "workday": 6,
+     "jobs api": 26
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "johnvc/workday-careers-api",
+    "title": "Workday Careers API",
+    "desc": "Extract every job from any Workday careers site as structured JSON: titles, locations, ISO posted dates, full descriptions, pay ranges, employment type, remote status, and apply URLs. Works with any myworkdayjobs.com or myworkdaysite.com URL. No proxies, no login, MCP-ready.",
+    "pic": "https://images.apifyusercontent.com/eSjvjKQQbevROyE6W9uQjC1xSV8_vhlZjEInGDALR0c/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20veWhxeGcydlpQd3RCTEhld0wtYWN0b3ItOVl5MnFrVkI0RzQ5YXlXWHEtT2VCVEVtT2JiZC1pY29uLnBuZw.webp",
+    "u30": 73,
+    "u": 102,
+    "rev": 1,
+    "rating": 5,
+    "bm": 8,
+    "prim": [
+     [
+      "job-result",
+      0.0001
+     ]
+    ],
+    "start": 0.001,
+    "ranks": {
+     "workday": 5
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "memo23/career-site-ats-jobs-api",
+    "title": "Career Site ATS Jobs API \u2014 Greenhouse, Lever, Workday, 116 ATS",
+    "desc": "Live jobs from any company across 116 ATS platforms \u2014 Greenhouse, Lever, Ashby, Workday, iCIMS, Taleo, SuccessFactors, Dayforce, Paycom & more \u2014 fetched from the company's own ATS at run time, not a stale database. Incremental mode bills only new and changed roles. Emails optional.",
+    "pic": "https://images.apifyusercontent.com/WzzFcLchhlaRzVp4F0umInigtpBmvcSQ8pmmtPhidYQ/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vbmduOHZSRVNUa3NleVdFNnAtYWN0b3ItYXlwdjcyQWlFc05BbTl4ak4tN2VpTklmVFBtaC1BVFMtR2xvYmFsLUxvZ28tMS53ZWJw.webp",
+    "u30": 72,
+    "u": 321,
+    "rev": 6,
+    "rating": 4.999999999999999,
+    "bm": 1,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.004
+     ],
+     [
+      "additional-data",
+      0.002
+     ]
+    ],
+    "start": 0.03,
+    "ranks": {
+     "greenhouse": 1,
+     "workday": 2,
+     "career site jobs": 4,
+     "jobs api": 8
+    },
+    "agentic": true,
+    "badge": null
+   }
+  ]
+ },
+ "companies-hiring-leads": {
+  "ours": null,
+  "rivals": [
+   {
+    "key": "santamaria-automations/website-job-extractor",
+    "title": "Website Job Extractor: Career Page Jobs & Hiring Signals",
+    "desc": "Scrape job listings straight from company websites, career pages and ATS systems with AI: automatic ATS detection and anti-hallucination validation. A fresh hiring signal for B2B targeting and job aggregation.",
+    "pic": "https://images.apifyusercontent.com/TGqZ32v3gABVZeJL5X0XIWSgV6zO4IkCdv18gKPAeTU/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vSlBUdXNDcmFZcGFic2pEWHEtYWN0b3ItcXpKcXR0VTgwT2N4a2NXWnYtazNTZzVtaXdKdi1pY29uLWpvYi1leHRyYWN0b3Iuc3ZnLnBuZw.webp",
+    "u30": 10,
+    "u": 83,
+    "rev": 1,
+    "rating": 5,
+    "bm": 3,
+    "prim": [
+     [
+      "job-result",
+      0.004
+     ],
+     [
+      "company-enriched",
+      0.01
+     ],
+     [
+      "job-result-managed",
+      0.012
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "hiring signals": 1
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "coregent/linkedin-advanced-jobs-recruiter-details-scraper",
+    "title": "LinkedIn Jobs Scraper + Recruiter & Hiring Signals",
+    "desc": "Scrape public LinkedIn job listings by keyword, location, or URL into clean, CSV-ready rows with hiring-signal fields and visible recruiter indicators - no login, cookies, or Apify residential proxy.",
+    "pic": "https://images.apifyusercontent.com/awr-I9fvkH-5q8DfUnZAcgHJ8YolZefH0Rk2fUjdnBw/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vV3VkcmtKMVdleTFCMnE0U1ItYWN0b3ItbEVXVWN6SmRibFNWY2RtYVktYnY5QTR4cW9lRi1sb2dvLWxpbmtlZGluLWFkdmFuY2VkLWpvYnMtcmVjcnVpdGVyLWRldGFpbHMtc2NyYXBlci5wbmc.webp",
+    "u30": 8,
+    "u": 23,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job-result",
+      0.001
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "linkedin jobs": 37,
+     "hiring signals": 2
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "scrapebench/wellfound-startup-jobs-scraper",
+    "title": "Wellfound Startup Jobs Scraper & Hiring Signals",
+    "desc": "Startup jobs from Wellfound with the pay range parsed, the full job description, and the hiring company's size, tagline and badges on every row \u2014 in one fetch.",
+    "pic": "https://images.apifyusercontent.com/IYrg0aUDHCGBEFI4AqyA-oTj7aLS38kV5lSlm6ektyo/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vak9FMzEyTGU0aDFheG5JTEItYWN0b3ItRHVyUTVKUGJRdlhDd1RNMUEtMXBxZll5TTZHZS1pY29uLnBuZw.webp",
+    "u30": 8,
+    "u": 14,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job",
+      0.00175
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "hiring signals": 11
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "koatiromeo/french-it-contract-market",
+    "title": "French IT Contract Market - Day Rates & Hiring Companies",
+    "desc": "French IT contractor missions with structured day rates, plus what listings alone cannot give: median day rate per role and region, with p25, p75, sample size and the companies hiring. Deduplicated across Free-Work, Freelance-Informatique and Codeur. Incremental mode returns only new missions.",
+    "pic": null,
+    "u30": 7,
+    "u": 26,
+    "rev": 0,
+    "rating": 0,
+    "bm": 2,
+    "prim": [
+     [
+      "mission-scraped",
+      0.008
+     ],
+     [
+      "rate-benchmark",
+      0.1
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "companies hiring": 1
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "tagadanar/linkedin-jobs-scraper",
+    "title": "LinkedIn Jobs Scraper \ud83d\udcbc (hiring signals, all-in price)",
+    "desc": "Fresh LinkedIn job posts and hiring-company details (name, LinkedIn page, industry) in clean JSON. Filter by keyword, location, remote or on-site, experience and posted-since, and monitor new roles daily. Sales teams buy this hiring signal from PredictLeads by subscription. No login.",
+    "pic": "https://images.apifyusercontent.com/JbZw1YxXzia1PRXIlMYFMdN_G0E3u75ORISc4uDdiQE/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vckR3emJVaDgwYlZWYnh6Q3otYWN0b3Itamh2eWdsZG9HM3FTbUxFc2MtZ1RiSVE5cENVUS1pY29uLWxpbmtlZGluLWpvYnMtc2NyYXBlci5wbmc.webp",
+    "u30": 6,
+    "u": 21,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job-scraped",
+      0.002
+     ],
+     [
+      "job-details",
+      0.002
+     ]
+    ],
+    "start": 0.001,
+    "ranks": {
+     "hiring signals": 3
+    },
+    "agentic": true,
+    "badge": null
+   }
+  ]
+ },
+ "shopify-store-leads": {
+  "ours": {
+   "key": "viridian_layout_ea2/shopify-store-leads",
+   "title": "Shopify Store Leads \u2014 Find Stores by Niche, Country & Apps",
+   "desc": "188,000+ live Shopify stores, re-checked every 2 weeks: name, country, city, currency, product count and prices, newest products, theme, apps, and the emails, phones and socials each store publishes. Filter by niche, country, size, activity and apps, or get only new stores. $5 per 1,000.",
+   "pic": "https://images.apifyusercontent.com/eNq3OBEowqvKLUcwUzJTZOID37cz4niztsIuo1bDfuE/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vOVVZTHJXR1FGQnNvdGFNaGMtYWN0b3ItMDBUSWxKZlNvdHhtaTRKemItNGFPdkxuNXR0Mi1pY29uLnBuZw.webp",
+   "u30": 2,
+   "u": 6,
+   "rev": 0,
+   "rating": 0,
+   "bm": 0,
+   "prim": [
+    [
+     "store",
+     0.005
+    ]
+   ],
+   "start": 5e-05,
+   "ranks": {
+    "shopify leads": 17
+   },
+   "agentic": true,
+   "badge": null
+  },
+  "rivals": [
+   {
+    "key": "pnda/shopify-woocommerce-stores",
+    "title": "Shopify & WooCommerce Store Leads: Ecommerce Stores Database",
+    "desc": "Shopify & WooCommerce store leads: one ecommerce leads database of 7.8M stores (3.57M Shopify, 4.29M WooCommerce) with emails, phones and socials. Filter by country, niche, followers and traffic rank.",
+    "pic": "https://images.apifyusercontent.com/hHVVeYFBIDM-qS2g10smpSMN-IcS7EVRqVtbam1TFb8/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20va1lvTkkzd3NhdWJKS2NwZlQtYWN0b3ItR3BLeUk2bThQT29jQ1BsZEItQkZGWXlSYVlrYS1zaG9waWZ5LXdvb2NvbW1lcmNlLXN0b3Jlcy1sb2dvLnBuZw.webp",
+    "u30": 202,
+    "u": 368,
+    "rev": 4,
+    "rating": 5,
+    "bm": 5,
+    "prim": [
+     [
+      "store",
+      0.0035
+     ]
+    ],
+    "start": 0.005,
+    "ranks": {
+     "shopify stores": 2,
+     "shopify": 5
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "clearpath/shopify-store-leads",
+    "title": "Shopify Store Leads Scraper - Emails, Phones & Ratings",
+    "desc": "Scrape Shopify store leads by keyword or category. Extract emails, phone numbers, addresses, ratings, and social links. Find storeleads for B2B outreach, supplier discovery, and market research.",
+    "pic": "https://images.apifyusercontent.com/Qo5XpnAhFQazx3aRnbI_btv3K19vudGHlGMUC3dyb9A/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vRFN2TUNBd3N1Zk15WmVMeXQtYWN0b3ItUjlTTDJQUGRoZGhMUXdkY2stdGJhcTRKOHN4WC1zaG9weS1ieS1zaG9waWZ5LXNjcmFwZXItbG9nby5qcGc.webp",
+    "u30": 160,
+    "u": 2070,
+    "rev": 4,
+    "rating": 4.387349755304825,
+    "bm": 30,
+    "prim": [
+     [
+      "store-lead-scraped",
+      0.00599
+     ],
+     [
+      "apify-default-dataset-item",
+      1e-05
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "shopify stores": 1,
+     "shopify leads": 1,
+     "shopify": 1
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "autofacts/shopify",
+    "title": "Shopify Scraper - Products, Prices, Stock & Inventory",
+    "desc": "A Shopify product scraper for any public Shopify store: every variant's price, SKU and stock status, with barcodes, real inventory counts, videos and subscription plans where available. Crawl a whole catalog, a collection, one product URL or a keyword search. No API key needed. Pay per result.",
+    "pic": "https://images.apifyusercontent.com/GwPxWXydfqwkUw3IEzk5jIfbHGosQYlMFk4UgAQm5Ws/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMuYW1hem9uYXdzLmNvbS9VczJkQ2dRV1owQThMOXByUS9Kd3pzbkEyZkZlYU1maTdMUi1zaG9waWZ5LnBuZw.webp",
+    "u30": 154,
+    "u": 2563,
+    "rev": 7,
+    "rating": 4.190550058916935,
+    "bm": 72,
+    "prim": [
+     [
+      "product",
+      0.001
+     ],
+     [
+      "collection",
+      0.0004
+     ],
+     [
+      "recommends",
+      0.001
+     ],
+     [
+      "real-inventory",
+      0.001
+     ],
+     [
+      "content-sections",
+      0.001
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "shopify": 4
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "trovevault/shopify-products-scraper",
+    "title": "Shopify Products Scraper",
+    "desc": "Scrape Shopify products with prices, real inventory counts when public, product and variant IDs, SKUs, barcodes and GTINs, named options, weights, images, SEO, and metafields. Enter store domains with no API keys or category URLs.",
+    "pic": "https://images.apifyusercontent.com/xUcN0aQMjY26RyxP7R8ai4kL9xWRw708pI82kbazq8U/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdjRXYXlXaGJRdm9IOUt4VE0tYWN0b3ItZHNZSG11cWVIdnRSN05ZeHgtQ0FFZEVUYXp0Qi1zaG9wcGluZy5wbmc.webp",
+    "u30": 128,
+    "u": 921,
+    "rev": 8,
+    "rating": 5,
+    "bm": 11,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.001
+     ],
+     [
+      "inventory-enrichment",
+      0.001
+     ]
+    ],
+    "start": 0.001,
+    "ranks": {
+     "shopify": 8
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "insanedev/shopify-store-list",
+    "title": "Shopify Store Leads Database \u2014 950K Stores, Emails & Apps",
+    "desc": "Shopify store scraper and finder: get a list of Shopify stores by country, niche, installed app or theme from 950,000+ real stores. Each lead has public e-mails, phones, socials, apps, theme and top brands. First 25 leads free, no store billed twice. A Store Leads and BuiltWith alternative.",
+    "pic": "https://images.apifyusercontent.com/OTvIIlrXhZz5XKxUIXKm7qBDHAFeziMkTJNDN2c8ieg/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vNE5VaVpSVVVmNDhad0FndzctYWN0b3ItWmJJY0tIcjJhUHJ5aGZpNHctMUtFWG5wMnhxYS1zaG9waWZ5LXN0b3JlLWxlYWRzLWRhcmsuc3ZnLnBuZw.webp",
+    "u30": 86,
+    "u": 179,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "lead",
+      0.0055
+     ],
+     [
+      "store-check",
+      0.0004
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "shopify stores": 3,
+     "shopify leads": 2,
+     "shopify": 7
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "apivault_labs/website-leads-database",
+    "title": "Shopify & WooCommerce Database | 73M+ Records, Emails & Phones",
+    "desc": "Find indexed ecommerce and website records with available emails, phones and technology filters. 73.9M+ overlapping source rows checked 8 Nov 2026. Export CSV, JSON or Excel. $3/1K records; start fee extra, platform usage included.",
+    "pic": "https://images.apifyusercontent.com/nWot8AS_Hs8SXmM4JZZD7zWR-xfAAHN0sfWJcBRnrDE/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20veUQ1VWZUNmJhbmR2eW03NTYtYWN0b3ItSW5ZaTVOSTRLTWI4eG81dTktb25ZM3NnMDVUbS1faWNvbi5qcGc.webp",
+    "u30": 71,
+    "u": 584,
+    "rev": 1,
+    "rating": 5,
+    "bm": 4,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.003
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "shopify": 2
+    },
+    "agentic": true,
+    "badge": null
+   }
+  ]
+ },
+ "us-hospital-jobs": {
+  "ours": {
+   "key": "viridian_layout_ea2/us-hospital-jobs",
+   "title": "US Hospital, Nurse & Healthcare Jobs \u2014 Per Diem, Sign-On Bonus",
+   "desc": "128,000+ open jobs at 78 of the largest US health systems (Ascension, SSM, Sutter, Baylor Scott & White, BJC, MedStar\u2026), straight from their career sites and refreshed daily. Filter by role, unit, shift, per diem or travel, and sign-on bonus.",
+   "pic": "https://images.apifyusercontent.com/-wGLi6NuALUT5r0xg8yurhVu6atP0GeBTjbJRgKnL6U/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vOVVZTHJXR1FGQnNvdGFNaGMtYWN0b3ItT1I1dVZGd0lIQlB5SHJCV0gtckNvZlJ0ZWQxYy1pY29uLnBuZw.webp",
+   "u30": 1,
+   "u": 2,
+   "rev": 0,
+   "rating": 0,
+   "bm": 0,
+   "prim": [
+    [
+     "job",
+     0.005
+    ]
+   ],
+   "start": 5e-05,
+   "ranks": {
+    "nurse jobs": 3,
+    "healthcare jobs": 6,
+    "hospital jobs": 2
+   },
+   "agentic": false,
+   "badge": null
+  },
+  "rivals": [
+   {
+    "key": "shahidirfan/NHS-UK-jobs-Scraper",
+    "title": "NHS UK Jobs Scraper",
+    "desc": "Efficiently extract vacancies from the UK's official health job board. This lightweight actor is designed for speed and reliability. For the best performance and to avoid blocking, using residential proxies is highly recommended. Streamline your healthcare recruitment data today!",
+    "pic": "https://images.apifyusercontent.com/ijO50DFGZhniIXuSicLqtJVZIoOQcLfj5syB5pgJKVY/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vbHRERFl5dXg4VENxSmRIdnUtYWN0b3ItREFQMmV2cEdWSWM0c1BYZ08tS3Y0Z29jMmh2My1OSFNfaWNvbi5qcGc.webp",
+    "u30": 16,
+    "u": 70,
+    "rev": 2,
+    "rating": 4.999999999999999,
+    "bm": 1,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.001
+     ]
+    ],
+    "start": 0.0005,
+    "ranks": {
+     "healthcare jobs": 29
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "shahidirfan/nurse-com-jobs-scraper",
+    "title": "Nurse.com Jobs Scraper",
+    "desc": "Unlock nursing job data from Nurse.com effortlessly. Collect job listings, titles, locations, salary ranges & requirements. Build job aggregators, power recruitment analytics, analyze healthcare staffing trends. Extract structured data at scale.",
+    "pic": "https://images.apifyusercontent.com/UMNwCeUYHa8vFzHmkHoRbApFkHg0Lg3YduZUu1T8G_k/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vbHRERFl5dXg4VENxSmRIdnUtYWN0b3ItUm1TdEpMdWZPODZjb08yVVQtb2hNNlhRMnRncC1pbWFnZXMucG5n.webp",
+    "u30": 6,
+    "u": 18,
+    "rev": 3,
+    "rating": 5,
+    "bm": 1,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.001
+     ]
+    ],
+    "start": 0.0005,
+    "ranks": {
+     "nurse jobs": 1
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "shahidirfan/Healthecareers-Job-Scraper",
+    "title": "Healthecareers Jobs Scraper",
+    "desc": "Introducing the Healthecareers Jobs Scraper, a lightweight actor for efficiently scraping job listings from Healthecareers. Fast and simple. For best results and reliable data extraction, the use of residential proxies is strongly advised. Get the healthcare job data you need!",
+    "pic": "https://images.apifyusercontent.com/bDgXsXzeZcsp7Q_g3TwEWkCV2lmC8n7h-9WkgnUMZR8/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vbHRERFl5dXg4VENxSmRIdnUtYWN0b3ItRUVsajZUNkJYTkFVZTl0OWctSGRLaXJxVFZWeS1oZWFsdGhlY2FyZWVyc19uZXR3b3JrX2xvZ28uanBn.webp",
+    "u30": 6,
+    "u": 20,
+    "rev": 2,
+    "rating": 5,
+    "bm": 0,
+    "prim": "FREE",
+    "start": null,
+    "ranks": {
+     "healthcare jobs": 12
+    },
+    "agentic": false,
+    "badge": null
+   },
+   {
+    "key": "scrapersdelight/nhs-jobs-scraper",
+    "title": "NHS Jobs Scraper \u2014 Vacancies & Recruiter Contacts",
+    "desc": "Scrape jobs.nhs.uk: every live NHS and private-healthcare vacancy with band, pay scheme, salary, contract type, employer address & website \u2014 plus the recruiter contact block (name, job title, email, phone) that 9 in 10 adverts publish. Filter by band, staff group, locum/bank, location & date.",
+    "pic": "https://images.apifyusercontent.com/2zAyK26vsaWHe4AsiEFaZkl8z1QuG8jzDQH_ocY1fY0/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vQlRna3dMRUM0YlpWemI4VmItYWN0b3ItTEZZa0FYbldDTzdVTXhvN04tUFl3dHBubGQxaS0xMTctbmhzLWpvYnMtc2NyYXBlci5wbmc.webp",
+    "u30": 6,
+    "u": 10,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job-scraped",
+      0.0008
+     ],
+     [
+      "job-detail-enriched",
+      0.002
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "hospital jobs": 16
+    },
+    "agentic": true,
+    "badge": null
+   }
+  ]
+ },
+ "career-site-jobs-api": {
+  "ours": {
+   "key": "viridian_layout_ea2/career-site-jobs-api",
+   "title": "Career Site Jobs API \u2014 1.8M+ Jobs with Salaries",
+   "desc": "1.8M+ open jobs from 19,000+ companies' own career sites (Workday, Oracle, Greenhouse, SmartRecruiters, UKG + 14 more), refreshed daily. Pay on 29% of jobs. Filter by title, location or salary, or get only new jobs each run.",
+   "pic": "https://images.apifyusercontent.com/z8JVkILsjDT-hj1E3y_dRh3j6nptS8ujQ_YQ30qxUXk/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vOVVZTHJXR1FGQnNvdGFNaGMtYWN0b3Itb0RGRzlwdEJtSXk2UWpRRFotZFU4ZUU2YTNYSS1jbW1faWNvbi5wbmc.webp",
+   "u30": 4,
+   "u": 6,
+   "rev": 0,
+   "rating": 0,
+   "bm": 0,
+   "prim": [
+    [
+     "job",
+     0.004
+    ]
+   ],
+   "start": 5e-05,
+   "ranks": {
+    "career site jobs": 22
+   },
+   "agentic": false,
+   "badge": null
+  },
+  "rivals": [
+   {
+    "key": "fantastic-jobs/career-site-job-listing-api",
+    "title": "Career Site Job Listing API",
+    "desc": "The perfect Job Posting API for high-quality real jobs! Direct postings from over 275k+ company career sites across 58 ATS platforms like: Workday, Greenhouse, and Ashby. Enriched with AI and LinkedIn company data! Includes Lever, Rippling, SuccessFactors, iCIMS. Powered by Fantastic.jobs",
+    "pic": "https://images.apifyusercontent.com/Uxy4-RoYq3USS2yfwh6tpJPkGPsoRTRhTf6ojigHsxc/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vNDgyTHpZcEhDYzM2ek5hM2YtYWN0b3ItczNkdFNUWlNaV0Z0QVZMbjUtNDNCQVUwN2NxZS1TcXVhcmVfRmFudGFzdGljLmpvYnNfbG9nby5wbmc.webp",
+    "u30": 1641,
+    "u": 9736,
+    "rev": 14,
+    "rating": 4.113896929434533,
+    "bm": 130,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.012
+     ]
+    ],
+    "start": 0.01,
+    "ranks": {
+     "career site jobs": 1,
+     "jobs api": 1
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "memo23/career-site-ats-jobs-api",
+    "title": "Career Site ATS Jobs API \u2014 Greenhouse, Lever, Workday, 116 ATS",
+    "desc": "Live jobs from any company across 116 ATS platforms \u2014 Greenhouse, Lever, Ashby, Workday, iCIMS, Taleo, SuccessFactors, Dayforce, Paycom & more \u2014 fetched from the company's own ATS at run time, not a stale database. Incremental mode bills only new and changed roles. Emails optional.",
+    "pic": "https://images.apifyusercontent.com/WzzFcLchhlaRzVp4F0umInigtpBmvcSQ8pmmtPhidYQ/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vbmduOHZSRVNUa3NleVdFNnAtYWN0b3ItYXlwdjcyQWlFc05BbTl4ak4tN2VpTklmVFBtaC1BVFMtR2xvYmFsLUxvZ28tMS53ZWJw.webp",
+    "u30": 72,
+    "u": 321,
+    "rev": 6,
+    "rating": 4.999999999999999,
+    "bm": 1,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.004
+     ],
+     [
+      "additional-data",
+      0.002
+     ]
+    ],
+    "start": 0.03,
+    "ranks": {
+     "greenhouse": 1,
+     "workday": 2,
+     "career site jobs": 4,
+     "jobs api": 8
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "factpipe/ats-jobs-feed",
+    "title": "Jobs Feed API \u2014 Workday, Greenhouse, Lever & Ashby Jobs",
+    "desc": "Job listings API: 790,000+ live job postings from 19,000+ companies' Workday, Greenhouse, Lever, Ashby, Personio, Teamtailor, Workable and Recruitee boards. Salary, seniority, remote filters. $5 per 1,000 jobs.",
+    "pic": "https://images.apifyusercontent.com/1ZtB3qiswYIiR6frB0zx1-OetwmPt6X7CttbE_G_wm0/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vUXFKelFwS3d3RmdqQ21VYWstYWN0b3ItNXRHZk04bjdUY0Vad213YVAtakNOZkFIbFRSTi1hdHMtam9icy1mZWVkLnBuZw.webp",
+    "u30": 169,
+    "u": 271,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job-result",
+      0.005
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "greenhouse": 4,
+     "lever jobs": 2,
+     "ashby": 3,
+     "workday": 4,
+     "jobs api": 19
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "jtpalms/ats-jobs-index",
+    "title": "Career Site Jobs: ATS Job Postings API for Greenhouse, Lever",
+    "desc": "Job postings from 17,000+ company career sites, read from the official job-board APIs of Greenhouse, Ashby, Lever, Workable, Teamtailor and other ATS platforms, indexed twice a day. Filter by keyword, location, remote, department, job type, posted date, company, domain or pay. USD 3 per 1,000 jobs.",
+    "pic": "https://images.apifyusercontent.com/yG0OQfIdHjzVifKqpzth3SHvJobIZtzYvlWSyNKHOEo/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vQmpETDJEQnE1NG5jTWR0eTItYWN0b3ItRkpFZ2ZLNWVVTVM1VVV2aFYtaGNVQkVXMWZZOC1hdHMtam9icy1pbmRleC5wbmc.webp",
+    "u30": 88,
+    "u": 156,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "job",
+      0.003
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "greenhouse": 9,
+     "career site jobs": 8,
+     "jobs api": 30
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "openclawai/career-site-ats-jobs-scraper",
+    "title": "Career Site & ATS Jobs Scraper: Company Careers Jobs, Workday",
+    "desc": "Company careers jobs from any career site or ATS: paste a careers page URL or just the company name and get every open job as JSON: title, location, remote flag, salary, department, posted date, apply link, full description. Workday, Greenhouse, Lever, Ashby, iCIMS & 60+ more. No login.",
+    "pic": "https://images.apifyusercontent.com/3mLODuNOAz29RSdidvsJ0XGhndDGXQ3bkX-doJrYOuE/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vMzQ4RTlaVWZXMW5iZDJhTXAtYWN0b3ItWUcwNmVnT2xqYkc5dVFYYVUtWGhzbTZndmUzbC1pY29uLnBuZw.webp",
+    "u30": 54,
+    "u": 119,
+    "rev": 2,
+    "rating": 5,
+    "bm": 1,
+    "prim": [
+     [
+      "job",
+      0.0005
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "workday jobs": 10,
+     "workday": 17,
+     "career site jobs": 10
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "pk07007/ats-jobs-api",
+    "title": "ATS Jobs API: 2M Career Site Jobs (Workday, Greenhouse, India)",
+    "desc": "ATS Jobs API: nearly 2M live jobs from 55,000 companies, read daily from their career sites. Filter by category, experience, location and remote. Strong India coverage (Keka, greytHR, Infosys, Wipro). Pay per result.",
+    "pic": "https://images.apifyusercontent.com/uXEjHrkFjtv_5bbBuQkUwkWD_dM63595WN6ISBLHfm4/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vUE43NVkxVWpSWnp1eXNweEwtYWN0b3ItWGJjRmJZellCUTg0N04ycVMtalVVclM3VUtkQS1hbmRyb2lkLWNocm9tZS01MTJ4NTEyLnBuZw.webp",
+    "u30": 14,
+    "u": 43,
+    "rev": 3,
+    "rating": 5,
+    "bm": 0,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.0025
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "greenhouse": 29,
+     "workday jobs": 12,
+     "workday": 20,
+     "career site jobs": 11
+    },
+    "agentic": true,
+    "badge": null
+   }
+  ]
+ },
+ "sec-form-d-funding-tracker": {
+  "ours": null,
+  "rivals": [
+   {
+    "key": "datahyena/company-funding-rounds",
+    "title": "Startup Funding Rounds Tracker: Recently Funded Companies",
+    "desc": "Track new startup funding rounds as they are announced. Each record has the company, amount, round stage, date, and investors, as one row per round. Filter by country, industry, stage, and amount, and schedule it for a daily feed of recently funded companies. A Crunchbase and PitchBook alternative.",
+    "pic": "https://images.apifyusercontent.com/v7N8eR6uXp0gcb1Etidp8LLA4AUfQ9_MlidIZ0SFWSE/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vaWdjdVpWTmh0clFMUjFBMkEtYWN0b3ItZTVnSE5LR3FqTld5NDAycFktbHprSkFZbU1mQy1sb2dvLnBuZw.webp",
+    "u30": 40,
+    "u": 242,
+    "rev": 4,
+    "rating": 4.589795508339692,
+    "bm": 0,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.07
+     ],
+     [
+      "monitor-new-round",
+      0.03
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "startup funding": 1
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "memo23/crunchbase-scraper",
+    "title": "Crunchbase - 300K Company DB, Funding, Investors & News ($8/1k)",
+    "desc": "Crunchbase four ways: live company scrape with no setup, the Instant Database of 300K+ profiles served in seconds, 19,000+ VC firms with contacts at no surcharge, and Crunchbase News articles that name the companies they cover. Funding Monitor returns only NEW rounds per run. $8/1k.",
+    "pic": "https://images.apifyusercontent.com/PjCtNFhvhyH_GYdenHlIoHMA51Y9Hr1-Tg_WMTwUXCA/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vbmduOHZSRVNUa3NleVdFNnAtYWN0b3ItQTJrWEtCdGVEYUlUYlh4U0UtbmliT202VW82OC1jcnVuY2hiYXNlLWxvZ28tcG5nX3NlZWtsb2dvLTQ5MTEwNy5wbmc.webp",
+    "u30": 180,
+    "u": 592,
+    "rev": 2,
+    "rating": 5,
+    "bm": 5,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.008
+     ],
+     [
+      "additional-data",
+      0.001
+     ],
+     [
+      "contact-email",
+      0.05
+     ]
+    ],
+    "start": 0.002,
+    "ranks": {
+     "crunchbase": 3
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "omkar-cloud/crunchbase-funding-rounds-scraper",
+    "title": "\ud83d\ude80 Crunchbase Funding Rounds Scraper \u00b7 2,500 Free Rounds/Month",
+    "desc": "Crunchbase Funding Rounds Scraper gets you startup funding rounds \u26a1 fast, \ud83c\udfaf 100% accurate and \ud83d\udd0d ridiculously detailed \u2014 round type, company, lead investors & every investor. \ud83d\udcb0 $2 per 1,000 rounds, no start fee. Scrape your first 2,500 rounds free every month \ud83d\ude80",
+    "pic": "https://images.apifyusercontent.com/3V1eKP_cUeVJkHuuAR3x4feim8GrLbBDxWacCdDdd-w/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vaWVEQzY1dlgzNGg0ZDdnV3ctYWN0b3ItZm5Tb2FnVFRyVXVjR3NLMkstekY5SmZ5TGNQRC1DcnVuY2hiYXNlLnBuZw.webp",
+    "u30": 96,
+    "u": 162,
+    "rev": 0,
+    "rating": 0,
+    "bm": 0,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      0.002
+     ],
+     [
+      "details",
+      0.003
+     ]
+    ],
+    "start": 5e-05,
+    "ranks": {
+     "crunchbase": 9
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "lergassy/us-business-filings",
+    "title": "US New Business Leads \ud83d\udcb0$4/1K \u2014 Newly Registered Companies",
+    "desc": "New business leads from official open data: newly registered companies from state registries, new business licences in major cities, and funded startups from SEC Form D filings. Every phone and email is checked before you get it, with a lead score on each row.",
+    "pic": "https://images.apifyusercontent.com/-b62HHUMho7uho3Ms_wloNEgvHi3xWRqY5Z3KbodjsA/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vYWhDenhud2ZjajVKeTFxUkotYWN0b3ItaWplTUZHbks3SDRXMmtmM2MtTkNST1Y5OVNWTy1pY29uLnBuZw.webp",
+    "u30": 40,
+    "u": 99,
+    "rev": 3,
+    "rating": 5,
+    "bm": 1,
+    "prim": [
+     [
+      "lead",
+      0.004
+     ],
+     [
+      "contact-check",
+      0.003
+     ]
+    ],
+    "start": null,
+    "ranks": {
+     "form d": 29,
+     "funded startups": 28
+    },
+    "agentic": true,
+    "badge": null
+   },
+   {
+    "key": "johnvc/crunchbase-company-api",
+    "title": "Crunchbase Company API | Funding, Investors & Firmographics",
+    "desc": "Collect Crunchbase company data as clean, structured JSON. Send one or many organization URLs and get funding, investors, industries, HQ location, employee count, rank, and status. Reliable, pay per company, MCP-ready for Claude and AI agents. Also a Server Actor: GET /company over HTTP.",
+    "pic": "https://images.apifyusercontent.com/6gA0lBmMoJf6g3G1TfJKXUa8Clba82ruzyhvfunIVbE/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20veWhxeGcydlpQd3RCTEhld0wtYWN0b3ItdTRYWTE3eWtWZ1dndDJXdjItWkpIM2EwZWtISy1pY29uLnBuZw.webp",
+    "u30": 93,
+    "u": 221,
+    "rev": 1,
+    "rating": 5,
+    "bm": 6,
+    "prim": [
+     [
+      "apify-default-dataset-item",
+      1e-05
+     ],
+     [
+      "company-scraped",
+      0.006
+     ],
+     [
+      "name-lookup",
+      0.002
+     ]
+    ],
+    "start": 1e-05,
+    "ranks": {
+     "crunchbase": 7
+    },
+    "agentic": false,
+    "badge": null
+   }
+  ]
+ }
+}

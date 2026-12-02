@@ -1,0 +1,429 @@
+{
+ "apivault_labs/website-leads-database": {
+  "created": "2026-07-09",
+  "runs": 7531,
+  "seoTitle": "Shopify & WooCommerce Database | 73M+ Website Records",
+  "cats": [
+   "LEAD_GENERATION",
+   "ECOMMERCE",
+   "MARKETING"
+  ],
+  "readme": 2275,
+  "standby": false,
+  "mem": 1024
+ },
+ "autofacts/shopify": {
+  "created": "2021-12-21",
+  "runs": 400529,
+  "seoTitle": "Shopify Scraper API: Products, Prices & Inventory Data",
+  "cats": [
+   "DEVELOPER_TOOLS",
+   "ECOMMERCE",
+   "MCP_SERVERS"
+  ],
+  "readme": 2093,
+  "standby": false,
+  "mem": 256
+ },
+ "bovi/greenhouse-lever-ashby-job-scraper": {
+  "created": "2026-05-30",
+  "runs": 6972,
+  "seoTitle": "Greenhouse Lever Ashby Job Scraper \u2013 Structured Records",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "MCP_SERVERS"
+  ],
+  "readme": 2220,
+  "standby": false,
+  "mem": 512
+ },
+ "clearpath/shopify-store-leads": {
+  "created": "2026-03-04",
+  "runs": 53606,
+  "seoTitle": "Shopify Store Leads Scraper - Emails, Phones & Ratings",
+  "cats": [
+   "LEAD_GENERATION",
+   "ECOMMERCE",
+   "AUTOMATION"
+  ],
+  "readme": 1655,
+  "standby": false,
+  "mem": 256
+ },
+ "coregent/linkedin-advanced-jobs-recruiter-details-scraper": {
+  "created": "2026-06-07",
+  "runs": 1490,
+  "seoTitle": "LinkedIn Jobs Scraper + Recruiter & Hiring Signals",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AUTOMATION"
+  ],
+  "readme": 1854,
+  "standby": false,
+  "mem": 1024
+ },
+ "datahyena/company-funding-rounds": {
+  "created": "2026-06-28",
+  "runs": 1702,
+  "seoTitle": "Company Funding Rounds Data API | Crunchbase Alternative",
+  "cats": [
+   "BUSINESS",
+   "LEAD_GENERATION",
+   "DEVELOPER_TOOLS"
+  ],
+  "readme": 1427,
+  "standby": false,
+  "mem": 256
+ },
+ "factpipe/ats-jobs-feed": {
+  "created": "2026-09-19",
+  "runs": 2261,
+  "seoTitle": "Job Listings API: Workday, Greenhouse, Lever & Ashby Jobs",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION"
+  ],
+  "readme": 2091,
+  "standby": false,
+  "mem": 2048
+ },
+ "fantastic-jobs/ashby-jobs-api": {
+  "created": "2025-10-12",
+  "runs": 5224,
+  "seoTitle": null,
+  "cats": [
+   "JOBS",
+   "AUTOMATION"
+  ],
+  "readme": 2390,
+  "standby": false,
+  "mem": 1024
+ },
+ "fantastic-jobs/career-site-job-listing-api": {
+  "created": "2025-06-14",
+  "runs": 1373599,
+  "seoTitle": null,
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AUTOMATION"
+  ],
+  "readme": 2260,
+  "standby": false,
+  "mem": 256
+ },
+ "fantastic-jobs/greenhouse-jobs-api": {
+  "created": "2025-10-12",
+  "runs": 41816,
+  "seoTitle": null,
+  "cats": [
+   "JOBS",
+   "AUTOMATION"
+  ],
+  "readme": 2340,
+  "standby": false,
+  "mem": 1024
+ },
+ "fantastic-jobs/workday-jobs-api": {
+  "created": "2025-10-15",
+  "runs": 11747,
+  "seoTitle": null,
+  "cats": [
+   "JOBS",
+   "AUTOMATION"
+  ],
+  "readme": 2247,
+  "standby": false,
+  "mem": 1024
+ },
+ "glitchbound/workday-jobs-scraper": {
+  "created": "2026-08-02",
+  "runs": 2508,
+  "seoTitle": "Workday Jobs Scraper API: Medtronic, Stryker, PNC, Cigna",
+  "cats": [
+   "JOBS",
+   "AUTOMATION",
+   "DEVELOPER_TOOLS"
+  ],
+  "readme": 2050,
+  "standby": false,
+  "mem": 512
+ },
+ "insanedev/shopify-store-list": {
+  "created": "2026-09-29",
+  "runs": 2312,
+  "seoTitle": "Shopify Store List & Leads: 950K Stores, Emails & Apps",
+  "cats": [
+   "ECOMMERCE",
+   "LEAD_GENERATION"
+  ],
+  "readme": 2487,
+  "standby": false,
+  "mem": 2048
+ },
+ "johnvc/crunchbase-company-api": {
+  "created": "2026-07-07",
+  "runs": 7630,
+  "seoTitle": "Crunchbase Company API - Funding & Investor Data",
+  "cats": [
+   "LEAD_GENERATION",
+   "AI"
+  ],
+  "readme": 2479,
+  "standby": true,
+  "mem": 256
+ },
+ "johnvc/workday-careers-api": {
+  "created": "2026-07-30",
+  "runs": 15775,
+  "seoTitle": "Workday Jobs API - Scrape Any Workday ATS Careers Site",
+  "cats": [
+   "JOBS",
+   "AUTOMATION",
+   "DEVELOPER_TOOLS"
+  ],
+  "readme": 1973,
+  "standby": false,
+  "mem": 128
+ },
+ "jtpalms/ats-jobs-index": {
+  "created": "2026-09-29",
+  "runs": 934,
+  "seoTitle": "Career Site Jobs API | ATS Job Postings, Greenhouse, Lever",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AUTOMATION"
+  ],
+  "readme": 1676,
+  "standby": false,
+  "mem": 1024
+ },
+ "koatiromeo/french-it-contract-market": {
+  "created": "2026-08-15",
+  "runs": 377,
+  "seoTitle": "French IT Freelance Missions & Day Rate Benchmark Scraper",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION"
+  ],
+  "readme": 2137,
+  "standby": false,
+  "mem": 1024
+ },
+ "lergassy/us-business-filings": {
+  "created": "2026-09-01",
+  "runs": 980,
+  "seoTitle": "US Business Registration Data \u2014 New Company Leads & Filings",
+  "cats": [
+   "LEAD_GENERATION",
+   "AGENTS",
+   "MCP_SERVERS"
+  ],
+  "readme": 2632,
+  "standby": false,
+  "mem": 512
+ },
+ "memo23/career-site-ats-jobs-api": {
+  "created": "2026-06-21",
+  "runs": 3564,
+  "seoTitle": "Company Career Page Job Listing API & Multi-ATS Jobs Scraper",
+  "cats": [
+   "JOBS",
+   "AI",
+   "AGENTS"
+  ],
+  "readme": 1954,
+  "standby": false,
+  "mem": 512
+ },
+ "memo23/crunchbase-scraper": {
+  "created": "2026-06-02",
+  "runs": 30008,
+  "seoTitle": "Crunchbase Scraper, Startup Investors Database & News API",
+  "cats": [
+   "LEAD_GENERATION",
+   "AUTOMATION",
+   "AGENTS"
+  ],
+  "readme": 2453,
+  "standby": false,
+  "mem": 512
+ },
+ "miladamirzadeh/workday-job-scraper-fast-edition": {
+  "created": "2025-12-09",
+  "runs": 4993,
+  "seoTitle": "Workday Jobs Scraper & API | MyWorkdayJobs Data",
+  "cats": [
+   "JOBS",
+   "AUTOMATION",
+   "DEVELOPER_TOOLS"
+  ],
+  "readme": 1344,
+  "standby": false,
+  "mem": 1024
+ },
+ "omkar-cloud/crunchbase-funding-rounds-scraper": {
+  "created": "2026-09-21",
+  "runs": 9669,
+  "seoTitle": "Crunchbase Funding Rounds Scraper",
+  "cats": [],
+  "readme": 1798,
+  "standby": false,
+  "mem": 256
+ },
+ "openclawai/career-site-ats-jobs-scraper": {
+  "created": "2026-09-06",
+  "runs": 806,
+  "seoTitle": "Career Site & ATS Jobs Scraper \u2013 Workday, Greenhouse, Lever",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AI"
+  ],
+  "readme": 2001,
+  "standby": false,
+  "mem": 1024
+ },
+ "pk07007/ats-jobs-api": {
+  "created": "2026-10-03",
+  "runs": 265,
+  "seoTitle": "ATS Jobs API: 2M Workday, Greenhouse & India Jobs",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "MCP_SERVERS"
+  ],
+  "readme": 1822,
+  "standby": false,
+  "mem": 512
+ },
+ "pnda/shopify-woocommerce-stores": {
+  "created": "2026-10-08",
+  "runs": 2996,
+  "seoTitle": "Shopify & WooCommerce Store Leads: Ecommerce Leads List",
+  "cats": [
+   "LEAD_GENERATION",
+   "ECOMMERCE"
+  ],
+  "readme": 1681,
+  "standby": false,
+  "mem": 128
+ },
+ "santamaria-automations/website-job-extractor": {
+  "created": "2026-02-12",
+  "runs": 3159,
+  "seoTitle": "Website Job Extractor: Career Page Jobs & Hiring Signals",
+  "cats": [
+   "JOBS",
+   "AI",
+   "LEAD_GENERATION"
+  ],
+  "readme": 1771,
+  "standby": false,
+  "mem": 256
+ },
+ "scrapebench/wellfound-startup-jobs-scraper": {
+  "created": "2026-09-08",
+  "runs": 147,
+  "seoTitle": "Wellfound Jobs Scraper \u2014 Startup Roles, Pay & Hiring Data",
+  "cats": [
+   "JOBS"
+  ],
+  "readme": 1805,
+  "standby": false,
+  "mem": 2048
+ },
+ "scrapersdelight/nhs-jobs-scraper": {
+  "created": "2026-09-04",
+  "runs": 265,
+  "seoTitle": "NHS Jobs Scraper \u2014 jobs.nhs.uk Vacancy & Contact Data",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "BUSINESS"
+  ],
+  "readme": 2356,
+  "standby": false,
+  "mem": 512
+ },
+ "shahidirfan/Healthecareers-Job-Scraper": {
+  "created": "2025-11-30",
+  "runs": 420,
+  "seoTitle": null,
+  "cats": [
+   "JOBS",
+   "DEVELOPER_TOOLS",
+   "AUTOMATION"
+  ],
+  "readme": 1468,
+  "standby": false,
+  "mem": 1024
+ },
+ "shahidirfan/NHS-UK-jobs-Scraper": {
+  "created": "2025-12-12",
+  "runs": 2849,
+  "seoTitle": null,
+  "cats": [
+   "JOBS",
+   "AUTOMATION",
+   "DEVELOPER_TOOLS"
+  ],
+  "readme": 1371,
+  "standby": false,
+  "mem": 1024
+ },
+ "shahidirfan/nurse-com-jobs-scraper": {
+  "created": "2026-03-31",
+  "runs": 1282,
+  "seoTitle": null,
+  "cats": [
+   "JOBS",
+   "AUTOMATION",
+   "DEVELOPER_TOOLS"
+  ],
+  "readme": 1423,
+  "standby": false,
+  "mem": 2048
+ },
+ "tagadanar/linkedin-jobs-scraper": {
+  "created": "2026-07-11",
+  "runs": 907,
+  "seoTitle": "LinkedIn Jobs Scraper: Job Posts & Hiring Company Data",
+  "cats": [
+   "JOBS",
+   "AUTOMATION",
+   "LEAD_GENERATION"
+  ],
+  "readme": 1699,
+  "standby": false,
+  "mem": 256
+ },
+ "trovevault/shopify-products-scraper": {
+  "created": "2026-02-26",
+  "runs": 16875,
+  "seoTitle": "Shopify Products Scraper \u2014 Inventory & Variants",
+  "cats": [
+   "ECOMMERCE",
+   "OTHER"
+  ],
+  "readme": 1787,
+  "standby": false,
+  "mem": 1024
+ },
+ "yugenox/ats-jobs-search": {
+  "created": "2026-09-24",
+  "runs": 1638,
+  "seoTitle": "Greenhouse, Lever & Ashby Jobs Scraper API with Salaries",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AUTOMATION"
+  ],
+  "readme": 1761,
+  "standby": false,
+  "mem": 1024
+ }
+}

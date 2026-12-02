@@ -1,0 +1,284 @@
+[
+ {
+  "name": "company-career-site-jobs",
+  "title": "Greenhouse, Lever, Ashby & Workday Jobs Scraper \u2014 with Salaries",
+  "pic": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/9UYLrWGQFBsotaMhc-actor-z8bXLsZLfOGquXA0U-2dzKPKwCMq-cmm_icon.png",
+  "seoTitle": "Greenhouse, Lever, Ashby & Workday Jobs Scraper + Salaries",
+  "seoDesc": "Every open job at Stripe, NVIDIA and 3,500+ companies on Greenhouse, Lever, Ashby and Workday, with salaries where stated. JSON, CSV or Excel. No coding.",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AUTOMATION"
+  ],
+  "desc": "Every open job from 5,300+ companies on Greenhouse, Lever, Ashby and Workday (Stripe, NVIDIA, CVS and more), read from their public JSON APIs so it doesn't break. Salaries on nearly half of jobs, pay and remote filters, only-new-jobs mode. $1.50 per 1,000 jobs.",
+  "stats": {
+   "totalUsers": 138,
+   "totalUsers30Days": 63,
+   "totalUsers7Days": 29,
+   "totalRuns": 1022,
+   "actorReviewCount": 0,
+   "actorReviewRating": 0,
+   "bookmarkCount": 0,
+   "publicActorRunStats30Days": {
+    "ABORTED": 17,
+    "FAILED": 0,
+    "SUCCEEDED": 614,
+    "TIMED-OUT": 0,
+    "TOTAL": 631
+   }
+  },
+  "pricing": {
+   "job": [
+    null,
+    "Job Returned"
+   ],
+   "apify-actor-start": [
+    5e-05,
+    "Actor Start"
+   ]
+  },
+  "readmeLen": 2079,
+  "created": "2026-08-08"
+ },
+ {
+  "name": "workday-jobs-scraper",
+  "title": "Workday Jobs Scraper \u2014 Any myworkdayjobs Site, with Salaries",
+  "pic": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/9UYLrWGQFBsotaMhc-actor-9YFhLqT6A7qTgxbzt-mwh9eN4H3G-cmm_icon.png",
+  "seoTitle": "Workday Jobs Scraper \u2014 myworkdayjobs.com Jobs + Salaries",
+  "seoDesc": "Every open job from any Workday career site (myworkdayjobs.com): NVIDIA, Salesforce, CVS and 4,100+ more. Gets past the 2,000-job cap. Salaries included.",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AUTOMATION"
+  ],
+  "desc": "Every open role from any Workday career site (myworkdayjobs.com): NVIDIA, Salesforce, CVS and 4,100+ built in. Gets past Workday's hidden 2,000-job cap. Salaries, pay filters and an only-new-jobs mode. Uses Workday's JSON API, so no browser or proxies.",
+  "stats": {
+   "totalUsers": 2,
+   "totalUsers30Days": 1,
+   "totalUsers7Days": 0,
+   "totalRuns": 77,
+   "actorReviewCount": 0,
+   "actorReviewRating": 0,
+   "bookmarkCount": 0,
+   "publicActorRunStats30Days": {
+    "ABORTED": 0,
+    "FAILED": 0,
+    "SUCCEEDED": 28,
+    "TIMED-OUT": 2,
+    "TOTAL": 30
+   }
+  },
+  "pricing": {
+   "job": [
+    null,
+    "Job"
+   ],
+   "apify-actor-start": [
+    5e-05,
+    "Actor Start"
+   ]
+  },
+  "readmeLen": 1932,
+  "created": "2026-09-26"
+ },
+ {
+  "name": "career-site-jobs-api",
+  "title": "Career Site Jobs API \u2014 1.8M+ Jobs with Salaries",
+  "pic": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/9UYLrWGQFBsotaMhc-actor-oDFG9ptBmIy6QjQDZ-dU8eE6a3XI-cmm_icon.png",
+  "seoTitle": "Career Site Jobs API \u2014 1.8M Jobs from Company Career Sites",
+  "seoDesc": "Search 1.8M+ open jobs from company career sites on Workday, Oracle, Greenhouse, SmartRecruiters and 15 more. Salaries, refreshed daily. Pay per job returned.",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION",
+   "AUTOMATION"
+  ],
+  "desc": "1.8M+ open jobs from 19,000+ companies' own career sites (Workday, Oracle, Greenhouse, SmartRecruiters, UKG + 14 more), refreshed daily. Pay on 29% of jobs. Filter by title, location or salary, or get only new jobs each run.",
+  "stats": {
+   "totalUsers": 6,
+   "totalUsers30Days": 4,
+   "totalUsers7Days": 1,
+   "totalRuns": 107,
+   "actorReviewCount": 0,
+   "actorReviewRating": 0,
+   "bookmarkCount": 0,
+   "publicActorRunStats30Days": {
+    "ABORTED": 0,
+    "FAILED": 0,
+    "SUCCEEDED": 60,
+    "TIMED-OUT": 0,
+    "TOTAL": 60
+   }
+  },
+  "pricing": {
+   "job": [
+    null,
+    "Job"
+   ],
+   "apify-actor-start": [
+    5e-05,
+    "Actor Start"
+   ]
+  },
+  "readmeLen": 2082,
+  "created": "2026-09-27"
+ },
+ {
+  "name": "sec-form-d-funding-tracker",
+  "title": "Recently Funded Companies \u2014 SEC Form D Startup Funding Tracker",
+  "pic": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/9UYLrWGQFBsotaMhc-actor-jCLHVtAcrQRjONvIX-sxjyMkSmbw-icon.png",
+  "seoTitle": "Recently Funded Companies API \u2014 SEC Form D Leads",
+  "seoDesc": "Find US startups and companies that just raised money, from SEC Form D filings: amount raised, industry, address, phone and executives. Weekly, filterable.",
+  "cats": [
+   "LEAD_GENERATION"
+  ],
+  "desc": "Every US company that just raised money, from SEC Form D filings: ~290 new raises a week. Amount raised, industry, address, phone and the executives' names and titles. Filter by sector, state and amount; funds left out by default. Official SEC data, no login or proxies.",
+  "stats": {
+   "totalUsers": 2,
+   "totalUsers30Days": 1,
+   "totalUsers7Days": 1,
+   "totalRuns": 45,
+   "actorReviewCount": 0,
+   "actorReviewRating": 0,
+   "bookmarkCount": 0,
+   "publicActorRunStats30Days": {
+    "ABORTED": 0,
+    "FAILED": 0,
+    "SUCCEEDED": 27,
+    "TIMED-OUT": 0,
+    "TOTAL": 27
+   }
+  },
+  "pricing": {
+   "apify-actor-start": [
+    5e-05,
+    "Actor Start"
+   ],
+   "filing": [
+    null,
+    "Filing"
+   ]
+  },
+  "readmeLen": 1734,
+  "created": "2026-10-14"
+ },
+ {
+  "name": "companies-hiring-leads",
+  "title": "Companies Hiring For Any Role \u2014 Hiring Signals & Sales Leads",
+  "pic": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/9UYLrWGQFBsotaMhc-actor-aYrYbWxHfi5ugoAwK-pyVDTDO5Wi-icon.png",
+  "seoTitle": "Companies Hiring For Any Role \u2014 Hiring Signal Leads",
+  "seoDesc": "Find companies hiring for any role from 19,000+ career sites: matching roles, new roles, hiring growth, departments, pay. One row per company, updated daily.",
+  "cats": [
+   "LEAD_GENERATION",
+   "JOBS"
+  ],
+  "desc": "Find every company hiring for a role, e.g. Salesforce admins or data engineers: one row per company with matching roles, new roles this week and month, total openings, hiring growth, departments, locations and pay. 19,000+ companies' career sites, updated daily.",
+  "stats": {
+   "totalUsers": 1,
+   "totalUsers30Days": 0,
+   "totalUsers7Days": 0,
+   "totalRuns": 48,
+   "actorReviewCount": 0,
+   "actorReviewRating": 0,
+   "bookmarkCount": 0,
+   "publicActorRunStats30Days": {
+    "ABORTED": 0,
+    "FAILED": 0,
+    "SUCCEEDED": 28,
+    "TIMED-OUT": 0,
+    "TOTAL": 28
+   }
+  },
+  "pricing": {
+   "apify-actor-start": [
+    5e-05,
+    "Actor Start"
+   ],
+   "company": [
+    null,
+    "Company"
+   ]
+  },
+  "readmeLen": 1856,
+  "created": "2026-10-14"
+ },
+ {
+  "name": "shopify-store-leads",
+  "title": "Shopify Store Leads \u2014 Find Stores by Niche, Country & Apps",
+  "pic": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/9UYLrWGQFBsotaMhc-actor-00TIlJfSotxmi4Jzb-4aOvLn5tt2-icon.png",
+  "seoTitle": "Shopify Store Leads \u2014 Find Shopify Stores by Niche & Country",
+  "seoDesc": "188,000+ live Shopify stores with emails, phones, socials, apps, theme and product data. Filter by niche, country, size and apps. $5 per 1,000 stores.",
+  "cats": [
+   "ECOMMERCE",
+   "LEAD_GENERATION"
+  ],
+  "desc": "188,000+ live Shopify stores, re-checked every 2 weeks: name, country, city, currency, product count and prices, newest products, theme, apps, and the emails, phones and socials each store publishes. Filter by niche, country, size, activity and apps, or get only new stores. $5 per 1,000.",
+  "stats": {
+   "totalUsers": 6,
+   "totalUsers30Days": 2,
+   "totalUsers7Days": 0,
+   "totalRuns": 55,
+   "actorReviewCount": 0,
+   "actorReviewRating": 0,
+   "bookmarkCount": 0,
+   "publicActorRunStats30Days": {
+    "ABORTED": 0,
+    "FAILED": 0,
+    "SUCCEEDED": 42,
+    "TIMED-OUT": 0,
+    "TOTAL": 42
+   }
+  },
+  "pricing": {
+   "apify-actor-start": [
+    5e-05,
+    "Actor Start"
+   ],
+   "store": [
+    null,
+    "Store"
+   ]
+  },
+  "readmeLen": 2058,
+  "created": "2026-10-16"
+ },
+ {
+  "name": "us-hospital-jobs",
+  "title": "US Hospital, Nurse & Healthcare Jobs \u2014 Per Diem, Sign-On Bonus",
+  "pic": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/9UYLrWGQFBsotaMhc-actor-OR5uVFwIHBPyHrBWH-rCofRted1c-icon.png",
+  "seoTitle": "Hospital & Nursing Jobs API \u2014 US Health System Jobs",
+  "seoDesc": "128,000+ nurse and healthcare jobs from 78 major US health systems, refreshed daily. Filter by role, unit, shift, per diem, travel and sign-on bonus.",
+  "cats": [
+   "JOBS",
+   "LEAD_GENERATION"
+  ],
+  "desc": "128,000+ open jobs at 78 of the largest US health systems (Ascension, SSM, Sutter, Baylor Scott & White, BJC, MedStar\u2026), straight from their career sites and refreshed daily. Filter by role, unit, shift, per diem or travel, and sign-on bonus.",
+  "stats": {
+   "totalUsers": 2,
+   "totalUsers30Days": 1,
+   "totalUsers7Days": 1,
+   "totalRuns": 12,
+   "actorReviewCount": 0,
+   "actorReviewRating": 0,
+   "bookmarkCount": 0,
+   "publicActorRunStats30Days": {
+    "ABORTED": 0,
+    "FAILED": 0,
+    "SUCCEEDED": 1,
+    "TIMED-OUT": 0,
+    "TOTAL": 1
+   }
+  },
+  "pricing": {
+   "apify-actor-start": [
+    5e-05,
+    "Actor Start"
+   ],
+   "job": [
+    null,
+    "Job"
+   ]
+  },
+  "readmeLen": 2219,
+  "created": "2026-10-17"
+ }
+]
