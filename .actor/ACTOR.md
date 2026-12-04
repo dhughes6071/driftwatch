@@ -1,4 +1,4 @@
-# Greenhouse, Lever, Ashby & Workday Jobs API — with Salaries
+# Company Career Site Jobs API: Greenhouse, Lever, Ashby & Workday (with Salaries)
 
 Get **every open job at Stripe, SpaceX, Ramp, Figma and 3,500+ other startups and tech
 companies**, read from the Greenhouse, Lever and Ashby job boards they publish themselves,
@@ -42,6 +42,8 @@ Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud
 ```
 
 Every job also comes with its description (plain text, up to 8,000 characters) and the fields listed under **Output** below.
+
+**Using it on a schedule or in your pipeline?** A one-line review on this page is the biggest help a small developer can get, and it takes 30 seconds.
 
 > **Want every Workday employer at once?** This Actor reads the Workday companies you name.
 > To search all of them in one go, use the Career Site Jobs API below: it already holds their jobs.

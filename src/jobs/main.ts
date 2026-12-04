@@ -15,7 +15,7 @@
  * one unreachable company never sinks a run.
  */
 import { Actor, log } from "apify";
-import { REVIEW_ASK, relatedTip } from "./related.ts";
+import { REVIEW_ASK, REVIEW_URL, finishMessage, relatedTip } from "./related.ts";
 import { fetchCompany, REMOTE_RE, VERIFIED_ATS, type Ats, type Job, type Prefilter } from "./ats.ts";
 import { payFor, type PayFields } from "./pay.ts";
 import { FREE_PLAN_NOTE, jobLimit } from "./plan.ts";
@@ -400,6 +400,19 @@ try {
 
   await saveMonitor(true);
 
+  // Count this user's successful runs (kept in their own account, next to the
+  // only-new-jobs memory) so the review request shows only on a few milestone runs.
+  let successfulRuns = 0;
+  if (pushed > 0) {
+    try {
+      const store = await Actor.openKeyValueStore(MONITOR_STORE);
+      successfulRuns = ((await store.getValue<number>("SUCCESSFUL_RUNS")) ?? 0) + 1;
+      await store.setValue("SUCCESSFUL_RUNS", successfulRuns);
+    } catch (err) {
+      log.debug(`Run counter unavailable: ${err instanceof Error ? err.message : err}`);
+    }
+  }
+
   await Actor.setValue("SUMMARY", {
     jobsReturned: pushed,
     ...(monitor ? { newSinceLastRun: { monitorKey: mKey, firstRun: !prevState, alreadyDeliveredSkipped: alreadyDelivered } } : {}),
@@ -413,7 +426,7 @@ try {
     ...(freePlanCapped && pushed >= maxJobs ? { freePlan: FREE_PLAN_NOTE } : {}),
     filters: { remoteOnly, titleKeywords, locationKeywords, postedWithinDays, onlyWithSalary, minAnnualSalary, salaryCurrencies },
     tip: relatedTip(titleKeywords),
-    ...(pushed > 0 ? { review: REVIEW_ASK } : {}),
+    ...(pushed > 0 ? { review: REVIEW_ASK, reviewUrl: REVIEW_URL } : {}),
     ...(noResults ? { noResults } : {}),
     finishedAt: new Date().toISOString(),
   });
@@ -431,7 +444,7 @@ try {
       ? FREE_PLAN_NOTE
       : timeLimited
         ? `Stopped early to stay inside the run's time limit: ${pushed} jobs delivered. Use a longer timeout to search every company.`
-        : pushed > 0 ? `${pushed} jobs delivered. ${REVIEW_ASK}` : (noResults ?? undefined),
+        : pushed > 0 ? finishMessage(pushed, successfulRuns) : (noResults ?? undefined),
   );
 } catch (err) {
   // Actor.fail marks the run FAILED with the reason; exiting normally here
