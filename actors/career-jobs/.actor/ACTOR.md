@@ -1,4 +1,4 @@
-# Career Site Jobs API — 1.8M Jobs from 18K Company Sites
+# Career Site Jobs API: Workday, Greenhouse, Lever, Ashby & More
 
 Search **more than 1.8 million open jobs from 19,000+ companies' own career sites** (not job boards)
 in seconds. Workday, Oracle, Greenhouse, Lever and 15 more hiring systems, refreshed every
