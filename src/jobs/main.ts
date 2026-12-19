@@ -18,6 +18,7 @@ import { Actor, log } from "apify";
 import { REVIEW_ASK, REVIEW_URL, finishMessage, relatedTip } from "./related.ts";
 import { fetchCompany, REMOTE_RE, VERIFIED_ATS, type Ats, type Job, type Prefilter } from "./ats.ts";
 import { payFor, type PayFields } from "./pay.ts";
+import { FAIR_SHARE_MAX_JOBS, FairShare } from "./fair.ts";
 import { FREE_PLAN_NOTE, jobLimit } from "./plan.ts";
 import { companyList, parseCompanyEntry, textList } from "./targets.ts";
 import { MONITOR_STORE, SeenJobs, monitorKey, type MonitorState } from "./monitor.ts";
@@ -99,7 +100,7 @@ try {
   const companyKeys: string[] = [];
   if (companies?.length) {
     const skipped: string[] = [];
-    for (const entry of companies) {
+    for (const [company, entry] of companies.entries()) {
       const t = parseCompanyEntry(entry);
       if ("skip" in t) {
         skipped.push(t.skip);
@@ -107,14 +108,14 @@ try {
       }
       if ("sites" in t) {
         companyKeys.push(...t.sites.map((s) => `workday:${s.host}/${s.site.toLowerCase()}`));
-        targets.push(...t.sites.map((site) => ({ ats: "workday" as const, site })));
+        targets.push(...t.sites.map((site) => ({ ats: "workday" as const, site, company })));
         continue;
       }
       companyKeys.push(`${t.ats ?? "*"}:${t.slug}`);
       // A caller may name the ATS (or paste a link that does) or leave it to us to work out.
-      targets.push(...(t.ats ? [{ ats: t.ats, slug: t.slug }] : VERIFIED_ATS.map((ats) => ({ ats, slug: t.slug }))));
+      targets.push(...(t.ats ? [{ ats: t.ats, slug: t.slug, company }] : VERIFIED_ATS.map((ats) => ({ ats, slug: t.slug, company }))));
       // A plain name ("nvidia", "Morgan Stanley") also finds the company's Workday site, if it has one.
-      if (!t.ats) targets.push(...workdaySitesNamed(t.slug).map((site) => ({ ats: "workday" as const, site })));
+      if (!t.ats) targets.push(...workdaySitesNamed(t.slug).map((site) => ({ ats: "workday" as const, site, company })));
     }
     if (skipped.length) {
       log.warning(
@@ -242,6 +243,12 @@ try {
   let next = 0;
   let searched = 0;
 
+  // Several named companies split the limit evenly (see fair.ts). Not for only-new runs: those must look at
+  // every posting, because the first ones listed were usually delivered last time.
+  const named = new Set(targets.map((t) => t.company).filter((c) => c !== undefined)).size;
+  const fair = named > 1 && maxJobs <= FAIR_SHARE_MAX_JOBS && !monitor ? new FairShare<object>(maxJobs, named) : null;
+  const enough = (t: Target) => full() || (fair !== null && fair.wanted(t.company ?? 0) === 0);
+
   /*
    * Every company gets at most COMPANY_TIMEOUT_MS. On Apify, runs with 20
    * parallel downloads sat at 0% CPU forever on a few requests whose own
@@ -263,7 +270,7 @@ try {
     ]);
 
   /** Run one job through the filters and queue it for delivery. True when it was taken. */
-  function consider(job: Job | WorkdayJob): boolean {
+  function consider(job: Job | WorkdayJob, t: Target): boolean {
     if (full()) return false;
 
     // A slug probed across several ATSs can yield the same role twice.
@@ -283,7 +290,9 @@ try {
     }
 
     const { compensation: _internal, pay: _pay, ...pub } = job as Job & { pay?: unknown };
-    pending.push(includeDescription ? { ...pub, ...pay } : { ...pub, description: undefined, ...pay });
+    const record = includeDescription ? { ...pub, ...pay } : { ...pub, description: undefined, ...pay };
+    if (fair && fair.offer(t.company ?? 0, record) !== "take") return false;
+    pending.push(record);
     accepted++;
     return true;
   }
@@ -309,9 +318,9 @@ try {
         let listed = 0;
         try {
           listed = await fetchWorkdaySite(workday, t.site, workdayFilters, {
-            wanted: () => maxJobs - accepted,
-            stopped: full,
-            deliver: consider,
+            wanted: () => (fair ? fair.wanted(t.company ?? 0) : maxJobs - accepted),
+            stopped: () => enough(t),
+            deliver: (job) => consider(job, t),
             afterBatch: async () => {
               if (pending.length >= PUSH_BATCH) await flush();
             },
@@ -346,8 +355,8 @@ try {
       companiesOk++;
 
       for (const job of jobs) {
-        if (full()) break;
-        consider(job);
+        if (enough(t)) break;
+        consider(job, t);
       }
       if (pending.length >= PUSH_BATCH) await flush();
       if (searched % 200 === 0) log.info(`progress: ${accepted}/${maxJobs} jobs, ${searched}/${targets.length} boards searched`);
@@ -362,6 +371,11 @@ try {
   if ((await Promise.race([scan, outOfTime])) === "time") timeLimited = true;
   stopped = true; // boards still downloading after a hard stop are dropped, not delivered half-way
   clearInterval(watchdog);
+  if (fair) {
+    const extra = fair.topUp();
+    pending.push(...extra);
+    accepted += extra.length;
+  }
   await flush();
   if (timeLimited) {
     log.warning(
@@ -457,7 +471,8 @@ try {
 // ------------------------------------------------------------------ helpers
 
 /** What a run fetches: a Greenhouse / Lever / Ashby board, or one Workday career site. */
-type Target = { ats: Ats; slug: string } | { ats: "workday"; site: Site };
+/** `company`: which of the caller's named companies this board belongs to (a name can mean several boards). */
+type Target = ({ ats: Ats; slug: string } | { ats: "workday"; site: Site }) & { company?: number };
 
 function matches(
   job: Job | WorkdayJob,

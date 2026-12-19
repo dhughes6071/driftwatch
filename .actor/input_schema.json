@@ -28,7 +28,7 @@
     "maxJobs": {
       "title": "Maximum jobs to return",
       "type": "integer",
-      "description": "Hard cap on results. This is your main cost control — you are charged per job returned. On Apify's free plan, runs return up to 200 jobs; any paid plan removes that cap.",
+      "description": "Hard cap on results. This is your main cost control — you are charged per job returned. Up to 1,000 jobs, the limit is shared evenly between the companies you name (not when returning only new jobs). On Apify's free plan, runs return up to 200 jobs; any paid plan removes that cap.",
       "default": 1000,
       "minimum": 1,
       "maximum": 100000
@@ -42,8 +42,9 @@
     "titleKeywords": {
       "title": "Title keywords",
       "type": "array",
-      "description": "Only roles whose title contains one of these (case-insensitive). e.g. \"engineer\", \"designer\".",
+      "description": "Only roles whose title contains one of these (case-insensitive). e.g. \"engineer\", \"designer\". Empty returns every role.",
       "editor": "stringList",
+      "prefill": ["engineer"],
       "default": []
     },
     "locationKeywords": {

@@ -7,8 +7,25 @@ companies**, read from the Greenhouse, Lever and Ashby job boards they publish t
 descriptions, and salaries where the posting states them (nearly half of all jobs), as
 clean JSON, CSV or Excel. You don't need any coding, proxies or servers.
 
-*Built and maintained by CMM Research.* Missing a company, or need a custom feed?
-Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
+**What you get** (5 of the 200 jobs returned by the pre-filled example: engineering roles at
+Stripe, Ramp and NVIDIA, 19 Dec 2026, in under a minute):
+
+| Title | Company | Location | Pay (per year) | Posted |
+|---|---|---|---|---|
+| Software Engineer, International | Ramp | New York, NY (HQ) | $204,000 – $280,000 | 10 Dec 2026 |
+| Senior Physical AI Data Engineer | NVIDIA | US, CA, Santa Clara | $232,500 – $442,000 | 18 Dec 2026 |
+| Offensive Security Engineer | Stripe | US - Remote | $170,400 – $255,700 | 25 Sep 2026 |
+| Software Engineer, Backend, Billing | Ramp | New York, NY (HQ) | $204,000 – $280,000 | 14 Dec 2026 |
+| Senior Layout Design Engineer | NVIDIA | US, CA, Santa Clara | $116,250 – $221,000 | 18 Dec 2026 |
+
+Every row also has the apply link, department, full description and more ([all fields](#output)).
+Pay is filled in only when the posting states it.
+
+**Try a ready-made example:**
+[Remote engineering jobs at startups, with salaries](https://apify.com/viridian_layout_ea2/company-career-site-jobs/examples/remote-startup-engineering-salaries) ·
+[Every open job at a list of companies](https://apify.com/viridian_layout_ea2/company-career-site-jobs/examples/jobs-at-your-target-companies)
+
+**$1.50 per 1,000 jobs.** You pay only for jobs you receive. On Apify's free plan, each run returns up to 200 jobs.
 
 **Found it useful?** A short review on this page takes 30 seconds and helps other people find it. Something missing or broken? Email us first and we'll fix it.
 
@@ -20,42 +37,10 @@ Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud
 - **Salary benchmarking.** Stated pay ranges, including each company's own structured pay
   data where it publishes it.
 
-**A real result** (Stripe, 7 Oct 2026):
-
-```json
-{
-  "title": "Offensive Security Engineer",
-  "company": "stripe",
-  "location": "US - Remote",
-  "remote": true,
-  "department": "8611 Security Analytics",
-  "postedAt": "2026-09-25T14:53:02-04:00",
-  "employmentType": null,
-  "salaryMin": 170400,
-  "salaryMax": 255700,
-  "salaryCurrency": "USD",
-  "salaryPeriod": "year",
-  "salaryText": "$170,400 – $255,700",
-  "url": "https://stripe.com/jobs/search?gh_jid=8233889",
-  "ats": "greenhouse"
-}
-```
-
-Every job also comes with its description (plain text, up to 8,000 characters) and the fields listed under **Output** below.
-
 **Using it on a schedule or in your pipeline?** A one-line review on this page is the biggest help a small developer can get, and it takes 30 seconds.
 
-> **Want every Workday employer at once?** This Actor reads the Workday companies you name.
-> To search all of them in one go, use the Career Site Jobs API below: it already holds their jobs.
->
-> **Want everything in one search?** Our [Career Site Jobs API](https://apify.com/viridian_layout_ea2/career-site-jobs-api)
-> searches more than 1.8 million jobs from 19,000+ companies across 19 hiring systems at once
-> (Workday, Oracle, Greenhouse, Lever, Ashby and more). The jobs are collected daily, so
-> results come back in seconds.
->
-> **Hiring in healthcare?** [US Hospital & Nurse Jobs](https://apify.com/viridian_layout_ea2/us-hospital-jobs)
-> covers 128,000+ openings at 78 large US health systems, with unit, shift, per diem / travel
-> and sign-on bonus filters.
+*Built and maintained by CMM Research.* Missing a company, or need a custom feed?
+Email us at [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
 
 ## Run it on a schedule
 
@@ -71,8 +56,7 @@ A daily run that finds 100 new jobs costs about $0.15.
 
 ## Why this one
 
-Most job scrapers parse HTML from job boards. HTML changes, so they break — which
-is why the category's ratings sit between 3.6 and 4.0 stars.
+Most job scrapers parse HTML from job boards. HTML changes, so they break.
 
 This reads **documented JSON APIs**. There is no markup to change, no anti-bot
 arms race, and no proxy bill. When a company posts a role, it appears here.
@@ -94,14 +78,16 @@ arms race, and no proxy bill. When a company posts a role, it appears here.
 
 ## Pricing
 
-From **10 October 2026**: **$1.50 per 1,000 jobs** ($0.0015 per job), plus
+**$1.50 per 1,000 jobs** ($0.0015 per job), plus
 Apify's standard $0.00005 run-start fee. Platform usage is included — you are
-not billed for compute separately. Until then it is free.
+not billed for compute separately.
 
-You pay only for jobs actually delivered to your dataset. Two ways to control
-spend:
+You pay only for jobs actually delivered to your dataset. Three things set
+what a run can cost:
 
 - **`maxJobs`** — hard cap on results per run. The default of 1,000 costs at most $1.50.
+  Up to 1,000 jobs, it's shared evenly between the companies you name, and places a small
+  company can't fill go to the others. Runs that return only new jobs aren't split.
 - **Apify free plan:** runs by users on Apify's free plan return up to 200 jobs each.
   Any paid Apify plan removes that cap, at the same $1.50 per 1,000 jobs.
 - **Apify's maximum cost per run** — if your limit is reached mid-run, the
@@ -111,6 +97,27 @@ Filters (`remoteOnly`, `titleKeywords`, `locationKeywords`, `postedWithinDays`)
 run before charging, so filtered-out roles are never billed.
 
 ## Output
+
+**One full row** (Stripe, 7 Oct 2026):
+
+```json
+{
+  "title": "Offensive Security Engineer",
+  "company": "stripe",
+  "location": "US - Remote",
+  "remote": true,
+  "department": "8611 Security Analytics",
+  "postedAt": "2026-09-25T14:53:02-04:00",
+  "employmentType": null,
+  "salaryMin": 170400,
+  "salaryMax": 255700,
+  "salaryCurrency": "USD",
+  "salaryPeriod": "year",
+  "salaryText": "$170,400 – $255,700",
+  "url": "https://stripe.com/jobs/search?gh_jid=8233889",
+  "ats": "greenhouse"
+}
+```
 
 | Field | Description |
 |---|---|
@@ -213,6 +220,20 @@ So we publish both signals rather than picking one and hiding the ambiguity:
 
 `remoteOnly` matches either. Filter on `remote` alone if you want only
 genuinely location-independent roles.
+
+## Our other job Actors
+
+> **Want every Workday employer at once?** This Actor reads the Workday companies you name.
+> To search all of them in one go, use the Career Site Jobs API: it already holds their jobs.
+>
+> **Want everything in one search?** Our [Career Site Jobs API](https://apify.com/viridian_layout_ea2/career-site-jobs-api)
+> searches more than 1.8 million jobs from 19,000+ companies across 19 hiring systems at once
+> (Workday, Oracle, Greenhouse, Lever, Ashby and more). The jobs are collected daily, so
+> results come back in seconds.
+>
+> **Hiring in healthcare?** [US Hospital & Nurse Jobs](https://apify.com/viridian_layout_ea2/us-hospital-jobs)
+> covers 128,000+ openings at 78 large US health systems, with unit, shift, per diem / travel
+> and sign-on bonus filters.
 
 ## Notes
 
