@@ -103,8 +103,8 @@ Our index currently adds about 300 stores a week worldwide, so a narrow search m
 
 ## Why this one
 
-- **Re-checked daily, a slice at a time, not a stale list.** Every store in the index was open at
-  its last check: for 9 in 10 stores, that was within the last three weeks. `checkedAt` gives the date
+- **Re-checked on a rolling cycle, not a stale list.** Every store in the index was open at
+  its last check, and most were checked within the last month. `checkedAt` gives the date
   for each one. Closed, password-protected and dead stores are left out.
 - **Activity you can filter on.** `productsAddedLast30Days` and `newestProductAt` show which
   stores are actively trading and growing, not just which exist.
@@ -225,9 +225,8 @@ Runs started by an agent are billed exactly like any other run, at the price sho
   check a large list of domains for exactly that, then read each store's public storefront
   information. Big brands on custom "headless" setups don't expose this and aren't
   included; the index is mostly small and mid-size stores.
-- **How fresh it is.** Half the stores were checked in the last 11 days and 9 in 10 in the last
-  three weeks (measured 23 Dec 2026); a few take longer. Product prices and counts
-  are as of `checkedAt`.
+- **How fresh it is.** We aim to re-check each store about every four weeks; some take longer.
+  Product prices and counts are as of `checkedAt`.
 - **Respecting stores.** We follow each store's `robots.txt`, identify ourselves, and go
   slowly.
 - `onlyNewSinceLastRun` remembers each search in a key-value store named
