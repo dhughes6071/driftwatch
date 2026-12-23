@@ -9,6 +9,7 @@
  * ("greenhouse:stripe:123"), so "only new" histories recognise delivered jobs.
  */
 import type { IndexJob, Manifest, ShardRef, Source } from "./index/format.ts";
+import { gunzipSync } from "node:zlib";
 import { httpFetcher, unzipText, type Fetcher } from "./index/search.ts";
 import type { PayFields } from "./pay.ts";
 
@@ -101,6 +102,8 @@ export interface IndexRun {
   includeDescription: boolean;
   /** Title test on its own, so most rows are ruled out without parsing them. `accept` still decides. */
   titleMatches?: (title: string) => boolean;
+  /** Small-memory run: read fewer files at once. */
+  lowMemory?: boolean;
   /** No more jobs wanted, or no time left to look for more. */
   stopped: () => boolean;
   /** Out of time or budget: stop downloading and deliver what is ready. */
@@ -133,17 +136,17 @@ export async function searchIndex(manifest: Manifest, run: IndexRun, fetcher: Fe
    */
   let taken: Taken = [];
   for (let i = 0; i < shards.length && !run.stopped(); i++) {
-    for (let k = i; k < i + (i === 0 ? 1 : SHARDS_AHEAD); k++) download(k);
-    const text = unzipText(await downloads.get(i)!);
+    for (let k = i; k < i + (i === 0 ? 1 : run.lowMemory ? 2 : SHARDS_AHEAD); k++) download(k);
+    const bytes = unzip(await downloads.get(i)!);
     downloads.delete(i);
     shardsRead++;
-    for (const line of lines(text)) {
+    for (const line of lines(bytes)) {
       if (run.stopped()) break;
       if (run.titleMatches) {
         const title = rawTitle(line);
         if (title !== null && !run.titleMatches(title)) continue;
       }
-      const j = JSON.parse(line) as IndexJob;
+      const j = JSON.parse(line.toString("utf8")) as IndexJob;
       if (platforms.size && !platforms.has(j.ats)) continue;
       const record = toRecord(j, run.includeDescription ? "" : undefined);
       if (run.accept(record, j.firstSeenAt)) taken.push({ record, chunk: j.d });
@@ -158,23 +161,74 @@ export async function searchIndex(manifest: Manifest, run: IndexRun, fetcher: Fe
   return { shardsRead };
 }
 
-/** The title as it stands in a row's JSON, or null when it has escapes and only parsing can read it. */
-export function rawTitle(line: string): string | null {
-  const from = line.indexOf('"title":"');
-  const to = line.indexOf('","location":', from);
-  if (from < 0 || to < 0) return null;
-  const title = line.slice(from + 9, to);
-  return title.includes("\\") ? null : title;
+/*
+ * Files are searched as bytes, and only the rows and descriptions wanted become
+ * strings. Turning whole files into text (30 MB a shard, 16 MB of descriptions)
+ * ran out of memory on 512 MB runs (23 Dec 2026).
+ */
+
+/** The file's bytes, whether or not an HTTP layer already unzipped it. */
+function unzip(bytes: Uint8Array): Buffer {
+  const b = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return b.length > 2 && b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b;
 }
 
-/** Lines of a 30 MB shard one at a time, without a 40,000-entry array. */
-function* lines(text: string) {
-  for (let from = 0; from < text.length; ) {
-    const nl = text.indexOf("\n", from);
-    const to = nl < 0 ? text.length : nl;
-    if (to > from) yield text.slice(from, to);
+const QUOTE = 0x22;
+const BACKSLASH = 0x5c;
+const TITLE = Buffer.from('"title":"');
+const AFTER_TITLE = Buffer.from('","location":');
+
+/** The title as it stands in a row's JSON, or null when it has escapes and only parsing can read it. */
+export function rawTitle(line: Buffer): string | null {
+  const from = line.indexOf(TITLE);
+  if (from < 0) return null;
+  const to = line.indexOf(AFTER_TITLE, from);
+  if (to < 0) return null;
+  const title = line.subarray(from + TITLE.length, to);
+  return title.includes(BACKSLASH) ? null : title.toString("utf8");
+}
+
+/** Lines one at a time, as views into the file. */
+function* lines(bytes: Buffer) {
+  for (let from = 0; from < bytes.length; ) {
+    const nl = bytes.indexOf(0x0a, from);
+    const to = nl < 0 ? bytes.length : nl;
+    if (to > from) yield bytes.subarray(from, to);
     from = to + 1;
   }
+}
+
+/** Where the JSON string opening at `from` closes. */
+function closingQuote(b: Buffer, from: number): number {
+  for (let q = b.indexOf(QUOTE, from + 1); q >= 0; q = b.indexOf(QUOTE, q + 1)) {
+    let slashes = 0;
+    while (b[q - 1 - slashes] === BACKSLASH) slashes++;
+    if (slashes % 2 === 0) return q;
+  }
+  return -1;
+}
+
+/** The wanted entries of a { jobId: description } file, read in one pass without parsing the rest. */
+export function pickDescriptions(bytes: Uint8Array, wanted: Set<string>): Map<string, string> {
+  const b = unzip(bytes);
+  const out = new Map<string, string>();
+  const text = (from: number, to: number) => JSON.parse(b.toString("utf8", from, to + 1)) as string;
+  let at = 1; // past "{"
+  while (out.size < wanted.size && b[at] === QUOTE) {
+    const keyEnd = closingQuote(b, at);
+    if (keyEnd < 0 || b[keyEnd + 1] !== 0x3a || b[keyEnd + 2] !== QUOTE) break;
+    const valueEnd = closingQuote(b, keyEnd + 2);
+    if (valueEnd < 0) break;
+    const id = text(at, keyEnd);
+    if (wanted.has(id)) out.set(id, text(keyEnd + 2, valueEnd));
+    at = valueEnd + 2; // past the closing quote and the comma
+  }
+  // Ended before the end of the file without everything wanted: not the layout expected, so parse it all.
+  if (out.size < wanted.size && at < b.length) {
+    const all = JSON.parse(b.toString("utf8")) as Record<string, string>;
+    for (const id of wanted) if (all[id]) out.set(id, all[id]);
+  }
+  return out;
 }
 
 async function deliverTaken(
@@ -201,11 +255,11 @@ async function deliverTaken(
   const queue = [...byChunk];
   byChunk.clear();
   await Promise.all(
-    Array.from({ length: Math.min(DESC_CONCURRENCY, queue.length) }, async () => {
+    Array.from({ length: Math.min(run.lowMemory ? 1 : DESC_CONCURRENCY, queue.length) }, async () => {
       while (queue.length && !run.late()) {
         const [chunk, records] = queue.shift()!;
-        const all = JSON.parse(unzipText(await fetcher(manifest.desc[chunk]!))) as Record<string, string>;
-        for (const r of records) r.description = all[r.id] ?? "";
+        const found = pickDescriptions(await fetcher(manifest.desc[chunk]!), new Set(records.map((r) => r.id)));
+        for (const r of records) r.description = found.get(r.id) ?? "";
         if (ordered) for (const r of records) ready.add(r);
         else await run.deliver(records);
       }

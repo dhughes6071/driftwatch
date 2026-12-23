@@ -399,6 +399,7 @@ try {
         cutoff,
         platforms,
         includeDescription,
+        lowMemory: (Actor.getEnv().memoryMbytes ?? Infinity) <= 512,
         titleMatches: titleKeywords.length ? locationMatcher(titleKeywords) : undefined,
         late,
         stopped: () => full() || accepted >= affordable || late() || searchLate(),

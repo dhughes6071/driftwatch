@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { matches } from "../src/jobs/filters.ts";
-import { loadManifest, rawTitle, searchIndex, shardTooOld, toRecord, type IndexRecord, type IndexRun } from "../src/jobs/index-source.ts";
+import { loadManifest, pickDescriptions, rawTitle, searchIndex, shardTooOld, toRecord, type IndexRecord, type IndexRun } from "../src/jobs/index-source.ts";
 import type { IndexJob, Manifest } from "../src/jobs/index/format.ts";
 import { monitorKey } from "../src/jobs/monitor.ts";
 
@@ -89,8 +89,19 @@ test("the quick title check never hides a match", async () => {
   const s = setup([titles.map((title, i) => job(i, { title }))]);
   await s.run(10, { titleMatches: (t) => t.toLowerCase().includes("data scientist") });
   assert.deepEqual(s.got.map((r) => r.title).sort(), titles.filter((t) => t !== "Nurse").sort());
-  assert.equal(rawTitle(JSON.stringify(job(1, { title: "Plain" }))), "Plain");
-  assert.equal(rawTitle(JSON.stringify(job(1, { title: 'Has "quotes"' }))), null);
+  assert.equal(rawTitle(Buffer.from(JSON.stringify(job(1, { title: "Plain é" })))), "Plain é");
+  assert.equal(rawTitle(Buffer.from(JSON.stringify(job(1, { title: 'Has "quotes"' })))), null);
+});
+
+test("descriptions are picked out exactly, whatever they contain", () => {
+  const all: Record<string, string> = {
+    a: 'He said "hi", then: {"b":"no"}', b: "ends in a backslash \\", c: '\\"', d: "", e: "línea\n新しい 🎉", f: "plain",
+  };
+  const file = gzipSync(JSON.stringify(all));
+  assert.deepEqual(Object.fromEntries(pickDescriptions(file, new Set(Object.keys(all)))), all);
+  assert.deepEqual([...pickDescriptions(file, new Set(["e", "missing"]))], [["e", all.e]]);
+  // Spaced-out JSON is not how we write it, but still reads.
+  assert.equal(pickDescriptions(Buffer.from(JSON.stringify(all, null, 2)), new Set(["b"])).get("b"), all.b);
 });
 
 test("platform filter", async () => {
