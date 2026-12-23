@@ -42,9 +42,11 @@ S=actors/shopify-stores/crawler
   if [ "$(date +%u)" = "1" ]; then "$NODE" --experimental-strip-types $S/discover.ts --tranco data/lists/tranco-top-1m.csv --hours 1; fi
   # Discovery is DNS only (it never touches Shopify), so it runs alongside enrichment.
   CC="$(ls -t data/lists/cc-*-domain-vertices.txt.gz 2>/dev/null | head -1)"
+  # Keep the previous list too: its domains were already checked, so they are skipped.
+  PREV="$(ls -t data/lists/cc-*-domain-vertices.txt.gz 2>/dev/null | sed -n 2p)"
   if [ -n "$CC" ]; then
     echo "=== $(date) discover ($CC, up to 15 h, in the background)"
-    "$NODE" --experimental-strip-types $S/discover.ts --cc "$CC" --hours 15 &
+    "$NODE" --experimental-strip-types $S/discover.ts --cc "$CC" ${PREV:+--skip} ${PREV:+"$PREV"} --hours 15 &
     DISCOVER_PID=$!
   fi
   # 10:00 + 16 h = 02:00, clear of the 03:30 career-jobs crawl. 6 requests/s:
