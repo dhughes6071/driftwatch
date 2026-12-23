@@ -5,6 +5,10 @@
  * their public JSON job-board APIs (Greenhouse, Lever, Ashby and Workday),
  * normalizes everything into one schema, and pushes results to the dataset.
  *
+ * Companies the caller names are read live. A search that names none reads the
+ * daily index of 1.7M jobs instead (index-source.ts), with the live scan of the
+ * 3,584 built-in boards as the fallback.
+ *
  * MONETIZATION: pay-per-event. We charge per job returned, and only for jobs
  * we actually deliver. Charging is checked against the caller's budget BEFORE
  * we push, so a user can never be billed past their limit.
@@ -17,12 +21,18 @@
 import { Actor, log } from "apify";
 import { REVIEW_ASK, REVIEW_URL, finishMessage, relatedTip } from "./related.ts";
 import { fetchCompany, REMOTE_RE, VERIFIED_ATS, type Ats, type Job, type Prefilter } from "./ats.ts";
-import { payFor, type PayFields } from "./pay.ts";
+import { locationMatcher, matches, payMatches } from "./filters.ts";
+import { loadManifest, searchIndex, type IndexRecord, type Manifest } from "./index-source.ts";
+import { payFor } from "./pay.ts";
+import { restartGuard } from "./resume.ts";
 import { FAIR_SHARE_MAX_JOBS, FairShare } from "./fair.ts";
 import { FREE_PLAN_NOTE, jobLimit } from "./plan.ts";
 import { companyList, parseCompanyEntry, textList } from "./targets.ts";
 import { MONITOR_STORE, SeenJobs, monitorKey, type MonitorState } from "./monitor.ts";
 import { WorkdayClient, fetchWorkdaySite, workdaySitesNamed, type Site, type WorkdayJob } from "./workday-source.ts";
+
+// Rows already delivered before Apify restarted this run are not pushed or charged again.
+restartGuard(["id"]);
 
 interface Input {
   /**
@@ -30,7 +40,7 @@ interface Input {
    * [{ slug, ats? }], plain names, or job-board links (see targets.ts).
    */
   companies?: unknown[];
-  /** Use our verified registry of companies instead of naming them. */
+  /** Search every company we know instead of naming them. */
   useCuratedList?: boolean;
   /** Cap on results. Also the main cost control for the caller. */
   maxJobs?: number;
@@ -54,6 +64,12 @@ interface Input {
   onlyNewSinceLastRun?: boolean;
   /** Optional label, so two searches with the same filters keep separate histories. */
   monitorName?: string;
+  /** Hiring systems to search, e.g. ["workday"]. Empty means all. Ignored when companies are named. */
+  platforms?: string[];
+  /** At most this many jobs from any one company. */
+  maxJobsPerCompany?: number;
+  /** Read the built-in Greenhouse / Lever / Ashby boards live instead of searching the daily index. */
+  liveScan?: boolean;
 }
 
 /** Charged once per job we deliver. Must match the event configured in Apify. */
@@ -74,12 +90,15 @@ try {
     minAnnualSalary,
     onlyNewSinceLastRun = false,
     monitorName,
+    maxJobsPerCompany,
+    liveScan = false,
   } = input;
   // Blank / null entries dropped and single strings accepted (see targets.ts): both used to fail the run or return 0 jobs.
   const companies = companyList(input.companies);
   const titleKeywords = textList(input.titleKeywords);
   const locationKeywords = textList(input.locationKeywords);
   const salaryCurrencies = textList(input.salaryCurrencies);
+  const platforms = textList(input.platforms).map((p) => p.toLowerCase());
   const rawCompanies = typeof input.companies === "string" ? 1 : Array.isArray(input.companies) ? input.companies.length : 0;
   if (rawCompanies && !companies.length) {
     log.warning(`\`companies\` has no usable entries${useCuratedList ? ", so the built-in company list is used" : ""}.`);
@@ -95,6 +114,7 @@ try {
   // ---------------------------------------------------------------- targets
 
   let targets: Target[] = [];
+  const broad = !companies.length && useCuratedList;
 
   /** The named companies, normalised, for the "new since last run" key. */
   const companyKeys: string[] = [];
@@ -124,16 +144,13 @@ try {
       );
     }
     log.info(`Fetching ${companies.length - skipped.length} caller-specified companies`);
-  } else if (useCuratedList) {
-    targets = await loadCuratedTargets();
-    log.info(`Fetching ${targets.length} companies from the curated registry`);
-  } else {
+  } else if (!broad) {
     throw new Error(
       "Provide `companies`, or set `useCuratedList` to true to use the built-in verified company list.",
     );
   }
 
-  if (targets.length === 0) throw new Error("No companies to fetch.");
+  if (!broad && targets.length === 0) throw new Error("No companies to fetch.");
 
   // ---------------------------------------------------------------- fetch
 
@@ -146,7 +163,7 @@ try {
     ? monitorKey(
         {
           companies: companyKeys, useCuratedList, titleKeywords, locationKeywords, remoteOnly, postedWithinDays,
-          onlyWithSalary, minAnnualSalary, salaryCurrencies,
+          onlyWithSalary, minAnnualSalary, salaryCurrencies, ...(broad ? { platforms, liveScan } : {}), maxJobsPerCompany,
         },
         monitorName,
       )
@@ -155,11 +172,14 @@ try {
   const history = new SeenJobs(prevState);
   let alreadyDelivered = 0;
   let lastSave = 0;
+  let manifest: Manifest | null = null;
+  /** This search belongs to the index, even on a night it is down and the run falls back to live boards. */
+  const onIndex = broad && !liveScan && (!prevState || prevState.source === "index");
   const saveMonitor = async (force = false) => {
     // Saved as we go (at most every 20 s) so a crash never re-charges for jobs already delivered.
     if (!monitor || !mKey || (!force && Date.now() - lastSave < 20_000)) return;
     lastSave = Date.now();
-    await monitor.setValue(mKey, history.toState(prevState));
+    await monitor.setValue(mKey, { ...history.toState(prevState), ...(onIndex ? { source: "index" } : {}) } satisfies MonitorState);
   };
   if (monitor) {
     log.info(
@@ -168,7 +188,42 @@ try {
         : `First run of this search (${mKey}): returning all current matches and remembering them.`,
     );
   }
+
+  // ---------------------------------------------------------------- index or live
+
+  /*
+   * A schedule whose history began before the index keeps scanning the boards it always has.
+   * Switching it would make every open job at 14,000 more companies "new" at once, and bill for them.
+   */
+  const oldSchedule = broad && !liveScan && !onIndex;
+  if (onIndex) {
+    try {
+      manifest = await loadManifest(process.env.CAREER_MANIFEST_URL);
+      log.info(
+        `Searching ${manifest.totalJobs.toLocaleString("en-US")} open jobs from ${manifest.companies.toLocaleString("en-US")} companies ` +
+          `(collected ${manifest.indexedAt.slice(0, 16).replace("T", " ")} UTC).`,
+      );
+    } catch (err) {
+      log.warning(`The daily index is unavailable (${err instanceof Error ? err.message : String(err)}); reading the built-in company boards live instead.`);
+    }
+  }
+  if (broad && !manifest) {
+    const live = await loadCuratedTargets();
+    targets = platforms.length ? live.filter((t) => platforms.includes(t.ats)) : live;
+    if (!targets.length) {
+      throw new Error(`The daily index is needed to search ${platforms.join(", ")} without naming companies, and it is unavailable. Try again later, or name the companies.`);
+    }
+    if (oldSchedule) {
+      log.info(
+        "This scheduled search started before the Actor could search 17,000+ companies, so it keeps reading the same 3,500+ company boards. " +
+          "To search them all, give it a new `monitorName`: its first run then returns every current match, up to maxJobs.",
+      );
+    }
+    log.info(`Fetching ${targets.length} companies from the built-in list, live`);
+  }
+
   const seen = new Set<string>();
+  const perCompany = new Map<string, number>();
   let pushed = 0;
   let companiesOk = 0;
   let companiesFailed = 0;
@@ -288,14 +343,84 @@ try {
       alreadyDelivered++;
       return false;
     }
+    const companyKey = `${job.ats}:${job.companySlug}`;
+    if (maxJobsPerCompany && (perCompany.get(companyKey) ?? 0) >= maxJobsPerCompany) return false;
 
     const { compensation: _internal, pay: _pay, ...pub } = job as Job & { pay?: unknown };
     const record = includeDescription ? { ...pub, ...pay } : { ...pub, description: undefined, ...pay };
-    if (fair && fair.offer(t.company ?? 0, record) !== "take") return false;
+    const offer = fair ? fair.offer(t.company ?? 0, record) : "take";
+    if (offer === "skip") return false;
+    perCompany.set(companyKey, (perCompany.get(companyKey) ?? 0) + 1); // held jobs count too: they may be delivered at the end
+    if (offer === "hold") return false;
     pending.push(record);
     accepted++;
     return true;
   }
+
+  /** The same filters for a job from the index. It is queued later, once its description is read. */
+  function considerIndexed(job: IndexRecord, firstSeenAt: string): boolean {
+    const searchable = {
+      ...job,
+      additionalLocations: job.country ? [...job.additionalLocations, job.country] : job.additionalLocations,
+      // An undated role is as new as the day the index first saw it.
+      postedAt: job.postedAt ?? firstSeenAt,
+    };
+    if (!matches(searchable, filters)) return false;
+    if (needSalary && !payMatches(job, minAnnualSalary, currencies)) return false;
+    if (monitor && history.has(job.id)) {
+      alreadyDelivered++;
+      return false;
+    }
+    const companyKey = `${job.ats}:${job.companySlug}`;
+    const n = perCompany.get(companyKey) ?? 0;
+    if (maxJobsPerCompany && n >= maxJobsPerCompany) return false;
+    perCompany.set(companyKey, n + 1);
+    accepted++;
+    return true;
+  }
+
+  /** Jobs the caller's spending limit still covers, so no descriptions are downloaded for jobs that can't be delivered. */
+  const affordable = manifest ? Actor.getChargingManager().calculateMaxEventChargeCountWithinLimit(EVENT_JOB) : Infinity;
+  let shardsRead = 0;
+  async function readIndex(m: Manifest) {
+    const late = () => {
+      const over = Date.now() > softStop;
+      if (over) timeLimited = true;
+      return over || stopped || budgetReached;
+    };
+    // Descriptions are read after the search, so on a short time limit the search leaves them 40% of it.
+    const searchUntil = includeDescription && Number.isFinite(softStop) ? Date.now() + (softStop - Date.now()) * 0.6 : softStop;
+    const searchLate = () => {
+      if (Date.now() > searchUntil) timeLimited = true;
+      return timeLimited;
+    };
+    try {
+      await searchIndex(m, {
+        cutoff,
+        platforms,
+        includeDescription,
+        titleMatches: titleKeywords.length ? locationMatcher(titleKeywords) : undefined,
+        late,
+        stopped: () => full() || accepted >= affordable || late() || searchLate(),
+        accept: considerIndexed,
+        deliver: async (records) => {
+          if (stopped) return;
+          for (const r of records) pending.push(r);
+          if (pending.length >= PUSH_BATCH) await flush();
+        },
+        onShard: (read, total) => {
+          shardsRead = read;
+          if (read % 10 === 0) log.info(`progress: ${accepted}/${maxJobs} jobs, ${read}/${total} parts of the index searched`);
+        },
+      });
+    } catch (err) {
+      // Nothing found yet: fail, so the caller can simply retry. Otherwise keep what was found, and say so.
+      if (!pushed && !pending.length) throw err;
+      indexError = err instanceof Error ? err.message : String(err);
+      log.warning(`The index stopped answering part-way (${indexError}); delivering the jobs found so far.`);
+    }
+  }
+  let indexError: string | null = null;
 
   // One client for every Workday site, so the whole run keeps to Workday's per-IP rate limit.
   const workday = new WorkdayClient();
@@ -363,7 +488,7 @@ try {
     }
   }
 
-  const scan = Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  const scan: Promise<unknown> = manifest ? readIndex(manifest) : Promise.all(Array.from({ length: CONCURRENCY }, worker));
   const outOfTime = new Promise<"time">((res) => {
     const ms = hardStop - Date.now();
     if (Number.isFinite(ms)) setTimeout(() => res("time"), Math.max(0, ms)).unref();
@@ -377,9 +502,11 @@ try {
     accepted += extra.length;
   }
   await flush();
+  if (pushed >= affordable) budgetReached = true;
   if (timeLimited) {
     log.warning(
-      `Stopped early to finish inside this run's time limit: searched ${searched} of ${targets.length} company boards. ` +
+      `Stopped early to finish inside this run's time limit: searched ` +
+        (manifest ? `${shardsRead} of ${manifest.shards.length} parts of the index. ` : `${searched} of ${targets.length} company boards. `) +
         `Give the run a longer timeout to search them all.`,
     );
   }
@@ -395,6 +522,8 @@ try {
         `Check the company's careers page and paste the job-board link instead (e.g. jobs.lever.co/{slug} or {company}.wd5.myworkdayjobs.com/{site}).`,
     );
   }
+
+  if (manifest) companiesOk = perCompany.size;
 
   // A run that delivers nothing says why, in the log and its status message, instead of a bare "0 jobs".
   const nothingNew = !!monitor && alreadyDelivered > 0;
@@ -436,9 +565,12 @@ try {
       ? "charging_limit"
       : pushed >= maxJobs
         ? (freePlanCapped ? "free_plan_limit" : "maxJobs")
-        : timeLimited ? "time_limit" : "completed",
+        : timeLimited ? "time_limit" : indexError ? "index_error" : "completed",
+    source: manifest
+      ? { type: "index", collectedAt: manifest.indexedAt, jobs: manifest.totalJobs, companies: manifest.companies }
+      : { type: "live" },
     ...(freePlanCapped && pushed >= maxJobs ? { freePlan: FREE_PLAN_NOTE } : {}),
-    filters: { remoteOnly, titleKeywords, locationKeywords, postedWithinDays, onlyWithSalary, minAnnualSalary, salaryCurrencies },
+    filters: { remoteOnly, titleKeywords, locationKeywords, postedWithinDays, onlyWithSalary, minAnnualSalary, salaryCurrencies, ...(broad ? { platforms } : {}), maxJobsPerCompany },
     tip: relatedTip(titleKeywords),
     ...(pushed > 0 ? { review: REVIEW_ASK, reviewUrl: REVIEW_URL } : {}),
     ...(noResults ? { noResults } : {}),
@@ -446,8 +578,7 @@ try {
   });
 
   log.info(
-    `Done. ${pushed} jobs from ${companiesOk} companies ` +
-      `(${companiesFailed} empty or unreachable).`,
+    `Done. ${pushed} jobs from ${companiesOk} companies` + (manifest ? "." : ` (${companiesFailed} empty or unreachable).`),
   );
   log.info(`Tip: ${relatedTip(titleKeywords)}`);
   if (pushed > 0) log.info(REVIEW_ASK);
@@ -473,52 +604,6 @@ try {
 /** What a run fetches: a Greenhouse / Lever / Ashby board, or one Workday career site. */
 /** `company`: which of the caller's named companies this board belongs to (a name can mean several boards). */
 type Target = ({ ats: Ats; slug: string } | { ats: "workday"; site: Site }) & { company?: number };
-
-function matches(
-  job: Job | WorkdayJob,
-  f: {
-    remoteOnly: boolean;
-    titleKeywords: string[];
-    locationKeywords: string[];
-    cutoff: number | null;
-  },
-): boolean {
-  // Accept either signal: `remote` is location-derived and precise,
-  // `remoteEligible` is the company's own flag and broader. Both ship in the
-  // record so a caller can tighten this themselves.
-  if (f.remoteOnly && !job.remote && !job.remoteEligible) return false;
-
-  if (f.titleKeywords.length) {
-    const t = job.title.toLowerCase();
-    // Titles use the same rule as locations: keywords of 3 characters or fewer
-    // ("RN", "QA", "PM") match whole words only -- as substrings "RN" matched
-    // "External" and "Vernon" (found 7 Oct 2026).
-    if (!locationMatcher(f.titleKeywords)(t)) return false;
-  }
-
-  if (f.locationKeywords.length) {
-    // Workday jobs can list several locations; any of them counts.
-    const l = [job.location ?? "", ...("additionalLocations" in job ? job.additionalLocations : [])].join(" | ").toLowerCase();
-    if (!locationMatcher(f.locationKeywords)(l)) return false;
-  }
-
-  if (f.cutoff && job.postedAt) {
-    const ts = Date.parse(job.postedAt);
-    // Keep undated roles rather than silently dropping them. A date with no time
-    // (Workday's) gets a day's grace, or a role posted on the cutoff day is dropped.
-    const grace = /^\d{4}-\d{2}-\d{2}$/.test(job.postedAt) ? 86_400_000 : 0;
-    if (Number.isFinite(ts) && ts < f.cutoff - grace) return false;
-  }
-
-  return true;
-}
-
-function payMatches(pay: PayFields, minAnnual: number | undefined, currencies: Set<string>): boolean {
-  if (pay.salaryAnnualMax == null) return false;
-  if (minAnnual && pay.salaryAnnualMax < minAnnual) return false;
-  if (currencies.size && !currencies.has(pay.salaryCurrency ?? "")) return false;
-  return true;
-}
 
 /**
  * Load the curated company registry that ships with the Actor image.
@@ -549,24 +634,4 @@ async function loadCuratedTargets(): Promise<Array<{ ats: Ats; slug: string }>> 
   return SEED_COMPANIES.flatMap((name) =>
     VERIFIED_ATS.map((ats) => ({ ats, slug: name.toLowerCase().replace(/[^a-z0-9]/g, "") })),
   );
-}
-
-/**
- * Location keyword test. Short keywords (state/country codes like "NY", "TX",
- * "UK") must match as whole words: as substrings, "NY" matches "Germany" and
- * "Albany", "CA" matches "Jamaica". Longer keywords match anywhere.
- */
-export function locationMatcher(keywords: string[]): (text: string) => boolean {
-  const tests = keywords
-    .map((k) => k.trim().toLowerCase())
-    .filter(Boolean)
-    .map((k) => {
-      if (k.length > 3) return (t: string) => t.includes(k);
-      const re = new RegExp(`(^|[^a-z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`);
-      return (t: string) => re.test(t);
-    });
-  return (text) => {
-    const t = text.toLowerCase();
-    return tests.some((f) => f(t));
-  };
 }

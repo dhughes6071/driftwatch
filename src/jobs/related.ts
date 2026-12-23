@@ -1,7 +1,6 @@
 /**
- * One line at the end of each run pointing to our other job Actors: the
- * hospital one for clinical searches, the all-in-one index for everything
- * else. Shown in the log and the SUMMARY record; never affects results.
+ * One line at the end of each run: the hospital Actor for clinical searches,
+ * otherwise how to search every company with this one. Shown in the log and the SUMMARY record; never affects results.
  */
 const CLINICAL = /\b(nurse|nursing|rn|lpn|lvn|cna|physician|hospital|clinical|medical|therapist|pharmac|radiolog|sonograph|phlebotom|surgical|paramedic|caregiver|healthcare|health care)\b/i;
 
@@ -9,7 +8,7 @@ export function relatedTip(titleKeywords: string[] = []): string {
   if (titleKeywords.some((k) => CLINICAL.test(k))) {
     return "For hospital roles, US Hospital & Nurse Jobs covers 115,000+ openings at 70+ large US health systems, with unit, shift, per diem and sign-on bonus filters: https://apify.com/viridian_layout_ea2/us-hospital-jobs";
   }
-  return "To search 1.6M+ jobs from 16,000+ companies (Workday, Oracle and 16 more systems) in one run, try the Career Site Jobs API: https://apify.com/viridian_layout_ea2/career-site-jobs-api";
+  return "Leave `companies` empty to search 1.6M+ jobs from 16,000+ companies (Workday, Oracle, Greenhouse and 15 more systems) in one run.";
 }
 
 /** The Store has no reviews link until the first review exists, so this points to the listing. */

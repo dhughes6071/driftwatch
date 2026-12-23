@@ -1,22 +1,21 @@
 # Company Career Site Jobs API: Greenhouse, Lever, Ashby & Workday (with Salaries)
 
-Get **every open job at Stripe, SpaceX, Ramp, Figma and 3,500+ other startups and tech
-companies**, read from the Greenhouse, Lever and Ashby job boards they publish themselves,
-**plus any big employer's Workday career site** (NVIDIA, Salesforce, CVS, Morgan Stanley and
-4,100+ more you can name), so it doesn't break when a page changes. Get job titles, locations, posting dates,
-descriptions, and salaries where the posting states them (nearly half of all jobs), as
-clean JSON, CSV or Excel. You don't need any coding, proxies or servers.
+Search **1.6M+ open jobs from 16,000+ companies' own career sites** in one run: Greenhouse, Lever,
+Ashby, Workday, Oracle, SmartRecruiters, UKG and 11 more hiring systems, collected once a day.
+**Or name your companies** (Stripe, Ramp, NVIDIA, Morgan Stanley) and get their open jobs read live
+from their own job boards. You get job titles, locations, posting dates, descriptions, and pay where
+the posting states it, as clean JSON, CSV or Excel. You don't need any coding, proxies or servers.
 
-**What you get** (5 of the 200 jobs returned by the pre-filled example: engineering roles at
-Stripe, Ramp and NVIDIA, 19 Dec 2026, in under a minute):
+**What you get** (5 of the 200 jobs returned by the pre-filled example: engineering roles in the
+United States, 23 Dec 2026, from 105 companies):
 
 | Title | Company | Location | Pay (per year) | Posted |
 |---|---|---|---|---|
-| Software Engineer, International | Ramp | New York, NY (HQ) | $204,000 – $280,000 | 10 Dec 2026 |
-| Senior Physical AI Data Engineer | NVIDIA | US, CA, Santa Clara | $232,500 – $442,000 | 18 Dec 2026 |
-| Offensive Security Engineer | Stripe | US - Remote | $170,400 – $255,700 | 25 Sep 2026 |
-| Software Engineer, Backend, Billing | Ramp | New York, NY (HQ) | $204,000 – $280,000 | 14 Dec 2026 |
-| Senior Layout Design Engineer | NVIDIA | US, CA, Santa Clara | $116,250 – $221,000 | 18 Dec 2026 |
+| Senior Physical Design Engineer (PnR/EDA) | Intel | US, Arizona, Phoenix | $173,660 – $284,580 | 23 Dec 2026 |
+| Database Reliability Engineer | Cisco | RTP, North Carolina, US | $128,600 – $184,900 | 23 Dec 2026 |
+| Software Engineer, Specs Lenses C++, Level 4 | Snap Inc. | Los Angeles, California | $157,000 – $235,000 | 23 Dec 2026 |
+| Controls Engineer | Ford | Buffalo, NY, United States | $84,480 – $141,360 | 22 Dec 2026 |
+| Senior Automation Engineer, IT | GitLab | Remote, United States | $104,800 – $176,400 | 22 Dec 2026 |
 
 Every row also has the apply link, department, full description and more ([all fields](#output)).
 Pay is filled in only when the posting states it.
@@ -31,7 +30,7 @@ Pay is filled in only when the posting states it.
 
 **Who uses it**
 
-- **Tech job boards.** Startup and engineering roles from the source, with pay.
+- **Job boards.** Roles straight from company career sites, with pay where stated.
 - **Recruiters.** Every open role at a list of target companies in one run, startups and
   Fortune 500 alike.
 - **Salary benchmarking.** Stated pay ranges, including each company's own structured pay
@@ -58,11 +57,13 @@ A daily run that finds 100 new jobs costs about $0.15.
 
 Most job scrapers parse HTML from job boards. HTML changes, so they break.
 
-This reads **documented JSON APIs**. There is no markup to change, no anti-bot
-arms race, and no proxy bill. When a company posts a role, it appears here.
+This reads the job boards' own **JSON feeds**, so there is no page layout to change and no
+proxy bill.
 
+- **Two ways to search** — every company at once from a list refreshed daily, or the companies you
+  name, read live at the moment of the run
 - **Straight from the source** — the company's own board, not a third-party aggregator
-- **One schema across four ATSs** — Greenhouse, Ashby, Lever and Workday normalized identically
+- **One format across 18 hiring systems** — every row has the same fields, whichever system it came from
 - **Workday done properly** — Workday quietly stops counting at 2,000 jobs and repeats page one
   after that; this splits big sites (NVIDIA, Lowe's, TJX) by job category so you get every role
 - **Pay ranges as data** — Ashby's own pay data where the company publishes it, otherwise the
@@ -72,8 +73,7 @@ arms race, and no proxy bill. When a company posts a role, it appears here.
 - **Only what's new, on a schedule** — turn on `onlyNewSinceLastRun` and schedule the run:
   each run skips every job that search has already delivered, so you track new openings
   without paying twice for the same job
-- **Curated registry included** — 3,500+ verified Greenhouse, Lever and Ashby companies, 120,000+
-  open roles, or name your own, including 4,100+ Workday employers we know by name
+- **A varied list when you want one** — `maxJobsPerCompany` stops one big employer filling your results
 - **Simple pricing** — $1.50 per 1,000 jobs delivered, no platform usage on top; `maxJobs` caps the cost per run
 
 ## Pricing
@@ -86,14 +86,14 @@ You pay only for jobs actually delivered to your dataset. Three things set
 what a run can cost:
 
 - **`maxJobs`** — hard cap on results per run. The default of 1,000 costs at most $1.50.
-  Up to 1,000 jobs, it's shared evenly between the companies you name, and places a small
+  When you name companies, up to 1,000 jobs are shared evenly between them, and places a small
   company can't fill go to the others. Runs that return only new jobs aren't split.
 - **Apify free plan:** runs by users on Apify's free plan return up to 200 jobs each.
   Any paid Apify plan removes that cap, at the same $1.50 per 1,000 jobs.
 - **Apify's maximum cost per run** — if your limit is reached mid-run, the
   Actor stops cleanly and keeps everything delivered so far.
 
-Filters (`remoteOnly`, `titleKeywords`, `locationKeywords`, `postedWithinDays`)
+Filters (`remoteOnly`, `titleKeywords`, `locationKeywords`, `postedWithinDays`, `platforms`)
 run before charging, so filtered-out roles are never billed.
 
 ## Output
@@ -123,7 +123,7 @@ run before charging, so filtered-out roles are never billed.
 |---|---|
 | `id` | Stable identifier: `{ats}:{company}:{nativeId}` |
 | `title` | Role title |
-| `company` / `companySlug` | Company (for Workday, `company` is the name, e.g. "Morgan Stanley", and `companySlug` Workday's id, "ms") |
+| `company` / `companySlug` | Company. On Greenhouse, Lever and Ashby both are the board's id ("stripe"); elsewhere `company` is the name ("Morgan Stanley") and `companySlug` the id ("ms") |
 | `location` | Location as published |
 | `remote` | The location text itself says remote — precise |
 | `remoteEligible` | The company's own ATS flag — broader, less precise (see note) |
@@ -137,13 +137,18 @@ run before charging, so filtered-out roles are never billed.
 | `salaryAnnualMin` / `salaryAnnualMax` | The same pay per year (hour × 2,080, week × 52, month × 12) |
 | `salaryText` | Exactly what the pay was read from, so you can check it |
 | `salarySource` | `structured` (the company's own Ashby pay data) or `description` (read from the text) |
-| `companyName`, `additionalLocations`, `country`, `workplaceType` | Workday jobs only: the company's name, every location the role lists, the country, and the company's own Remote / Hybrid / On-site label |
+| `companyName`, `additionalLocations`, `country`, `workplaceType` | Not on Greenhouse, Lever and Ashby jobs read live: the company's name, every location the role lists, the country, and the company's own Remote / Hybrid / On-site label |
 
 ## Examples
 
-**Every remote engineering role across the curated list**
+**Remote engineering roles at every company, at most 5 each**
 ```json
-{ "useCuratedList": true, "remoteOnly": true, "titleKeywords": ["engineer"], "maxJobs": 500 }
+{ "useCuratedList": true, "remoteOnly": true, "titleKeywords": ["engineer"], "maxJobsPerCompany": 5, "maxJobs": 500 }
+```
+
+**This week's nursing jobs in Texas, from Workday and Oracle employers**
+```json
+{ "titleKeywords": ["nurse", "RN"], "locationKeywords": ["Texas", "TX"], "postedWithinDays": 7, "platforms": ["workday", "oracle"] }
 ```
 
 **Specific companies, recent postings only**
@@ -200,7 +205,7 @@ claude mcp add --transport http greenhouse-lever-ashby-jobs "https://mcp.apify.c
 Then ask in plain English, for example:
 
 - *"Get every open role at Stripe, Ramp and Figma posted in the last 7 days, with salaries."*
-- *"Which startups on the curated list have remote engineering roles paying over $180k? Make a table."*
+- *"Which companies have remote engineering roles paying over $180k? Make a table."*
 - *"List Anthropic's open roles by department, titles and links only."*
 - *"Find NVIDIA's and Salesforce's new data engineering roles this week, with pay."*
 
@@ -221,21 +226,26 @@ So we publish both signals rather than picking one and hiding the ambiguity:
 `remoteOnly` matches either. Filter on `remote` alone if you want only
 genuinely location-independent roles.
 
-## Our other job Actors
+## Our hospital jobs Actor
 
-> **Want every Workday employer at once?** This Actor reads the Workday companies you name.
-> To search all of them in one go, use the Career Site Jobs API: it already holds their jobs.
->
-> **Want everything in one search?** Our [Career Site Jobs API](https://apify.com/viridian_layout_ea2/career-site-jobs-api)
-> searches more than 1.6 million jobs from 16,000+ companies across 18 hiring systems at once
-> (Workday, Oracle, Greenhouse, Lever, Ashby and more). The jobs are collected daily, so
-> results come back in seconds.
->
 > **Hiring in healthcare?** [US Hospital & Nurse Jobs](https://apify.com/viridian_layout_ea2/us-hospital-jobs)
 > covers 115,000+ openings at 70+ large US health systems, with unit, shift, per diem / travel
 > and sign-on bonus filters.
 
 ## Notes
+
+**How fresh is it?** Searching every company uses a list collected once a day, so a job posted in the
+last few hours may be missing and one closed today may still show. The run's `SUMMARY` record says when
+the list was collected. Companies you name are read live. To read 3,500+ Greenhouse, Lever and Ashby
+boards live without naming them, turn on `liveScan`. If the daily list is ever unavailable, the run
+reads those boards live instead and says so.
+
+**How much pay data?** About 29% of all jobs state pay. It's far more common on US jobs and on
+Greenhouse, Lever and Ashby.
+
+**Already had a schedule that returns only new jobs across the built-in company list?** It keeps
+reading the same 3,500+ boards, so it won't suddenly bill for thousands of older jobs. To search every
+company, give it a new `monitorName`: its first run returns every current match, up to `maxJobs`.
 
 Name companies however is easiest: `"stripe"`, a job-board link such as
 `"https://jobs.lever.co/veeva"`, or `{"slug": "ramp", "ats": "ashby"}`. Slugs are usually

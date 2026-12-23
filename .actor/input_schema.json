@@ -4,31 +4,21 @@
   "schemaVersion": 1,
   "properties": {
     "useCuratedList": {
-      "title": "Use the curated company list",
+      "title": "Search every company",
       "type": "boolean",
-      "description": "Fetch every company in our verified Greenhouse, Lever and Ashby registry (3,500+ companies, 120,000+ open roles). Workday employers are fetched when you name them below. Turn this off if you only want the companies you name.",
+      "description": "Search 1.6M+ open jobs from 16,000+ companies on Greenhouse, Lever, Ashby, Workday, Oracle and 13 more hiring systems, refreshed once a day, newest first. Applies when you name no companies below. Turn it off if you only want the companies you name.",
       "default": true
     },
     "companies": {
       "title": "Specific companies (optional)",
       "type": "array",
-      "description": "Companies to fetch, in any of these forms: names (\"stripe\", \"NVIDIA\", \"Morgan Stanley\"), job-board or Workday career-site links (\"https://jobs.lever.co/veeva\", \"https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite\"), or objects ({\"slug\": \"ramp\", \"ats\": \"ashby\"}). Leave the ATS out and we'll work out which system each company uses; names also match our list of 4,100+ Workday employers. For a Workday company we don't know by name, paste its career-site link. Overrides the curated list.",
-      "editor": "json",
-      "prefill": [
-        {
-          "slug": "stripe"
-        },
-        {
-          "slug": "ramp",
-          "ats": "ashby"
-        },
-        "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
-      ]
+      "description": "Companies to fetch, in any of these forms: names (\"stripe\", \"NVIDIA\", \"Morgan Stanley\"), job-board or Workday career-site links (\"https://jobs.lever.co/veeva\", \"https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite\"), or objects ({\"slug\": \"ramp\", \"ats\": \"ashby\"}). Leave the ATS out and we'll work out which system each company uses; names also match our list of 4,100+ Workday employers. For a Workday company we don't know by name, paste its career-site link. Named companies are read live from their own job board, instead of searching every company.",
+      "editor": "json"
     },
     "maxJobs": {
       "title": "Maximum jobs to return",
       "type": "integer",
-      "description": "Hard cap on results. This is your main cost control — you are charged per job returned. Up to 1,000 jobs, the limit is shared evenly between the companies you name (not when returning only new jobs). On Apify's free plan, runs return up to 200 jobs; any paid plan removes that cap.",
+      "description": "Hard cap on results. This is your main cost control — you are charged per job returned. When you name companies, a limit of up to 1,000 jobs is shared evenly between the companies you name (not when returning only new jobs). On Apify's free plan, runs return up to 200 jobs; any paid plan removes that cap.",
       "default": 1000,
       "minimum": 1,
       "maximum": 100000
@@ -44,7 +34,9 @@
       "type": "array",
       "description": "Only roles whose title contains one of these (case-insensitive). e.g. \"engineer\", \"designer\". Empty returns every role.",
       "editor": "stringList",
-      "prefill": ["engineer"],
+      "prefill": [
+        "engineer"
+      ],
       "default": []
     },
     "locationKeywords": {
@@ -52,7 +44,67 @@
       "type": "array",
       "description": "Only roles whose location contains one of these (case-insensitive). e.g. \"London\", \"New York\".",
       "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "United States"
+      ]
+    },
+    "platforms": {
+      "title": "Hiring systems",
+      "type": "array",
+      "description": "Only jobs from these hiring systems. Empty searches all of them. Applies when you name no companies.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "greenhouse",
+          "ashby",
+          "lever",
+          "workday",
+          "oracle",
+          "smartrecruiters",
+          "ukg",
+          "workable",
+          "bamboohr",
+          "breezy",
+          "personio",
+          "recruitee",
+          "jobvite",
+          "teamtailor",
+          "phenom",
+          "talentbrew",
+          "taleo",
+          "icims"
+        ],
+        "enumTitles": [
+          "Greenhouse",
+          "Ashby",
+          "Lever",
+          "Workday",
+          "Oracle",
+          "SmartRecruiters",
+          "UKG",
+          "Workable",
+          "BambooHR",
+          "Breezy",
+          "Personio",
+          "Recruitee",
+          "Jobvite",
+          "Teamtailor",
+          "Phenom",
+          "TalentBrew",
+          "Taleo",
+          "iCIMS"
+        ]
+      },
       "default": []
+    },
+    "maxJobsPerCompany": {
+      "title": "Maximum jobs per company",
+      "type": "integer",
+      "description": "Return at most this many jobs from any one company, for a more varied list.",
+      "minimum": 1,
+      "prefill": 5
     },
     "postedWithinDays": {
       "title": "Posted within (days)",
@@ -97,6 +149,12 @@
       "type": "boolean",
       "description": "Turn off for a much smaller, faster dataset when you only need titles, locations, and links.",
       "default": true
+    },
+    "liveScan": {
+      "title": "Read the startup boards live",
+      "type": "boolean",
+      "description": "Instead of the daily list, read 3,500+ Greenhouse, Lever and Ashby boards at the moment of the run. Slower and covers far fewer companies, but includes jobs posted in the last few hours. Applies when you name no companies.",
+      "default": false
     }
   }
 }

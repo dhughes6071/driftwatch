@@ -29,6 +29,9 @@ export interface MonitorFilters {
   onlyWithSalary?: boolean;
   minAnnualSalary?: number;
   salaryCurrencies?: string[];
+  platforms?: string[];
+  maxJobsPerCompany?: number;
+  liveScan?: boolean;
 }
 
 export function monitorKey(f: MonitorFilters, name: string | undefined): string {
@@ -43,6 +46,10 @@ export function monitorKey(f: MonitorFilters, name: string | undefined): string 
     ...(f.onlyWithSalary || f.minAnnualSalary || f.salaryCurrencies?.length
       ? [["pay", !!f.onlyWithSalary, f.minAnnualSalary ?? null, norm(f.salaryCurrencies ?? [])]]
       : []),
+    // Added with the index. Only when set, so older searches keep their key and history.
+    ...(f.platforms?.length || f.maxJobsPerCompany || f.liveScan
+      ? [["index", norm(f.platforms ?? []), f.maxJobsPerCompany ?? null, !!f.liveScan]]
+      : []),
   ]);
   const label = (name ?? "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
   return `${label || "search"}-${createHash("sha256").update(canon + "|" + label).digest("hex").slice(0, 16)}`;
@@ -53,6 +60,8 @@ export interface MonitorState {
   seen: Record<string, string>;
   lastRunAt: string;
   runs: number;
+  /** "index" once the search reads the daily index. Absent: it began on the live boards and stays there (see main.ts). */
+  source?: "index";
 }
 
 export class SeenJobs {
