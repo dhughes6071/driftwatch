@@ -6,7 +6,9 @@ test("end-of-run tip: hospital Actor for clinical searches, searching every comp
   assert.match(relatedTip(["RN", "ICU"]), /us-hospital-jobs/);
   assert.match(relatedTip(["Registered Nurse"]), /us-hospital-jobs/);
   assert.match(relatedTip(["software engineer"]), /Leave `companies` empty/);
-  assert.match(relatedTip([]), /Leave `companies` empty/);
+  assert.match(relatedTip([])!, /Leave `companies` empty/);
+  assert.equal(relatedTip(["engineer"], true), null);
+  assert.match(relatedTip(["RN"], true)!, /us-hospital-jobs/);
   // "rn" inside a word is not a nurse search.
   assert.match(relatedTip(["frontend"]), /Leave `companies` empty/);
 });

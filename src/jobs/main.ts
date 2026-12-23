@@ -560,6 +560,7 @@ try {
     }
   }
 
+  const tip = relatedTip(titleKeywords, !!manifest);
   await Actor.setValue("SUMMARY", {
     jobsReturned: pushed,
     ...(monitor ? { newSinceLastRun: { monitorKey: mKey, firstRun: !prevState, alreadyDeliveredSkipped: alreadyDelivered } } : {}),
@@ -575,7 +576,7 @@ try {
       : { type: "live" },
     ...(freePlanCapped && pushed >= maxJobs ? { freePlan: FREE_PLAN_NOTE } : {}),
     filters: { remoteOnly, titleKeywords, locationKeywords, postedWithinDays, onlyWithSalary, minAnnualSalary, salaryCurrencies, ...(broad ? { platforms } : {}), maxJobsPerCompany },
-    tip: relatedTip(titleKeywords),
+    ...(tip ? { tip } : {}),
     ...(pushed > 0 ? { review: REVIEW_ASK, reviewUrl: REVIEW_URL } : {}),
     ...(noResults ? { noResults } : {}),
     finishedAt: new Date().toISOString(),
@@ -584,7 +585,7 @@ try {
   log.info(
     `Done. ${pushed} jobs from ${companiesOk} companies` + (manifest ? "." : ` (${companiesFailed} empty or unreachable).`),
   );
-  log.info(`Tip: ${relatedTip(titleKeywords)}`);
+  if (tip) log.info(`Tip: ${tip}`);
   if (pushed > 0) log.info(REVIEW_ASK);
   const hitFreeCap = freePlanCapped && pushed >= maxJobs;
   if (hitFreeCap) log.warning(FREE_PLAN_NOTE);

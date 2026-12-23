@@ -4,10 +4,11 @@
  */
 const CLINICAL = /\b(nurse|nursing|rn|lpn|lvn|cna|physician|hospital|clinical|medical|therapist|pharmac|radiolog|sonograph|phlebotom|surgical|paramedic|caregiver|healthcare|health care)\b/i;
 
-export function relatedTip(titleKeywords: string[] = []): string {
+export function relatedTip(titleKeywords: string[] = [], searchedAll = false): string | null {
   if (titleKeywords.some((k) => CLINICAL.test(k))) {
     return "For hospital roles, US Hospital & Nurse Jobs covers 115,000+ openings at 70+ large US health systems, with unit, shift, per diem and sign-on bonus filters: https://apify.com/viridian_layout_ea2/us-hospital-jobs";
   }
+  if (searchedAll) return null;
   return "Leave `companies` empty to search 1.6M+ jobs from 16,000+ companies (Workday, Oracle, Greenhouse and 15 more systems) in one run.";
 }
 
