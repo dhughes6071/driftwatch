@@ -14,6 +14,7 @@
  *   job-with-company -- a job with its company details (instead of `job`)
  */
 import { Actor, log } from "apify";
+import { splitByDetails } from "./charge.ts";
 import { Blocked, Client } from "./client.ts";
 import { classifyUrl, isBlocked, parseCompany, parseSearch, searchUrl, withPage, type Job } from "./wellfound.ts";
 import { restartGuard } from "./resume.ts";
@@ -134,6 +135,16 @@ async function run(input: Input) {
     if (res?.eventChargeLimitReached) budgetReached = true;
   }
 
+  /** Push rows reserved at the details price; the ones whose details failed are charged as plain rows. */
+  async function pushDetailed(rows: Record<string, unknown>[], event: string) {
+    const { full, basic, free } = splitByDetails(rows);
+    await push(full, event);
+    reserved[event] -= basic.length + free.length;
+    reserved[EV_JOB] += basic.length;
+    await push(basic, EV_JOB);
+    if (free.length) await Actor.pushData(free);
+  }
+
   // Company pages: one per startup, shared by every search, a few at a time.
   let active = 0;
   const waiting: (() => void)[] = [];
@@ -192,7 +203,7 @@ async function run(input: Input) {
         // Checked after the await: other companies may have filled the search's cap meanwhile.
         const k = reserve(Math.min(rows.length, Math.max(0, perSearch - got.n)), EV_FULL);
         got.n += k;
-        await push(rows.slice(0, k), EV_FULL);
+        await pushDetailed(rows.slice(0, k), EV_FULL);
       }),
     );
   }

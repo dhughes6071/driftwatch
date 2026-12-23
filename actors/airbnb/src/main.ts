@@ -11,6 +11,7 @@
  * per row that includes the listing page (charged instead of `listing`).
  */
 import { Actor, log } from "apify";
+import { splitByDetails } from "./charge.ts";
 import { Client } from "./client.ts";
 import { isSearchUrl, listingId, parseListing, parseSearch, roomUrl, searchUrl, type SearchListing, type SearchOptions } from "./airbnb.ts";
 import { restartGuard } from "./resume.ts";
@@ -212,7 +213,10 @@ async function run(input: Input) {
     for (const l of fresh.slice(0, k)) seen.add(l.id);
     let rows: Record<string, unknown>[] = fresh.slice(0, k).map((l) => ({ ...l, searchQuery: label, checkIn: base.checkIn ?? null, checkOut: base.checkOut ?? null, currency: base.currency, scrapedAt: stamp() }));
     if (details) rows = await withDetails(rows);
-    await push(rows, event);
+    // Listings whose page failed are charged as plain listings, not at the details price.
+    const { full, basic } = splitByDetails(rows);
+    await push(full, event);
+    await push(basic, "listing");
   }
 
   async function one(c: Client, s: { label: string; opts: SearchOptions }) {

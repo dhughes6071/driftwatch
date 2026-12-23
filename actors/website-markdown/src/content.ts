@@ -220,3 +220,18 @@ export function parseSitemap(xml: string): { urls: string[]; index: boolean } {
   const urls = [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)\s*(?:\]\]>)?\s*<\/loc>/gi)].map((m) => m[1].replace(/&amp;/g, "&"));
   return { urls, index: /<sitemapindex[\s>]/i.test(xml) };
 }
+
+/** The folder a start URL stands for: "/docs/", "/docs/index.html" and "/docs" are all "/docs". */
+export const scopePath = (pathname: string) => pathname.replace(/\/(index\.\w+)?$|\/[^/]*\.(html?|php|aspx?)$/i, "") || "/";
+
+/**
+ * The new folder to stay within when a start URL redirects, or null to keep the old one.
+ * Only on the same site, and never the home page: a deleted page that redirects home
+ * must not turn a small crawl into the whole site.
+ */
+export function movedScope(from: string, to: string): string | null {
+  const a = new URL(from), b = new URL(to);
+  const host = (u: URL) => u.hostname.replace(/^www\./, "");
+  const path = scopePath(b.pathname);
+  return host(a) === host(b) && path !== "/" && path !== scopePath(a.pathname) ? path : null;
+}

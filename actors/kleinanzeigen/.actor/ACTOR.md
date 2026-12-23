@@ -77,7 +77,8 @@ automatically. No login, no API key.
 | Ad (from search pages) | **$1.00 per 1,000 ads** |
 | Ad with details (full description, attributes, all photos, seller) | **$2.50 per 1,000 ads** |
 
-An ad with details is charged once, at that price (not both). Plus Apify's standard run-start
+An ad with details is charged once, at that price (not both). If an ad's page fails, it is charged as
+a plain ad, or free if you gave its link, with a `detailsError` note. Plus Apify's standard run-start
 fee. Paid Apify plans get store discounts. Proxy and compute costs are included. **Maximum ads in
 total** is a hard cap, and Apify's maximum cost per run also works: if your limit is reached
 mid-run, the Actor stops cleanly and keeps everything delivered so far.

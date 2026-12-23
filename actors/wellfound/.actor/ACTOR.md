@@ -72,7 +72,8 @@ LinkedIn, Twitter, total raised, markets and open job count**. No login, no API 
 | Job | **$1.00 per 1,000 jobs** |
 | Job with company details | **$2.00 per 1,000 jobs** |
 
-A job with company details is charged once, at that price (not both). Plus Apify's standard
+A job with company details is charged once, at that price (not both). If the company's page fails,
+it is charged as a plain job, with a `detailsError` note. Plus Apify's standard
 run-start fee. Paid Apify plans get store discounts. Proxy and compute costs are included.
 **Maximum jobs in total** is a hard cap, and Apify's maximum cost per run also works: if your
 limit is reached mid-run, the Actor stops cleanly and keeps everything delivered so far.

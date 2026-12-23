@@ -14,6 +14,7 @@
  *   item-details  -- a listing with its item page (instead of `item`)
  */
 import { Actor, log } from "apify";
+import { splitByDetails } from "./charge.ts";
 import { Blocked, Client } from "./client.ts";
 import { SITES, catalogUrl, classifyUrl, isBlocked, parseCatalog, parseItem, type Listing, type Search } from "./vinted.ts";
 import { restartGuard } from "./resume.ts";
@@ -130,6 +131,16 @@ async function run(input: Input) {
     if (res?.eventChargeLimitReached) budgetReached = true;
   }
 
+  /** Push rows reserved at the details price; the ones whose details failed are charged as plain rows. */
+  async function pushDetailed(rows: Record<string, unknown>[], event: string) {
+    const { full, basic, free } = splitByDetails(rows);
+    await push(full, event);
+    reserved[event] -= basic.length + free.length;
+    reserved[EV_ITEM] += basic.length;
+    await push(basic, EV_ITEM);
+    if (free.length) await Actor.pushData(free);
+  }
+
   // Item pages: a shared pool per country.
   let active = 0;
   const waiting: (() => void)[] = [];
@@ -177,7 +188,7 @@ async function run(input: Input) {
         return { ...it, ...ctx, detailsError: d ? d.error : "item no longer exists", scrapedAt: now() };
       }),
     );
-    await push(rows, EV_DETAILS);
+    await pushDetailed(rows, EV_DETAILS);
     return k;
   }
 

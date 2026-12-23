@@ -8,7 +8,7 @@
       "type": "array",
       "editor": "stringList",
       "prefill": [
-        "https://docs.apify.com/academy/web-scraping-for-beginners"
+        "https://docs.apify.com/academy/scraping-basics-javascript"
       ],
       "description": "Websites or sections to crawl. The crawler follows links on the same site, staying under each start URL's path unless you turn that off."
     },

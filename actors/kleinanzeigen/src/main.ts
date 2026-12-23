@@ -14,6 +14,7 @@
  *   ad-details  -- an ad with its ad page (instead of `ad`)
  */
 import { Actor, log } from "apify";
+import { splitByDetails } from "./charge.ts";
 import { Blocked, Client } from "./client.ts";
 import { KA, adIdOf, isBlocked, isSearchLink, keywordUrl, pageUrl, parseAd, parseSearch, type Ad } from "./ka.ts";
 import { restartGuard } from "./resume.ts";
@@ -128,6 +129,16 @@ async function run(input: Input) {
     if (res?.eventChargeLimitReached) budgetReached = true;
   }
 
+  /** Push rows reserved at the details price; the ones whose details failed are charged as plain rows. */
+  async function pushDetailed(rows: Record<string, unknown>[], event: string) {
+    const { full, basic, free } = splitByDetails(rows);
+    await push(full, event);
+    reserved[event] -= basic.length + free.length;
+    reserved[EV_AD] += basic.length;
+    await push(basic, EV_AD);
+    if (free.length) await Actor.pushData(free);
+  }
+
   let active = 0;
   const waiting: (() => void)[] = [];
   async function adPage(url: string) {
@@ -165,7 +176,7 @@ async function run(input: Input) {
         return { ...a, ...ctx, detailsError: d ? d.error : "ad no longer online", scrapedAt: now() };
       }),
     );
-    await push(rows, EV_DETAILS);
+    await pushDetailed(rows, EV_DETAILS);
   }
 
   const summary: Record<string, unknown>[] = [];

@@ -126,7 +126,7 @@
       "title": "Full product details",
       "type": "boolean",
       "default": false,
-      "description": "Open each product's page for seller, availability, delivery, sales rank, rating breakdown, bullet points, description, all images, variants and specs. Charged as a product with details ($3 per 1,000 on amazon.com, $6 on other marketplaces) instead of a search row."
+      "description": "Open each product's page for seller, availability, delivery, sales rank, bullet points, description, all images, variants and specs. Charged as a product with details ($3 per 1,000 on amazon.com, $6 on other marketplaces) instead of a search row. Amazon often blocks product pages: a search product whose page fails is charged as a plain row."
     },
     "maxResults": {
       "title": "Maximum products in total",
