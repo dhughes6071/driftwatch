@@ -44,7 +44,14 @@ const ATS_CONCURRENCY = 8;
 const LIMIT = process.env.CRAWL_LIMIT ? Number(process.env.CRAWL_LIMIT) : Infinity;
 /** Catch-up runs for newly added systems: CRAWL_ONLY=workable,jobvite. Others keep last night's rows (purge is 3 days). */
 const ONLY = process.env.CRAWL_ONLY ? new Set(process.env.CRAWL_ONLY.split(",").map((s) => s.trim())) : null;
-const wanted = (...systems: string[]) => !ONLY || systems.some((s) => ONLY.has(s));
+/**
+ * Systems the nightly run skips and source-drops.ts doesn't alert on. Their registry files stay, and their
+ * roles leave the published index within 7 days (company-runs.ts). CRAWL_ONLY still reaches them.
+ *   rippling: since 18 Dec 2026 ats.rippling.com answers with a bot check. We don't work around those.
+ */
+export const PAUSED: ReadonlySet<string> = new Set(["rippling"]);
+export const isWanted = (system: string, only: ReadonlySet<string> | null) => (only ? only.has(system) : !PAUSED.has(system));
+const wanted = (system: string) => isWanted(system, ONLY);
 
 // ------------------------------------------------------------------ database
 
@@ -344,10 +351,13 @@ export async function crawl() {
   // registry each. `build` (which may fetch a detail) runs only for new roles.
   const small: Record<string, { companies: number; jobs: number }> = {};
   for (const src of SMALL_SOURCES) {
-    if (!wanted(src.ats)) continue;
+    if (!wanted(src.ats)) {
+      if (!ONLY) log(`${src.ats}: paused, skipped`);
+      continue;
+    }
     const companies = readRegistry<{ id: string; name: string }>(`actors/career-jobs/sources/${src.registry ?? src.ats}.json`);
     if (!companies.length) continue;
-    small[src.ats] = { companies: 0, jobs: 0 };
+    small[src.ats] ??= { companies: 0, jobs: 0 }; // iCIMS has two adapters: add them up, don't start over
     log(`${src.ats}: ${companies.length} companies`);
     await pool(companies, 8, async ({ id: co, name }) => {
       const company = (src.companyKey?.(co) ?? co).toLowerCase();

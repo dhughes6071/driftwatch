@@ -1,7 +1,7 @@
-# Ashby Jobs API — 31K Jobs from 1,300+ Companies + Salaries
+# Ashby Jobs API — 29K Jobs from 1,200+ Companies + Salaries
 
-Search **every open job on Ashby** (`jobs.ashbyhq.com`) in seconds: more than 31,000 roles
-from 1,300+ companies, including OpenAI, Notion, Ramp, Snowflake, Harvey, ClickHouse, Airwallex
+Search **every open job on Ashby** (`jobs.ashbyhq.com`) in seconds: more than 29,000 roles
+from 1,200+ companies, including OpenAI, Notion, Ramp, Snowflake, Harvey, ClickHouse, Airwallex
 and Skydio, refreshed every night. Get job titles, companies, locations, posting dates,
 descriptions, and **salaries on 43% of jobs**, as clean JSON, CSV or Excel. You don't need any
 coding, company lists, proxies or servers.
@@ -61,7 +61,7 @@ since this search last ran, so you never pay twice for the same job.
 ## Why this one
 
 - **No company list needed.** Other Ashby scrapers make you supply the companies. This one
-  already knows 1,300+ of them, so a search covers all of Ashby at once. Want only a few
+  already knows 1,200+ of them, so a search covers all of Ashby at once. Want only a few
   companies? Use `companyKeywords`.
 - **Fast.** Every Ashby job board is collected once a day into an index, so a search doesn't
   crawl 1,300 sites while you wait. A typical search finishes in 10–30 seconds.
@@ -121,8 +121,8 @@ billed for compute separately.
 | `indexedAt` | When the index this run read was built |
 
 Need more than Ashby? The same fields come from our
-[Career Site Jobs API](https://apify.com/viridian_layout_ea2/career-site-jobs-api) (1.8M jobs
-from 19 hiring systems) and our live
+[Career Site Jobs API](https://apify.com/viridian_layout_ea2/career-site-jobs-api) (1.6M+ jobs
+from 18 hiring systems) and our live
 [Greenhouse, Lever & Ashby Jobs API](https://apify.com/viridian_layout_ea2/company-career-site-jobs).
 
 ## Examples

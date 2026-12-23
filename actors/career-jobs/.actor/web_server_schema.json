@@ -127,7 +127,7 @@
             "name": "sources",
             "in": "query",
             "required": false,
-            "description": "Limit to some systems. Leave empty for all.",
+            "description": "Limit to some systems. Leave empty for all. \"rippling\" is paused and returns no jobs.",
             "schema": {
               "type": "array",
               "items": {

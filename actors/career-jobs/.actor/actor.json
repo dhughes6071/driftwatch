@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "career-site-jobs-api",
   "title": "Career Site Jobs API: Workday, Greenhouse, Lever, Ashby & More",
-  "description": "Career site jobs from 19,000+ companies (Workday, Oracle, Greenhouse, SmartRecruiters, UKG + 14 more): 1.8M+ open jobs, refreshed daily. Pay on 29% of jobs. Filter by title, location or salary, or get only new jobs each run.",
+  "description": "Career site jobs from 16,000+ companies (Workday, Oracle, Greenhouse, SmartRecruiters, UKG + 13 more): 1.6M+ open jobs, refreshed daily. Pay on 29% of jobs. Filter by title, location or salary, or get only new jobs each run.",
   "version": "0.1",
   "buildTag": "latest",
   "dockerfile": "./Dockerfile",

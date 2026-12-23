@@ -1,7 +1,7 @@
 /**
  * Apify Actor entry point -- "Career Site Jobs API".
  *
- * Searches a daily index of every open role on 19,000+ companies' own career
+ * Searches a daily index of every open role on 16,000+ companies' own career
  * sites (Workday, Oracle, SmartRecruiters, UKG, Greenhouse and 10 more) and
  * returns the matches in seconds. The index is built by crawler/ on the owner's machine and read
  * here through signed, read-only links -- see src/format.ts for the layout.

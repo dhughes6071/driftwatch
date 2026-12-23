@@ -1,7 +1,7 @@
 # Career Site Jobs API: Workday, Greenhouse, Lever, Ashby & More
 
-Search **more than 1.8 million open jobs from 19,000+ companies' own career sites** (not job boards)
-in seconds. Workday, Oracle, Greenhouse, Lever and 15 more hiring systems, refreshed every
+Search **more than 1.6 million open jobs from 16,000+ companies' own career sites** (not job boards)
+in seconds. Workday, Oracle, Greenhouse, Lever and 14 more hiring systems, refreshed every
 night. Get job titles, companies, locations, posting dates, descriptions, and salaries where
 the posting states them (more than 500,000 jobs), as clean JSON, CSV or Excel. You don't
 need any coding, proxies or servers.
@@ -53,7 +53,7 @@ Large employers hire through Workday (NVIDIA, Salesforce, CVS, Lowe's, Morgan St
 Oracle Recruiting Cloud (JPMorgan Chase, Marriott, Kroger, Hilton, Macy's); mid-size and global
 companies through SmartRecruiters (Bosch, Domino's, Accor), UKG (Buc-ee's, Big 5 Sporting
 Goods, Ollie's) or Jobvite (JBS, Pilgrim's, MedVet); startups and small businesses through
-Greenhouse, Workable, Ashby, Lever, BambooHR, Rippling, Breezy, Personio, Teamtailor and
+Greenhouse, Workable, Ashby, Lever, BambooHR, Breezy, Personio, Teamtailor and
 Recruitee. Large US hospital systems are included too, such as Ascension, SSM Health, Sutter
 Health, CommonSpirit, Kaiser Permanente, Baylor Scott & White, Duke Health, BJC HealthCare,
 MedStar Health, Emory Healthcare and Texas Health Resources, including the ones on Phenom,
@@ -62,25 +62,28 @@ output fields.
 
 | System | Jobs |
 |---|---:|
-| Workday | 860,000+ |
-| Oracle Recruiting Cloud | 300,000+ |
-| SmartRecruiters | 220,000+ |
-| UKG Pro (UltiPro) | 108,000+ |
-| Greenhouse | 89,000+ |
+| Workday | 810,000+ |
+| Oracle Recruiting Cloud | 290,000+ |
+| SmartRecruiters | 210,000+ |
+| UKG Pro (UltiPro) | 100,000+ |
+| Greenhouse | 66,000+ |
 | Workable | 63,000+ |
-| Ashby | 32,000+ |
-| BambooHR | 27,000+ |
-| Breezy HR | 19,000+ |
+| Ashby | 29,000+ |
+| BambooHR | 25,000+ |
+| Breezy HR | 16,000+ |
 | Personio | 12,000+ |
 | Recruitee | 12,000+ |
-| Jobvite | 10,000+ |
-| TalentBrew career sites | 10,000+ |
-| Teamtailor | 10,000+ |
-| Rippling | 9,500+ |
-| iCIMS (Jibe career sites and iCIMS career portals) | 8,500+ |
+| Jobvite | 9,500+ |
+| TalentBrew career sites | 9,000+ |
+| Teamtailor | 9,500+ |
+| iCIMS (Jibe career sites and iCIMS career portals) | 8,500+ (temporarily missing, see below) |
 | Phenom career sites | 6,000+ |
-| Lever | 3,000+ |
-| Taleo | 700+ |
+| Lever | 2,700+ |
+| Taleo | 800+ |
+
+**Temporarily missing (since 17 December 2026):** iCIMS, the vendor behind some hospital career
+sites, has an outage. Jobs at BJC HealthCare, MedStar Health, Emory Healthcare, Novant Health,
+OSF HealthCare and Piedmont Healthcare are missing until those sites are back.
 
 *Counts from the 19 Oct 2026 index; they change daily.*
 
@@ -111,7 +114,7 @@ A daily run that finds 100 new jobs costs about $0.40 at $4 per 1,000 ($0.20 unt
   pay-transparency laws apply — state a salary or hourly rate. It's extracted into
   `salaryMin` / `salaryMax` / `salaryCurrency` / `salaryPeriod`, annualised into
   `salaryAnnualMin` / `salaryAnnualMax`, and filterable. Each system's own structured pay data
-  is used where it exists (Ashby, Rippling, UKG, Recruitee, and the pay fields of Breezy and BambooHR).
+  is used where it exists (Ashby, UKG, Recruitee, and the pay fields of Breezy and BambooHR).
 - **Only what's new, on a schedule.** Turn on `onlyNewSinceLastRun` and schedule the search
   daily: each run returns only roles added since the last one, so you never pay twice for
   the same job.
@@ -143,7 +146,7 @@ billed for compute separately.
 | `onlyWithSalary` | Only roles whose posting states pay. |
 | `minAnnualSalary` | Only roles whose pay range reaches at least this per year, in the job's own currency (hourly × 2,080, monthly × 12). |
 | `salaryCurrencies` | Only roles paying in these currencies, e.g. `USD`, `GBP`. |
-| `sources` | Limit to any of the 19 systems (`workday`, `oracle`, `smartrecruiters`, `ukg`, `greenhouse`, `workable`, `ashby`, `lever`, `bamboohr`, `breezy`, `personio`, `rippling`, `teamtailor`, `recruitee`, `jobvite`, `phenom`, `icims`, `talentbrew`, `taleo`). |
+| `sources` | Limit to any of the 18 systems (`workday`, `oracle`, `smartrecruiters`, `ukg`, `greenhouse`, `workable`, `ashby`, `lever`, `bamboohr`, `breezy`, `personio`, `teamtailor`, `recruitee`, `jobvite`, `phenom`, `icims`, `talentbrew`, `taleo`). |
 | `includeDescription` | Adds the job description as plain text (up to 8,000 characters). |
 | `maxJobs` / `maxJobsPerCompany` | Caps on results, and your cost control. |
 
@@ -165,7 +168,7 @@ billed for compute separately.
 | `salaryText` / `salarySource` | The text it came from ("$120,000 - $150,000"), and whether it was published as data (`structured`) or read from the description |
 | `url` | Apply link on the company's own career site |
 | `description` | Plain-text description (optional) |
-| `ats` | Which of the 19 systems the role came from (e.g. `workday`, `greenhouse`, `phenom`, `icims`) |
+| `ats` | Which of the 18 systems the role came from (e.g. `workday`, `greenhouse`, `phenom`, `icims`) |
 | `indexedAt` | When the index this run read was built |
 
 The field names match our [Workday](https://apify.com/viridian_layout_ea2/workday-jobs-scraper)

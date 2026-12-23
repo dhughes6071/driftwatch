@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import Database from "better-sqlite3";
-import { findDrops, isFullRun, notRecovered, readRuns, sourceCounts, type RunStats } from "../crawler/source-drops.ts";
+import { isWanted } from "../crawler/crawl.ts";
+import { findDrops, isFullRun, notRecovered, readRuns, sourceCounts, usualCount, type RunStats } from "../crawler/source-drops.ts";
 
 const normal = (workday = 780_000, extra: Partial<RunStats> = {}): RunStats => ({
   workdayJobs: workday,
@@ -27,6 +28,20 @@ test("usual is a median, so one bad night does not hide a second one", () => {
   assert.equal(findDrops(normal(50_000), history)[0]?.source, "workday");
   // ...and the night after the bad one, a normal count is fine.
   assert.deepEqual(findDrops(normal(778_650), history), []);
+});
+
+test("Dec 2026: a long outage keeps alerting, and recovery clears it", () => {
+  const night = (rippling: number) => normal(780_000, { small: { rippling: { jobs: rippling } } });
+  const before = [9_392, 9_423, 9_435, 9_468, 9_474, 9_467, 9_400].map(night);
+  const outage = [61, 136, 466, 26, 65].map(night);
+  assert.deepEqual(findDrops(night(17), [...outage, ...before]), [{ source: "rippling", jobs: 17, usual: 9_435 }]);
+  assert.equal(findDrops(night(17), [...Array(30).fill(night(20)), ...before])[0]?.usual, 9_435);
+  assert.deepEqual(findDrops(night(9_300), [...outage, ...before]), []);
+});
+
+test("usual follows a source that grows or shrinks gradually", () => {
+  assert.equal(usualCount([4_000, 4_000, 4_000, 4_000, 4_000, 6_000, 9_000]), 4_000);
+  assert.equal(usualCount([20_000, 20_000, 20_000, 20_000, 9_000, 9_000]), 20_000);
 });
 
 test("a source missing from the latest run counts as zero; a new or tiny source is not judged", () => {
@@ -77,4 +92,11 @@ test("a catch-up run clears only the source it brought back", () => {
   assert.deepEqual(notRecovered(drops, [catchUp]).map((d) => d.source), ["ukg"]);
   // A catch-up that also came back short clears nothing.
   assert.equal(notRecovered(drops, [{ ...catchUp, workdayJobs: 50_000 }]).length, 2);
+});
+
+test("a paused system is skipped at night but CRAWL_ONLY still reaches it", () => {
+  assert.equal(isWanted("rippling", null), false);
+  assert.equal(isWanted("icims", null), true);
+  assert.equal(isWanted("rippling", new Set(["rippling"])), true);
+  assert.equal(isWanted("icims", new Set(["rippling"])), false);
 });

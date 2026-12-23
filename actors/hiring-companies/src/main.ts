@@ -1,8 +1,8 @@
 /**
  * Apify Actor entry point -- "Companies Hiring For Any Role".
  *
- * Reads the same daily index as our Career Site Jobs API (1.7M+ open roles on
- * 19,000+ companies' own career sites) and rolls it up into one record per
+ * Reads the same daily index as our Career Site Jobs API (1.6M+ open roles on
+ * 16,000+ companies' own career sites) and rolls it up into one record per
  * company: how many roles match the search, how many are new, how big the
  * company's hiring is overall, where and in which departments. Built for
  * sales and recruiting teams who want accounts, not job ads.

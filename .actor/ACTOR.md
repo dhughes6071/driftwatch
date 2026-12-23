@@ -227,12 +227,12 @@ genuinely location-independent roles.
 > To search all of them in one go, use the Career Site Jobs API: it already holds their jobs.
 >
 > **Want everything in one search?** Our [Career Site Jobs API](https://apify.com/viridian_layout_ea2/career-site-jobs-api)
-> searches more than 1.8 million jobs from 19,000+ companies across 19 hiring systems at once
+> searches more than 1.6 million jobs from 16,000+ companies across 18 hiring systems at once
 > (Workday, Oracle, Greenhouse, Lever, Ashby and more). The jobs are collected daily, so
 > results come back in seconds.
 >
 > **Hiring in healthcare?** [US Hospital & Nurse Jobs](https://apify.com/viridian_layout_ea2/us-hospital-jobs)
-> covers 128,000+ openings at 78 large US health systems, with unit, shift, per diem / travel
+> covers 115,000+ openings at 70+ large US health systems, with unit, shift, per diem / travel
 > and sign-on bonus filters.
 
 ## Notes
