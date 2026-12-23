@@ -104,6 +104,19 @@ test("descriptions are picked out exactly, whatever they contain", () => {
   assert.equal(pickDescriptions(Buffer.from(JSON.stringify(all, null, 2)), new Set(["b"])).get("b"), all.b);
 });
 
+test("out of time: a stuck download does not hold back the jobs that are ready", async () => {
+  const s = setup([[job(1), job(2)]]);
+  let late = false;
+  setTimeout(() => (late = true), 100).unref();
+  const got: string[] = [];
+  let taken = 0;
+  await searchIndex(s.manifest, {
+    cutoff: null, platforms: [], includeDescription: true, late: () => late, stopped: () => taken >= 2,
+    accept: () => (taken++, true), deliver: async (r) => void got.push(...r.map((x) => x.id)),
+  }, (u) => (u === "b" ? new Promise(() => {}) : s.fetcher(u)));
+  assert.deepEqual(got, ["greenhouse:acme:1"]);
+});
+
 test("platform filter", async () => {
   const s = setup([[job(1), job(2, { id: "workday:ms:2", ats: "workday" })]]);
   await s.run(10, { platforms: ["workday"] });

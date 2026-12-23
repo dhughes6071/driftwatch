@@ -254,7 +254,7 @@ async function deliverTaken(
   const ready = new Set(without);
   const queue = [...byChunk];
   byChunk.clear();
-  await Promise.all(
+  const reading = Promise.all(
     Array.from({ length: Math.min(run.lowMemory ? 1 : DESC_CONCURRENCY, queue.length) }, async () => {
       while (queue.length && !run.late()) {
         const [chunk, records] = queue.shift()!;
@@ -265,6 +265,17 @@ async function deliverTaken(
       }
     }),
   );
+  // Out of time, a download still under way must not hold back the rows that are ready.
+  let timer: NodeJS.Timeout | undefined;
+  const outOfTime = new Promise<void>((res) => {
+    timer = setInterval(() => run.late() && res(), 200);
+  });
+  try {
+    await Promise.race([reading, outOfTime]);
+  } finally {
+    clearInterval(timer);
+  }
+  reading.catch(() => {}); // left behind when out of time
   // Out of time: rows whose description was not read are left out (and not charged) rather than sent half-empty.
   await run.deliver(ordered ? order.filter((r) => ready.has(r)) : without);
 }

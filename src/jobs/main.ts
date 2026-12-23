@@ -269,8 +269,11 @@ try {
     pushing = pushing.then(async () => {
       for (let i = 0; i < records.length && !budgetReached; i += PUSH_BATCH) {
         const chunk = records.slice(i, i + PUSH_BATCH);
+        // Counted before the push: chargedCount also counts Apify's own per-row event, so a run that
+        // delivered 22 jobs reported 44 and could remember undelivered jobs as delivered (23 Dec 2026).
+        const allowed = Actor.getChargingManager().calculateMaxEventChargeCountWithinLimit(EVENT_JOB);
         const charge = await Actor.pushData(chunk, EVENT_JOB);
-        const delivered = charge?.eventChargeLimitReached ? charge.chargedCount : chunk.length;
+        const delivered = Math.min(chunk.length, allowed);
         if (charge?.eventChargeLimitReached) {
           budgetReached = true;
           log.info("Caller's charging limit reached -- stopping cleanly.");
