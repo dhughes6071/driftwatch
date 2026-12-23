@@ -180,6 +180,8 @@ their ratings and how many were bought last month."*
   sees without logging in.
 - Amazon sometimes shows a bot check. The Actor never solves it; it asks again from another IP, and
   marks products it still can't open with a `detailsError` note (see **Pricing**).
+- **Sometimes Amazon blocks a whole search**, and the run ends as failed with no products. You are
+  not charged for any products then, only Apify's small run-start fee. Running it again often works.
 - Customer review texts need an Amazon login and are not included; star ratings and
   rating counts are.
 - Prices are what Amazon shows a visitor from that country at that moment; some products show
