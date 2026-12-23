@@ -1,9 +1,8 @@
-# Wellfound Jobs Scraper
+# Wellfound (AngelList) Jobs Scraper — Startup Salary & Equity
 
 Get **startup jobs from Wellfound** (formerly AngelList Talent) as clean JSON, CSV or Excel, by
-**role, city or remote**. Every job comes with the **salary range and equity range as numbers**,
-remote policy, locations, years of experience, job type, posting date and the **full job
-description**, plus the startup's **size, stage and badges** (YC funded, recently funded, top
+**role, city or remote**. You get the **salary range and equity range as numbers** where the startup
+gives them, remote policy, locations, years of experience, job type and posting date, plus the startup's **size, stage and badges** (YC funded, recently funded, top
 investors, valuation). Turn on **company details** to add each startup's **website, domain,
 LinkedIn, Twitter, total raised, markets and open job count**. No login, no API key.
 
@@ -19,7 +18,7 @@ LinkedIn, Twitter, total raised, markets and open job count**. No login, no API 
 - **Job seekers and job boards:** startup jobs with real salary and equity numbers.
 - **Salary research:** salary and equity ranges by role, city and company stage.
 
-**A real result** (data scientist in San Francisco, with company details; description shortened):
+**A real result** (data scientist in San Francisco, with company details):
 
 ```json
 {
@@ -34,7 +33,6 @@ LinkedIn, Twitter, total raised, markets and open job count**. No login, no API 
   "salaryMax": 174000,
   "salaryCurrency": "$",
   "postedAt": "2026-06-04T21:23:42.000Z",
-  "description": "### **The Data Team @ Pave**\n\nData is truly at the heart of what we do here at Pave …",
   "companyName": "Pave",
   "companyTagline": "Plan, communicate, and benchmark your compensation in real-time",
   "companySize": "51-200",
@@ -103,7 +101,8 @@ limit is reached mid-run, the Actor stops cleanly and keeps everything delivered
 | `remote`, `remotePolicy`, `locations`, `remoteLocations` | Where |
 | `salaryText`, `salaryMin`, `salaryMax`, `salaryCurrency` | Salary |
 | `equityText`, `equityMin`, `equityMax`, `compensation` | Equity (percent) and the original text |
-| `yearsExperienceMin`, `yearsExperienceMax`, `postedAt`, `description`, `source` | Details |
+| `yearsExperienceMin`, `yearsExperienceMax`, `postedAt`, `source` | Details |
+| `description` | A short description, only on the extra jobs that `allCompanyJobs` or a company link adds. Wellfound's search pages no longer include descriptions, so it is empty on searched jobs. |
 | `companyName`, `companyUrl`, `companyLogo`, `companyTagline`, `companySize`, `companyStage`, `companyBadges` | The startup |
 | `companyWebsite`, `companyDomain`, `companyLinkedIn`, `companyTwitter`, `companyTotalRaised`, `companyMarkets`, `companyLocations`, `companyTypes`, `companyOpenJobs` | With company details |
 | `matchedSearch`, `searchQuery`, `detailsError`, `scrapedAt` | Context |

@@ -1,4 +1,4 @@
-# Substack Scraper
+# Substack Scraper — Posts, Comments, Full Text & Newsletters
 
 Get **posts from any Substack newsletter** as clean JSON, CSV or Excel, including newsletters on
 **custom domains**: title, subtitle, date, authors, tags, **likes, comments, restacks**, word count,
