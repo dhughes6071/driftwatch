@@ -28,6 +28,7 @@ import { restartGuard } from "./resume.ts";
 import { FAIR_SHARE_MAX_JOBS, FairShare } from "./fair.ts";
 import { FREE_PLAN_NOTE, jobLimit } from "./plan.ts";
 import { companyList, parseCompanyEntry, textList } from "./targets.ts";
+import { greenhouseBudget } from "./strict-fetch.ts";
 import { MONITOR_STORE, SeenJobs, monitorKey, type MonitorState } from "./monitor.ts";
 import { WorkdayClient, fetchWorkdaySite, workdaySitesNamed, type Site, type WorkdayJob } from "./workday-source.ts";
 
@@ -314,7 +315,9 @@ try {
    * guarantees progress whatever the network does, and the watchdog names
    * anything slow so it shows up in the log.
    */
-  const COMPANY_TIMEOUT_MS = 60_000; // the biggest boards (Databricks, Zscaler) need ~30 s to parse on a 1 GB run's quarter CPU
+  // The biggest boards (Databricks, Zscaler) need ~30 s to parse on a 1 GB run's quarter CPU, and a Greenhouse
+  // board may first wait up to a minute, twice, for its rate limit (strict-fetch.ts).
+  const COMPANY_TIMEOUT_MS = 180_000;
   const inflight = new Map<string, number>();
   const watchdog = setInterval(() => {
     const slow = [...inflight].filter(([, at]) => Date.now() - at > COMPANY_TIMEOUT_MS).map(([k]) => k);
@@ -490,6 +493,7 @@ try {
       if (pending.length >= PUSH_BATCH) await flush();
       if (searched % 200 === 0) log.info(`progress: ${accepted}/${maxJobs} jobs, ${searched}/${targets.length} boards searched`);
     }
+    greenhouseBudget.close(); // full: don't sit out the minute for boards nobody needs
   }
 
   const scan: Promise<unknown> = manifest ? readIndex(manifest) : Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -529,6 +533,10 @@ try {
 
   if (manifest) companiesOk = perCompany.size;
 
+  // Refused requests used to pass silently as "no jobs" (15-25 Dec 2026: 4 in 10 Greenhouse jobs missing from broad scans).
+  const unanswered = greenhouseBudget.unanswered;
+  if (unanswered) log.warning(`Greenhouse did not answer ${unanswered} request(s) in time, so some of its jobs may be missing from this run.`);
+
   // A run that delivers nothing says why, in the log and its status message, instead of a bare "0 jobs".
   const nothingNew = !!monitor && alreadyDelivered > 0;
   const noResults =
@@ -566,6 +574,7 @@ try {
     ...(monitor ? { newSinceLastRun: { monitorKey: mKey, firstRun: !prevState, alreadyDeliveredSkipped: alreadyDelivered } } : {}),
     companiesWithJobs: companiesOk,
     companiesEmptyOrUnreachable: companiesFailed,
+    ...(unanswered ? { greenhouseRequestsUnanswered: unanswered } : {}),
     stoppedBecause: budgetReached
       ? "charging_limit"
       : pushed >= maxJobs
