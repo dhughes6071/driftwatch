@@ -157,7 +157,7 @@ def main():
     }] if insights else [])
 
     # ---- rankings: run the tracker, keep its latest date
-    subprocess.run(["python3", os.path.join(ROOT, "scripts", "store_rankings.py")], check=True, capture_output=True)
+    subprocess.run(["python3", os.path.join(ROOT, "scripts", "store_rankings.py")], check=True, stdout=subprocess.DEVNULL)  # its errors stay visible
     rk = list(csv.DictReader(open(os.path.join(ROOT, "research", "data", "store_rankings.csv"))))
     last = max(r["date"] for r in rk)
     write("rankings.json", [{"key": f"{r['query']} | {labels.get(r['actor'], r['actor']) or 'none'}",

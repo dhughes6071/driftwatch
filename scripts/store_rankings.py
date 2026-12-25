@@ -2,7 +2,7 @@
 
   python3 scripts/store_rankings.py            # prints and appends to research/data/store_rankings.csv
 """
-import csv, datetime, json, os, urllib.parse, urllib.request
+import csv, datetime, http.client, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 USER = "viridian_layout_ea2"
 QUERIES = ["jobs", "job scraper", "jobs api", "job listings", "greenhouse", "lever jobs", "ashby", "ashby jobs", "workday",
@@ -35,10 +35,28 @@ QUERIES = ["jobs", "job scraper", "jobs api", "job listings", "greenhouse", "lev
            "dice", "dice jobs", "tech jobs", "kleinanzeigen", "ebay kleinanzeigen", "truth social", "truth social scraper"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "research", "data", "store_rankings.csv")
 
+WAITS = [2, 5, 15, 30]  # seconds before each retry
+
+
+def search(q):
+    """One Store search. Network errors, 429s, 5xx and broken replies are retried; other HTTP errors are not."""
+    url = "https://api.apify.com/v2/store?" + urllib.parse.urlencode({"search": q, "limit": 100})
+    for wait in WAITS + [None]:
+        try:
+            with urllib.request.urlopen(url, timeout=30) as res:
+                return json.load(res)
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            permanent = isinstance(e, urllib.error.HTTPError) and e.code != 429 and e.code < 500
+            if permanent or wait is None:
+                raise RuntimeError(f"Store search {q!r} failed: {e!r}") from e
+            print(f"Store search {q!r}: {e!r}, retrying in {wait}s", file=sys.stderr)
+            time.sleep(wait)
+
+
 today = datetime.date.today().isoformat()
 rows = []
 for q in QUERIES:
-    r = json.load(urllib.request.urlopen("https://api.apify.com/v2/store?" + urllib.parse.urlencode({"search": q, "limit": 100})))
+    r = search(q)
     items = r["data"]["items"]
     hits = [(i + 1, a["name"]) for i, a in enumerate(items) if a["username"] == USER]
     for rank, name in hits or [(None, None)]:
