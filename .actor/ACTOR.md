@@ -237,8 +237,13 @@ genuinely location-independent roles.
 **How fresh is it?** Searching every company uses a list collected once a day, so a job posted in the
 last few hours may be missing and one closed today may still show. The run's `SUMMARY` record says when
 the list was collected. Companies you name are read live. To read 3,500+ Greenhouse, Lever and Ashby
-boards live without naming them, turn on `liveScan`. If the daily list is ever unavailable, the run
+boards live without naming them, turn on `liveScan`: it takes about five minutes, because Greenhouse
+limits how fast its boards can be read, so give the run at least 10 minutes. If the daily list is ever unavailable, the run
 reads those boards live instead and says so.
+
+**Temporarily missing (since 17 December 2026):** iCIMS, the vendor behind some large employers' career
+sites, took its systems offline, so its jobs can't be collected. They return to the daily list once
+iCIMS is back.
 
 **How much pay data?** About 29% of all jobs state pay. It's far more common on US jobs and on
 Greenhouse, Lever and Ashby.
