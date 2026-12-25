@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { globToRegex, pageContent, parseSitemap, robotsAllows, sitemapsInRobots } from "../src/content.ts";
+import { globToRegex, movedScope, pageContent, parseSitemap, robotsAllows, scopePath, sitemapsInRobots } from "../src/content.ts";
 
 const PAGE = `<!doctype html><html lang="en"><head><title>Pricing | Acme</title>
 <meta name="description" content="Plans and prices."><meta property="og:title" content="Acme pricing">
@@ -62,4 +62,12 @@ test("sitemaps and globs", () => {
   const one = globToRegex("https://a.test/docs/*");
   assert.ok(one.test("https://a.test/docs/intro"));
   assert.ok(!one.test("https://a.test/docs/a/b"));
+});
+
+test("a start page that moved keeps its new folder in scope", () => {
+  assert.deepEqual(["/docs/", "/docs/index.html", "/docs", "/a/page.html", "/"].map(scopePath), ["/docs", "/docs", "/docs", "/a", "/"]);
+  assert.equal(movedScope("https://docs.apify.com/academy/web-scraping-for-beginners", "https://docs.apify.com/academy/scraping-basics-javascript"), "/academy/scraping-basics-javascript");
+  assert.equal(movedScope("http://example.com/docs", "https://www.example.com/docs/"), null, "same folder");
+  assert.equal(movedScope("https://example.com/old", "https://example.com/"), null, "sent to the home page");
+  assert.equal(movedScope("https://example.com/docs", "https://login.other.com/docs2"), null, "another site");
 });

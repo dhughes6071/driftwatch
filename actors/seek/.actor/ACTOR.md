@@ -1,5 +1,8 @@
 # SEEK Jobs Scraper
 
+> **Currently not working: SEEK is blocking automated access.** Runs fail and return no jobs, so
+> please don't start or schedule this Actor for now (last checked 23 December 2026).
+
 Get **job ads from SEEK Australia and New Zealand** (seek.com.au, seek.co.nz) as clean JSON, CSV or
 Excel, with the **full job description included in the price**. Every job also comes with salary,
 work type, remote/hybrid, classification, listing and **expiry dates**, whether you apply **on SEEK

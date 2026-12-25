@@ -7,7 +7,7 @@
  *   robots.txt -> /meta.json -> homepage -> /pages/contact (only if the
  *   homepage had no email or phone) -> /products.json page 1
  * and stores one StoreRecord per live store. Live stores are re-checked about
- * every two weeks; closed, password-protected and non-Shopify domains less often.
+ * every four weeks; closed, password-protected and non-Shopify domains less often.
  *
  * Politeness: every store is a different site, but they all sit behind
  * Shopify's edge, which sees one IP. Measured 14 Oct 2026: 20 stores at a
@@ -23,8 +23,11 @@ import { mergePages, parseMeta, parsePage, parseProducts, robotsAllows, type Pag
 
 export const USER_AGENT = "Mozilla/5.0 (compatible; CMMResearchBot/1.0; +mailto:chazmichael_michaels@icloud.com)";
 const DAY = 86_400_000;
-/** Days until the next check, by outcome. */
-const RECHECK: Record<Status, number> = { new: 0, live: 14, password: 21, closed: 45, not_shopify: 90, robots: 60, error: 21 };
+/**
+ * Days until the next check, by outcome. Live was 14 until 23 Dec 2026, but 1.3M
+ * stores every two weeks needs ~100,000 checks a day and the polite pace manages ~70,000.
+ */
+const RECHECK: Record<Status, number> = { new: 0, live: 28, password: 21, closed: 45, not_shopify: 90, robots: 60, error: 21 };
 /** A store check is a handful of 20 s requests; one that takes longer than this is stuck. */
 export const STORE_DEADLINE_MS = 5 * 60_000;
 /** How long past the time budget to wait for stuck workers before finishing anyway. */
@@ -327,7 +330,7 @@ export async function enrich(db: Db, o: EnrichOptions) {
         continue;
       }
       const fails = r.status === "error" ? s.fails + 1 : 0;
-      // Unreachable three times running: check monthly instead of fortnightly.
+      // Unreachable three times running: check monthly.
       const days = r.status === "error" && fails >= 3 ? 30 : RECHECK[r.status];
       // Spread re-checks over a few days so the daily load stays even.
       const next = new Date(Date.now() + days * DAY + Math.random() * 2 * DAY).toISOString();

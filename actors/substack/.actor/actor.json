@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "substack-scraper",
-  "title": "Substack Scraper",
+  "title": "Substack Scraper \u2014 Posts, Comments, Full Text & Newsletters",
   "description": "Posts from any Substack newsletter, custom domains included: date, authors, likes, comments, restacks, full text and every comment. Find newsletters by keyword or category. From $0.30 per 1,000.",
   "version": "0.1",
   "buildTag": "latest",

@@ -4060,3 +4060,242 @@ date,query,results,rank,actor
 2026-12-23,ebay kleinanzeigen,100,95,kleinanzeigen-scraper
 2026-12-23,truth social,100,,
 2026-12-23,truth social scraper,100,,
+2026-12-24,jobs,100,,
+2026-12-24,job scraper,100,,
+2026-12-24,jobs api,100,13,company-career-site-jobs
+2026-12-24,jobs api,100,68,career-site-jobs-api
+2026-12-24,job listings,100,,
+2026-12-24,greenhouse,100,8,company-career-site-jobs
+2026-12-24,greenhouse,100,35,career-site-jobs-api
+2026-12-24,lever jobs,100,9,company-career-site-jobs
+2026-12-24,ashby,100,6,company-career-site-jobs
+2026-12-24,ashby,100,29,career-site-jobs-api
+2026-12-24,ashby jobs,100,20,company-career-site-jobs
+2026-12-24,workday,100,8,company-career-site-jobs
+2026-12-24,workday,100,24,career-site-jobs-api
+2026-12-24,workday,100,72,workday-jobs-scraper
+2026-12-24,workday jobs,100,15,company-career-site-jobs
+2026-12-24,workday jobs,100,44,workday-jobs-scraper
+2026-12-24,salary,100,,
+2026-12-24,career site,100,9,company-career-site-jobs
+2026-12-24,career site,100,43,career-site-jobs-api
+2026-12-24,hiring,100,,
+2026-12-24,companies hiring,100,,
+2026-12-24,hiring signals,100,,
+2026-12-24,sales leads,100,,
+2026-12-24,funding,100,,
+2026-12-24,form d,100,,
+2026-12-24,startups funding,100,82,company-career-site-jobs
+2026-12-24,nurse jobs,100,9,us-hospital-jobs
+2026-12-24,hospital jobs,100,12,us-hospital-jobs
+2026-12-24,healthcare jobs,100,12,us-hospital-jobs
+2026-12-24,shopify,100,,
+2026-12-24,shopify stores,100,58,shopify-store-leads
+2026-12-24,shopify leads,100,52,shopify-store-leads
+2026-12-24,ecommerce leads,100,,
+2026-12-24,google ads,100,,
+2026-12-24,google ads transparency,100,,
+2026-12-24,ads transparency,100,,
+2026-12-24,ad library,100,,
+2026-12-24,google trends,100,,
+2026-12-24,trends,100,,
+2026-12-24,trending searches,100,,
+2026-12-24,google flights,100,,
+2026-12-24,flights,100,,
+2026-12-24,flight prices,100,,
+2026-12-24,youtube transcript,100,,
+2026-12-24,youtube,100,,
+2026-12-24,transcript,100,,
+2026-12-24,subtitles,100,,
+2026-12-24,google play reviews,100,,
+2026-12-24,google play,100,,
+2026-12-24,app store reviews,100,,
+2026-12-24,app store,100,,
+2026-12-24,app reviews,100,,
+2026-12-24,youtube comments,100,,
+2026-12-24,comments,100,,
+2026-12-24,youtube scraper,100,,
+2026-12-24,youtube channel,100,,
+2026-12-24,youtube videos,100,,
+2026-12-24,google news,100,,
+2026-12-24,news,100,,
+2026-12-24,news api,100,,
+2026-12-24,google maps,100,,
+2026-12-24,google maps scraper,100,,
+2026-12-24,maps,100,,
+2026-12-24,leads,100,,
+2026-12-24,local business,100,,
+2026-12-24,app store scraper,100,,
+2026-12-24,ios apps,100,,
+2026-12-24,app charts,100,,
+2026-12-24,youtube channel scraper,100,,
+2026-12-24,youtube email,100,,
+2026-12-24,influencer,100,,
+2026-12-24,pinterest,100,,
+2026-12-24,pinterest scraper,100,,
+2026-12-24,pins,100,,
+2026-12-24,telegram,100,,
+2026-12-24,telegram channel,100,,
+2026-12-24,telegram scraper,100,,
+2026-12-24,contact details,100,,
+2026-12-24,email extractor,100,,
+2026-12-24,website emails,100,,
+2026-12-24,email scraper,100,,
+2026-12-24,airbnb,100,,
+2026-12-24,airbnb scraper,100,,
+2026-12-24,airbnb listings,100,,
+2026-12-24,website content crawler,100,,
+2026-12-24,website to markdown,100,,
+2026-12-24,rag crawler,100,,
+2026-12-24,seek,100,,
+2026-12-24,seek jobs,100,,
+2026-12-24,seek scraper,100,,
+2026-12-24,screenshot,100,,
+2026-12-24,website screenshot,100,,
+2026-12-24,screenshot url,100,,
+2026-12-24,amazon,100,,
+2026-12-24,amazon product scraper,100,,
+2026-12-24,amazon search,100,,
+2026-12-24,amazon best sellers,100,,
+2026-12-24,zillow,100,,
+2026-12-24,zillow scraper,100,,
+2026-12-24,real estate,100,,
+2026-12-24,zillow rentals,100,,
+2026-12-24,wellfound,100,,
+2026-12-24,angellist,100,29,wellfound-jobs-scraper
+2026-12-24,startup jobs,100,,
+2026-12-24,vinted,100,,
+2026-12-24,vinted scraper,100,,
+2026-12-24,yahoo finance,100,,
+2026-12-24,stock price,100,,
+2026-12-24,stock data,100,,
+2026-12-24,substack,100,,
+2026-12-24,substack scraper,100,,
+2026-12-24,newsletter,100,,
+2026-12-24,dice,100,,
+2026-12-24,dice jobs,100,99,dice-jobs-scraper
+2026-12-24,tech jobs,100,,
+2026-12-24,kleinanzeigen,100,,
+2026-12-24,ebay kleinanzeigen,100,96,kleinanzeigen-scraper
+2026-12-24,truth social,100,,
+2026-12-24,truth social scraper,100,,
+2026-12-25,jobs,100,,
+2026-12-25,job scraper,100,,
+2026-12-25,jobs api,100,13,company-career-site-jobs
+2026-12-25,jobs api,100,68,career-site-jobs-api
+2026-12-25,job listings,100,,
+2026-12-25,greenhouse,100,8,company-career-site-jobs
+2026-12-25,greenhouse,100,33,career-site-jobs-api
+2026-12-25,lever jobs,100,9,company-career-site-jobs
+2026-12-25,ashby,100,6,company-career-site-jobs
+2026-12-25,ashby,100,28,career-site-jobs-api
+2026-12-25,ashby jobs,100,17,company-career-site-jobs
+2026-12-25,ashby jobs,100,77,ashby-jobs-api
+2026-12-25,workday,100,8,company-career-site-jobs
+2026-12-25,workday,100,24,career-site-jobs-api
+2026-12-25,workday,100,73,workday-jobs-scraper
+2026-12-25,workday jobs,100,15,company-career-site-jobs
+2026-12-25,workday jobs,100,44,workday-jobs-scraper
+2026-12-25,salary,100,,
+2026-12-25,career site,100,9,company-career-site-jobs
+2026-12-25,career site,100,46,career-site-jobs-api
+2026-12-25,hiring,100,,
+2026-12-25,companies hiring,100,,
+2026-12-25,hiring signals,100,,
+2026-12-25,sales leads,100,,
+2026-12-25,funding,100,,
+2026-12-25,form d,100,,
+2026-12-25,startups funding,100,91,company-career-site-jobs
+2026-12-25,nurse jobs,100,9,us-hospital-jobs
+2026-12-25,hospital jobs,100,8,us-hospital-jobs
+2026-12-25,healthcare jobs,100,12,us-hospital-jobs
+2026-12-25,shopify,100,,
+2026-12-25,shopify stores,100,52,shopify-store-leads
+2026-12-25,shopify leads,100,48,shopify-store-leads
+2026-12-25,ecommerce leads,100,,
+2026-12-25,google ads,100,,
+2026-12-25,google ads transparency,100,,
+2026-12-25,ads transparency,100,,
+2026-12-25,ad library,100,,
+2026-12-25,google trends,100,,
+2026-12-25,trends,100,,
+2026-12-25,trending searches,100,,
+2026-12-25,google flights,100,,
+2026-12-25,flights,100,,
+2026-12-25,flight prices,100,,
+2026-12-25,youtube transcript,100,,
+2026-12-25,youtube,100,,
+2026-12-25,transcript,100,,
+2026-12-25,subtitles,100,,
+2026-12-25,google play reviews,100,,
+2026-12-25,google play,100,,
+2026-12-25,app store reviews,100,,
+2026-12-25,app store,100,,
+2026-12-25,app reviews,100,,
+2026-12-25,youtube comments,100,,
+2026-12-25,comments,100,,
+2026-12-25,youtube scraper,100,,
+2026-12-25,youtube channel,100,,
+2026-12-25,youtube videos,100,,
+2026-12-25,google news,100,,
+2026-12-25,news,100,,
+2026-12-25,news api,100,,
+2026-12-25,google maps,100,,
+2026-12-25,google maps scraper,100,,
+2026-12-25,maps,100,,
+2026-12-25,leads,100,,
+2026-12-25,local business,100,,
+2026-12-25,app store scraper,100,,
+2026-12-25,ios apps,100,,
+2026-12-25,app charts,100,,
+2026-12-25,youtube channel scraper,100,,
+2026-12-25,youtube email,100,,
+2026-12-25,influencer,100,,
+2026-12-25,pinterest,100,,
+2026-12-25,pinterest scraper,100,,
+2026-12-25,pins,100,,
+2026-12-25,telegram,100,,
+2026-12-25,telegram channel,100,,
+2026-12-25,telegram scraper,100,,
+2026-12-25,contact details,100,,
+2026-12-25,email extractor,100,,
+2026-12-25,website emails,100,,
+2026-12-25,email scraper,100,,
+2026-12-25,airbnb,100,,
+2026-12-25,airbnb scraper,100,,
+2026-12-25,airbnb listings,100,,
+2026-12-25,website content crawler,100,,
+2026-12-25,website to markdown,100,,
+2026-12-25,rag crawler,100,,
+2026-12-25,seek,100,,
+2026-12-25,seek jobs,100,,
+2026-12-25,seek scraper,100,,
+2026-12-25,screenshot,100,,
+2026-12-25,website screenshot,100,,
+2026-12-25,screenshot url,100,,
+2026-12-25,amazon,100,,
+2026-12-25,amazon product scraper,100,,
+2026-12-25,amazon search,100,,
+2026-12-25,amazon best sellers,100,,
+2026-12-25,zillow,100,,
+2026-12-25,zillow scraper,100,,
+2026-12-25,real estate,100,,
+2026-12-25,zillow rentals,100,,
+2026-12-25,wellfound,100,,
+2026-12-25,angellist,100,28,wellfound-jobs-scraper
+2026-12-25,startup jobs,100,,
+2026-12-25,vinted,100,,
+2026-12-25,vinted scraper,100,,
+2026-12-25,yahoo finance,100,,
+2026-12-25,stock price,100,,
+2026-12-25,stock data,100,,
+2026-12-25,substack,100,,
+2026-12-25,substack scraper,100,,
+2026-12-25,newsletter,100,,
+2026-12-25,dice,100,,
+2026-12-25,dice jobs,100,98,dice-jobs-scraper
+2026-12-25,tech jobs,100,,
+2026-12-25,kleinanzeigen,100,,
+2026-12-25,ebay kleinanzeigen,100,98,kleinanzeigen-scraper
+2026-12-25,truth social,100,,
+2026-12-25,truth social scraper,100,,

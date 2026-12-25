@@ -100,8 +100,9 @@ shortened):
 | Home (search result) | **$1.00 per 1,000 homes** |
 | Home with property details | **$2.00 per 1,000 homes** |
 
-A home with details is charged once, at the details price (not both). Homes whose page fails are
-free rows with a `detailsError` note. Plus Apify's standard run-start fee. Paid Apify plans get
+A home with details is charged once, at the details price (not both). A home from a
+search whose page fails is charged as a plain search result, and a home link whose page fails is
+free; both get a `detailsError` note. Plus Apify's standard run-start fee. Paid Apify plans get
 store discounts. Residential proxy and compute costs are included. **Maximum homes in total** is a
 hard cap, and Apify's maximum cost per run also works: if your limit is reached mid-run, the Actor
 stops cleanly and keeps everything delivered so far.
@@ -136,7 +137,7 @@ stops cleanly and keeps everything delivered so far.
 | `isBuilding`, `buildingName`, `unitCount`, `minBeds`, `minBaths`, `minArea`, `phone` | Apartment buildings (rentals) |
 | `description`, `yearBuilt`, `monthlyHoaFee`, `pricePerSquareFoot`, `lastSoldPrice` | With details |
 | `mlsId`, `mlsName`, `listingAgent`, `listingPhone`, `brokerageName`, `neighborhood` | With details: listing source |
-| `priceHistory`, `taxHistory`, `schools`, `openHouses`, `facts`, `photos`, `highlights` | With details |
+| `priceHistory` (when Zillow shows it, rarely on sold homes), `openHouses`, `facts`, `photos`, `highlights` | With details |
 | `searchQuery`, `detailsError`, `scrapedAt` | Context |
 
 ## Examples
@@ -151,7 +152,7 @@ stops cleanly and keeps everything delivered so far.
 { "locations": ["78704", "Brooklyn, NY"], "listingType": "forRent", "maxPrice": 2000, "minBeds": 2 }
 ```
 
-**Homes sold in the last 90 days, with price history**
+**Homes sold in the last 90 days, with full details**
 ```json
 { "locations": ["Travis County, TX"], "listingType": "sold", "daysOnZillow": "90", "includeDetails": true, "maxItemsPerSearch": 1000 }
 ```

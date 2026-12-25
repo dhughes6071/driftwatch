@@ -1,4 +1,4 @@
-# Google Trends Scraper
+# Google Trends Scraper & API — Interest, Regions, Trending Now
 
 Get **Google Trends data for any keyword**, the same numbers you see on
 [trends.google.com](https://trends.google.com/trends/explore), as clean JSON, CSV or Excel:

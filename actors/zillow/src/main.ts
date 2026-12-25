@@ -14,6 +14,7 @@
  *   home-details  -- a home with its property page (instead of `home`)
  */
 import { Actor, log } from "apify";
+import { splitByDetails } from "./charge.ts";
 import { Blocked, Client } from "./client.ts";
 import { API, apiBody, classifyUrl, cleanLinkFilters, filterState, isBlocked, parseApi, parseDetails, parseSearchPage, placeUrl, quarters, queryFromLink, ZILLOW, type Bounds, type Filters, type Home, type ListingType, type QueryState } from "./zillow.ts";
 import { restartGuard } from "./resume.ts";
@@ -146,6 +147,16 @@ async function run(input: Input) {
     if (res?.eventChargeLimitReached) budgetReached = true;
   }
 
+  /** Push rows reserved at the details price; the ones whose details failed are charged as plain rows. */
+  async function pushDetailed(rows: Record<string, unknown>[], event: string) {
+    const { full, basic, free } = splitByDetails(rows);
+    await push(full, event);
+    reserved[event] -= basic.length + free.length;
+    reserved[EV_HOME] += basic.length;
+    await push(basic, EV_HOME);
+    if (free.length) await Actor.pushData(free);
+  }
+
   // A small pool for property pages, shared by every search.
   let active = 0;
   const waiting: (() => void)[] = [];
@@ -204,7 +215,7 @@ async function run(input: Input) {
           return { ...h, ...ctx, detailsError: d ? d.error : "property page not found", scrapedAt: now() };
         }),
       );
-      await push(rows, EV_DETAILS);
+      await pushDetailed(rows, EV_DETAILS);
     }
   }
 

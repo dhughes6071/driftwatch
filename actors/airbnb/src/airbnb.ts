@@ -276,6 +276,16 @@ export interface ListingDetails {
   photos: { url: string; caption: string | null; room: string | null }[];
 }
 
+/** Airbnb no longer sends the room type itself, but its property type says it: "Entire home", "Private room in condo", "Room in hotel". */
+export function roomTypeOf(propertyType: string | null | undefined): "entire" | "private" | "shared" | "hotel" | null {
+  const t = propertyType ?? "";
+  if (/^entire\b/i.test(t)) return "entire";
+  if (/^shared room\b/i.test(t)) return "shared";
+  if (/^(hotel room|room in (a )?.*hotel)\b/i.test(t)) return "hotel";
+  if (/^(private )?room\b/i.test(t)) return "private";
+  return null;
+}
+
 export function parseListing(html: string, id: string): ListingDetails | null {
   const st = pageState(html);
   const data = niobe(st, "StaysPdpSections");
@@ -332,7 +342,7 @@ export function parseListing(html: string, id: string): ListingDetails | null {
     url: `https://www.airbnb.com/rooms/${id}`,
     name: ugc(pp.title?.content),
     propertyType: pp.sharingConfig?.propertyType ?? meta?.sharingConfig?.propertyType ?? null,
-    roomType: ev.roomType ?? null,
+    roomType: roomTypeOf(pp.sharingConfig?.propertyType ?? meta?.sharingConfig?.propertyType) ?? ev.roomType ?? null,
     personCapacity: pp.personCapacity ?? ev.personCapacity ?? null,
     overview,
     bedrooms: lineNumber(overview, /^(\d+)\s+bedrooms?$/i) ?? (overview.some((l) => /^studio$/i.test(l)) ? 0 : null),

@@ -81,7 +81,8 @@ lists shortened):
 | Listing (from a search) | **$1.00 per 1,000 listings** |
 | Listing with details (details on, or a listing link) | **$2.00 per 1,000 listings** |
 
-Each row is charged once, as one or the other. Plus Apify's standard run-start fee. Paid Apify
+Each row is charged once, as one or the other. If a search listing's own page fails, it is charged as
+a plain listing, with a `detailsError` note. Plus Apify's standard run-start fee. Paid Apify
 plans get store discounts. Proxy and compute costs are included. **Maximum listings in total** is a
 hard cap, and Apify's maximum cost per run also works: if your limit is reached mid-run, the Actor
 stops cleanly and keeps everything delivered so far.

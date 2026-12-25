@@ -179,3 +179,40 @@ test("a request that never answers can't hang the run (21 Nov 2026)", async () =
   assert.equal(stuck.status, "error");
   assert.equal(stuck.fails, 1);
 });
+
+test("a newer list skips domains the finished older list covered", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "shopify-skip-"));
+  const db = openDb(join(dir, "t.db"));
+  const write = (name: string, names: string[]) => {
+    const f = join(dir, name);
+    writeFileSync(f, names.map((n, i) => `${i}\t${n}\t1`).join("\n") + "\n");
+    return f;
+  };
+  const asked: string[] = [];
+  const run = (file: string, skipFile?: string, maxDomains = Infinity) =>
+    discover(db, { file, skipFile, kind: "cc", budgetMs: Infinity, maxDomains, concurrency: 1, resolve4: async (h) => { asked.push(h); return ["23.227.38.32"]; } });
+  const older = write("old.txt", ["com.a", "com.a-b", "com.c", "net.z"]);
+  const newer = write("new.txt", ["com.a", "com.a-b", "com.b", "com.c", "com.d", "org.x"]);
+
+  // An older list that was not finished proves nothing, so everything is looked up.
+  assert.equal((await run(write("new0.txt", ["com.a", "com.b"]), older)).checked, 2);
+
+  await run(older);
+  asked.length = 0;
+  const r = await run(newer, older);
+  assert.deepEqual(asked, ["b.com", "d.com", "x.org"]);
+  assert.equal((r as { skipped: number }).skipped, 3);
+  assert.equal(r.finished, true);
+
+  // Resuming part-way still lines the two lists up.
+  db.prepare("UPDATE progress SET position = 4, done = 0 WHERE source = 'cc:new.txt'").run();
+  asked.length = 0;
+  await run(newer, older);
+  assert.deepEqual(asked, ["d.com", "x.org"]);
+
+  // An unsorted list must cost extra lookups, never lose a domain.
+  asked.length = 0;
+  await run(write("messy.txt", ["com.q", "com.b", "com.a"]), older);
+  assert.deepEqual(asked, ["q.com", "b.com", "a.com"]);
+  db.close();
+});

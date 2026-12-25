@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { isSearchUrl, listingId, money, parseListing, parseSearch, roomUrl, searchUrl } from "../src/airbnb.ts";
+import { isSearchUrl, listingId, money, parseListing, parseSearch, roomTypeOf, roomUrl, searchUrl } from "../src/airbnb.ts";
 
 const fx = (f: string) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8");
 
@@ -70,4 +70,9 @@ test("links and urls", () => {
   assert.equal(v.searchParams.get("adults"), "2");
   assert.match(roomUrl("1", { checkIn: "2026-12-10", checkOut: "2026-12-12" }), /check_in=2026-12-10&check_out=2026-12-12/);
   assert.deepEqual([money("$1,234"), money("€96"), money(null)], [1234, 96, null]);
+});
+
+test("room type comes from the property type", () => {
+  const seen = ["Entire guesthouse", "Private room in rental unit", "Room in hotel", "Room in boutique hotel", "Shared room in home", "Room in bed and breakfast", "Camper/RV", null];
+  assert.deepEqual(seen.map(roomTypeOf), ["entire", "private", "hotel", "hotel", "shared", "private", null, null]);
 });

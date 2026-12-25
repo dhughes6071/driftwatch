@@ -12,6 +12,9 @@
  * Resumable: progress is saved every few thousand domains, and the next run
  * of the same list starts there. --hours stops cleanly inside a time budget,
  * so the 133M-domain list can be spread over several nights.
+ *
+ * --skip <older list> leaves out domains an earlier, finished Common Crawl list
+ * already covered: about three quarters of a new list (measured 23 Dec 2026).
  */
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
@@ -38,7 +41,50 @@ export function domainFromLine(line: string, kind: "tranco" | "cc"): string | nu
   return d;
 }
 
+/** Lines of a plain or gzipped text file. */
+function readLines(file: string) {
+  const input = createReadStream(file);
+  const lines = createInterface({ input: file.endsWith(".gz") ? input.pipe(createGunzip()) : input, crlfDelay: Infinity });
+  return { lines, close: () => { lines.close(); input.destroy(); } };
+}
+
+/**
+ * Answers "was this name in the older list?" by walking both lists side by side,
+ * so 130M names never sit in memory. Needs both sorted by reversed domain, as
+ * Common Crawl publishes them. If either turns out not to be, it stops skipping:
+ * looking a domain up twice is harmless, missing one is not.
+ */
+export function olderList(file: string) {
+  const { lines, close } = readLines(file);
+  const it = lines[Symbol.asyncIterator]();
+  let cur: string | null = "";
+  let asked = "";
+  let broken = false;
+  const giveUp = (which: string) => {
+    broken = true;
+    log(`the ${which} list is not sorted; no longer skipping domains`);
+    return false;
+  };
+  return {
+    close,
+    async has(name: string): Promise<boolean> {
+      if (broken) return false;
+      if (name < asked) return giveUp("new");
+      asked = name;
+      while (cur !== null && cur < name) {
+        const n = await it.next();
+        const next: string | null = n.done ? null : (n.value.split("\t")[1] ?? "").trim();
+        if (next !== null && next < cur) return giveUp("older");
+        cur = next;
+      }
+      return cur === name;
+    },
+  };
+}
+
 export interface DiscoverOptions {
+  /** An older Common Crawl list: domains in it are not looked up again. Ignored unless it was read to the end. */
+  skipFile?: string;
   file: string;
   kind: "tranco" | "cc";
   /** Stop after this long (ms), saving progress. */
@@ -86,9 +132,18 @@ export async function discover(db: Db, o: DiscoverOptions) {
     ON CONFLICT(source) DO UPDATE SET position = excluded.position, done = excluded.done, updated_at = excluded.updated_at
   `);
 
-  const input = createReadStream(o.file);
-  const lines = createInterface({ input: o.file.endsWith(".gz") ? input.pipe(createGunzip()) : input, crlfDelay: Infinity });
+  const { lines, close } = readLines(o.file);
+  let older: ReturnType<typeof olderList> | undefined;
+  if (o.skipFile && o.kind === "cc") {
+    const name = basename(o.skipFile);
+    const p = db.prepare("SELECT done FROM progress WHERE source = ?").get(`cc:${name}`) as { done: number } | undefined;
+    if (p?.done) {
+      older = olderList(o.skipFile);
+      log(`${source}: skipping domains already checked from ${name}`);
+    } else log(`${source}: ${name} was never read to the end, so nothing is skipped`);
+  }
 
+  let skipped = 0;
   let position = 0;
   let checked = 0;
   let found = 0;
@@ -127,6 +182,10 @@ export async function discover(db: Db, o: DiscoverOptions) {
   for await (const line of lines) {
     position++;
     if (position <= start) continue;
+    if (older && (await older.has((line.split("\t")[1] ?? "").trim()))) {
+      skipped++;
+      continue;
+    }
     const d = domainFromLine(line, o.kind);
     if (d) batch.push(d);
     if (batch.length >= 5_000) {
@@ -142,10 +201,10 @@ export async function discover(db: Db, o: DiscoverOptions) {
     }
   }
   if (batch.length) await flush();
-  lines.close();
-  input.destroy();
+  close();
+  older?.close();
   saveProgress.run(source, position, finished ? 1 : 0, now());
-  const stats = { source, startedAt: start, position, checked, found, newStores, finished, secs: Math.round((Date.now() - t0) / 1000) };
+  const stats = { source, startedAt: start, position, skipped, checked, found, newStores, finished, secs: Math.round((Date.now() - t0) / 1000) };
   finishRun(db, run, stats);
   log(`done: ${JSON.stringify(stats)}`);
   return stats;
@@ -159,13 +218,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const tranco = arg("tranco");
   const cc = arg("cc");
   if (!tranco === !cc) {
-    console.error("Usage: discover.ts --tranco <top-1m.csv> | --cc <domain-vertices.txt.gz> [--hours 6] [--max 1000000] [--concurrency 200]");
+    console.error("Usage: discover.ts --tranco <top-1m.csv> | --cc <domain-vertices.txt.gz> [--skip <older list>] [--hours 6] [--max 1000000] [--concurrency 200]");
     process.exit(2);
   }
   const db = openDb();
   await discover(db, {
     file: (tranco ?? cc)!,
     kind: tranco ? "tranco" : "cc",
+    skipFile: arg("skip"),
     budgetMs: Number(arg("hours") ?? 24) * 3_600_000,
     maxDomains: Number(arg("max") ?? Infinity),
     concurrency: Number(arg("concurrency") ?? 200),

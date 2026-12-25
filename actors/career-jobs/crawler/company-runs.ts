@@ -76,10 +76,14 @@ export function describeError(err: unknown): string {
 /**
  * Companies whose latest company_runs row is not ok, with `since` = the
  * start of their last good load ('' if they never had one), in temp table
- * `failing`. Their roles seen since then are kept.
+ * `failing`. Their roles seen since then are kept. Also fills temp table
+ * `last_good`: every company's last good load, for LIVE_WHERE.
  */
 export function loadFailing(db: Database.Database) {
   db.exec(`
+    DROP TABLE IF EXISTS temp.last_good;
+    CREATE TEMP TABLE last_good (ats TEXT NOT NULL, company TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (ats, company));
+    INSERT INTO last_good SELECT ats, company, MAX(run_at) FROM company_runs WHERE ok = 1 GROUP BY ats, company;
     DROP TABLE IF EXISTS temp.failing;
     CREATE TEMP TABLE failing (ats TEXT NOT NULL, company TEXT NOT NULL, since TEXT NOT NULL, PRIMARY KEY (ats, company));
     INSERT INTO failing
@@ -93,16 +97,22 @@ export function loadFailing(db: Database.Database) {
 
 /**
  * SQL condition (on `jobs`) for "in the published index", with named
- * parameters from liveParams(). Live = seen in the latest run or the day
- * before -- or, for a company that is failing, seen at or after its last good
- * load and within KEEP_PUBLISHED_DAYS. Call loadFailing() first.
+ * parameters from liveParams(). Live = seen at or after its company's last
+ * good load, and within KEEP_PUBLISHED_DAYS. So a company that loaded lists
+ * exactly what it has open, and one that is failing keeps its last good list.
+ * Call loadFailing() first.
+ *
+ * The rule is per company, not "seen in the last 24 hours": that let closed
+ * roles in or out depending on which second each crawl started (24 Dec 2026:
+ * 0.15 s moved the index by 33,000 roles). Nor can it be "seen in the latest
+ * run": a CRAWL_ONLY catch-up run sees only one system.
  */
-export const LIVE_WHERE = `jobs.last_seen >= @weekAgo AND (
-  jobs.last_seen >= @liveSince OR EXISTS (
-    SELECT 1 FROM failing f WHERE f.ats = jobs.ats AND f.company = jobs.company AND jobs.last_seen >= MAX(f.since, @weekAgo)))`;
+export const LIVE_WHERE = `jobs.last_seen >= @weekAgo AND jobs.last_seen >= COALESCE(
+  (SELECT g.at FROM last_good g WHERE g.ats = jobs.ats AND g.company = jobs.company), '')`;
 
+/** Half a day of slack, so a crawl starting a little earlier or later never decides whether day 7 counts. */
 export function liveParams(lastRunAt: string) {
-  return { liveSince: daysBefore(lastRunAt, 1), weekAgo: daysBefore(lastRunAt, KEEP_PUBLISHED_DAYS) };
+  return { weekAgo: daysBefore(lastRunAt, KEEP_PUBLISHED_DAYS + 0.5) };
 }
 
 /**

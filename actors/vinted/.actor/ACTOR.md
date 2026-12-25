@@ -88,8 +88,9 @@ vinted.fr, translated fields stay in the site's language):
 | Item (search result) | **$1.00 per 1,000 items** |
 | Item with details | **$4.00 per 1,000 items** |
 
-An item with details is charged once, at the details price (not both). Items whose page is gone
-are free rows with a `detailsError` note. Plus Apify's standard run-start fee. Paid Apify plans
+An item with details is charged once, at the details price (not both). An item from a
+search whose page fails is charged as a plain search result, and an item link whose page fails is
+free; both get a `detailsError` note. Plus Apify's standard run-start fee. Paid Apify plans
 get store discounts. Residential proxy and compute costs are included. **Maximum items in total**
 is a hard cap, and Apify's maximum cost per run also works: if your limit is reached mid-run, the
 Actor stops cleanly and keeps everything delivered so far.

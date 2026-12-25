@@ -2,7 +2,7 @@
  * Apify Actor entry point -- "Google Maps Scraper".
  *
  * One row per place: name, categories, address, coordinates, rating, review
- * count, phone, website, opening hours, attributes, price level, closed
+ * count, phone, website, opening hours, attributes, closed
  * status and Maps link, from searches ("dentists" + "Austin, TX") or Maps
  * search links. No browser: it uses the Maps web app's own search call.
  *

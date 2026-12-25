@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "google-trends-scraper",
-  "title": "Google Trends Scraper",
+  "title": "Google Trends Scraper & API \u2014 Interest, Regions, Trending Now",
   "description": "Google Trends data in one row per search: interest over time, interest by region, top and rising related queries, and keyword comparisons (up to 5). Plus today's trending searches by country. Any country, time range, category or search type.",
   "version": "0.1",
   "buildTag": "latest",

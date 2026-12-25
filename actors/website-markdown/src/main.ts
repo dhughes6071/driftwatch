@@ -12,7 +12,7 @@
  */
 import { Actor, log } from "apify";
 import { Fetcher } from "./fetch.ts";
-import { DEFAULT_REMOVE, globToRegex, pageContent, parseSitemap, robotsAllows, sitemapsInRobots, type Mode } from "./content.ts";
+import { DEFAULT_REMOVE, globToRegex, movedScope, pageContent, parseSitemap, robotsAllows, scopePath, sitemapsInRobots, type Mode } from "./content.ts";
 import { restartGuard } from "./resume.ts";
 
 // Rows already delivered before Apify restarted this run are not pushed or charged again.
@@ -103,7 +103,7 @@ async function run(input: Input) {
   const helper = newFetcher();
 
   // Scope per start URL: its host (with or without www) and, optionally, its folder.
-  const scopes = starts.map((u) => ({ host: hostKey(u.hostname), path: withinPath ? u.pathname.replace(/\/(index\.\w+)?$|\/[^/]*\.(html?|php|aspx?)$/i, "") || "/" : "/" }));
+  const scopes = starts.map((u) => ({ host: hostKey(u.hostname), path: withinPath ? scopePath(u.pathname) : "/" }));
   const residentialHosts = new Set<string>();
   const robotRules = new Map<string, Promise<(p: string) => boolean>>();
   const allowedByRobots = (u: URL) => {
@@ -218,6 +218,9 @@ async function run(input: Input) {
       if (finalKey !== norm(job.url)) {
         if (seen.has(finalKey) && !job.start) return; // redirected to a page we already have
         seen.add(finalKey);
+        // A start page that has moved: its folder moved with it, so follow it there.
+        const moved = job.start && withinPath ? movedScope(job.url, page.url) : null;
+        if (moved) scopes.push({ host, path: moved });
       }
       const c = pageContent(page.html, page.url, { remove, mode, keepHtml: saveHtml });
       if (job.depth < maxDepth) for (const l of c.links) add(l, job.depth + 1, page.url);

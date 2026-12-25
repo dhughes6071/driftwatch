@@ -1,4 +1,4 @@
-# Shopify Store Leads Database — 188K Stores, Emails & Apps
+# Shopify Store Leads Database — 1.1M Stores, Emails & Apps
 
 Find **live Shopify stores** in any niche and get one clean row per store. Each row has
 the store's name, website, country and city, currency, product count, typical prices,
@@ -6,8 +6,11 @@ how recently it added products, its theme and apps, and the **emails, phones and
 profiles the store publishes**. Filter by niche, country, store size, price range,
 activity or apps. Or schedule it to get **only stores that are new since your last run**.
 
-It searches **our own index of 188,000+ live Shopify stores**, which is re-checked every
-two weeks, so a search returns in about a minute. You don't need any coding, logins or proxies.
+It searches **our own index of 1.1 million+ live Shopify stores** in 200+ countries, including
+480,000+ in the US, 95,000+ in the UK and 60,000+ in Australia. About 6 in 10 list an email address
+and 15% a phone number. Common searches finish in seconds; rare ones, and any that sort by
+catalog size or activity, read the whole index and take a few minutes. You don't need any
+coding, logins or proxies.
 
 *Built and maintained by CMM Research.* Need a custom list or feed? Email us at
 [chazmichael_michaels@icloud.com](mailto:chazmichael_michaels@icloud.com).
@@ -88,7 +91,7 @@ two weeks, so a search returns in about a minute. You don't need any coding, log
 
 ## Run it on a schedule
 
-It works best as a weekly feed of new stores rather than a one-off pull:
+Save a search once, and each later run brings only stores our index has found since:
 
 1. Set your filters, turn on **`onlyNewSinceLastRun`**, and save the input as a task.
 2. In Apify Console, go to **Schedules**, create a schedule, add the task and pick **weekly**.
@@ -96,12 +99,13 @@ It works best as a weekly feed of new stores rather than a one-off pull:
    Zapier, Make or a webhook.
 
 The first run returns everything that matches. Every run after that returns only stores this search hasn't delivered before, so you never pay twice for the same store.
-A weekly run that finds 500 new stores costs about $2.50.
+Our index currently adds about 300 stores a week worldwide, so a narrow search may return few or none in a given week.
 
 ## Why this one
 
-- **Re-checked every two weeks, not a stale list.** Every store in the index was open at
-  its last check, within about two weeks. Closed, password-protected and dead stores are left out.
+- **Re-checked on a rolling cycle, not a stale list.** Every store in the index was open at
+  its last check, and most were checked within the last month. `checkedAt` gives the date
+  for each one. Closed, password-protected and dead stores are left out.
 - **Activity you can filter on.** `productsAddedLast30Days` and `newestProductAt` show which
   stores are actively trading and growing, not just which exist.
 - **Catalog facts.** Product count, typical, lowest and highest price, and the most common
@@ -175,7 +179,7 @@ Platform usage is included, so you are not billed for compute separately.
 { "countries": ["GB"], "apps": ["Klaviyo"], "activeWithinDays": 30, "maxResults": 2000 }
 ```
 
-**Weekly: new Shopify stores in Australia (schedule weekly)**
+**Only stores in Australia this search hasn't returned before (schedule weekly)**
 ```json
 { "countries": ["AU"], "onlyNewSinceLastRun": true, "maxResults": 5000 }
 ```
@@ -221,8 +225,8 @@ Runs started by an agent are billed exactly like any other run, at the price sho
   check a large list of domains for exactly that, then read each store's public storefront
   information. Big brands on custom "headless" setups don't expose this and aren't
   included; the index is mostly small and mid-size stores.
-- **How fresh it is.** Each store is re-checked about every two weeks. Product prices and counts
-  are as of `checkedAt`.
+- **How fresh it is.** We aim to re-check each store about every four weeks; some take longer.
+  Product prices and counts are as of `checkedAt`.
 - **Respecting stores.** We follow each store's `robots.txt`, identify ourselves, and go
   slowly.
 - `onlyNewSinceLastRun` remembers each search in a key-value store named

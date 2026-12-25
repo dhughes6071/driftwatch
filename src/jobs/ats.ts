@@ -17,6 +17,7 @@
  */
 import { config } from "../lib/config.ts";
 import { log } from "../lib/log.ts";
+import { getJsonStrict, greenhousePacer } from "./strict-fetch.ts";
 
 export type Ats = "greenhouse" | "lever" | "ashby" | "workable";
 
@@ -121,6 +122,18 @@ function unavailable(ats: string, slug: string, strict: boolean): Job[] {
   return [];
 }
 
+/** A board's list. Strict (the nightly crawl): paced, retried, and a failure throws with its reason. */
+async function getList<T>(ats: Ats, slug: string, url: string, strict: boolean): Promise<T | null> {
+  if (!strict) return getJson<T>(url);
+  try {
+    return await getJsonStrict<T>(url, { userAgent: UA, pacer: ats === "greenhouse" ? greenhousePacer : undefined });
+  } catch (err) {
+    const e = err as Error & { cause?: { code?: string } };
+    const why = [e.name === "Error" ? "" : e.name, e.message, e.cause?.code].filter(Boolean).join(" ");
+    throw new Error(`${ats}:${slug}: job list did not load: ${why}`);
+  }
+}
+
 // ------------------------------------------------------------------ greenhouse
 
 interface GhJob {
@@ -163,7 +176,7 @@ async function fetchGreenhouse(slug: string, prefilter?: Prefilter, strict = fal
       rows = full.map((f, i) => f ?? hits[i]); // a job that fails its detail call keeps its light row
     }
   }
-  rows ??= (await getJson<{ jobs?: GhJob[] }>(`${base}?content=true&pay_transparency=true`))?.jobs;
+  rows ??= (await getList<{ jobs?: GhJob[] }>("greenhouse", slug, `${base}?content=true&pay_transparency=true`, strict))?.jobs;
   if (!rows) return unavailable("greenhouse", slug, strict);
 
   return rows.map((j) => {
@@ -237,9 +250,7 @@ export function leverDescription(j: Pick<LeverJob, "descriptionPlain" | "lists" 
 }
 
 async function fetchLever(slug: string, strict = false): Promise<Job[]> {
-  const data = await getJson<LeverJob[]>(
-    `https://api.lever.co/v0/postings/${encodeURIComponent(slug)}?mode=json`,
-  );
+  const data = await getList<LeverJob[]>("lever", slug, `https://api.lever.co/v0/postings/${encodeURIComponent(slug)}?mode=json`, strict);
   if (!Array.isArray(data)) return unavailable("lever", slug, strict);
 
   return data.map((j) => {
@@ -282,8 +293,11 @@ interface AshbyJob {
 }
 
 async function fetchAshby(slug: string, strict = false): Promise<Job[]> {
-  const data = await getJson<{ jobs?: AshbyJob[] }>(
+  const data = await getList<{ jobs?: AshbyJob[] }>(
+    "ashby",
+    slug,
     `https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(slug)}?includeCompensation=true`,
+    strict,
   );
   if (!data?.jobs) return unavailable("ashby", slug, strict);
 

@@ -45,8 +45,8 @@ export async function publish() {
     | { started_at: string }
     | undefined;
   if (!lastRun) throw new Error("No finished crawl yet -- run crawl.ts first.");
-  // Live = seen in the latest crawl or the day before (grace for a flaky host),
-  // plus the roles of a company whose site is failing, for up to a week.
+  // Live = seen at its company's last good load, for up to a week
+  // (a company whose site is failing keeps its last good list).
   const live = liveParams(lastRun.started_at);
   const failing = loadFailing(db);
   if (failing) log(`${failing} companies did not load in their latest crawl; their roles stay listed for up to a week`);

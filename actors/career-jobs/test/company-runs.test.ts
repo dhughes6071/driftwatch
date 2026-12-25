@@ -59,9 +59,9 @@ function crawlDay(db: Db, day: number, fetched: Record<string, Fetched>) {
 }
 
 /** The ids publish.ts would put in the index after the run on <day>. */
-function published(db: Db, day: number, company?: string) {
+function published(db: Db, day: number, company?: string, lastRunAt = at(day)) {
   loadFailing(db);
-  const rows = db.prepare(`SELECT id, company FROM jobs WHERE ${LIVE_WHERE}`).all(liveParams(at(day))) as Array<{ id: string; company: string }>;
+  const rows = db.prepare(`SELECT id, company FROM jobs WHERE ${LIVE_WHERE}`).all(liveParams(lastRunAt)) as Array<{ id: string; company: string }>;
   return rows.filter((r) => !company || r.company === company).map((r) => r.id);
 }
 
@@ -208,6 +208,40 @@ test("first run after the change: no history yet, the guard compares with what i
     db.prepare("INSERT INTO runs (started_at, finished_at) VALUES (?, ?)").run(at(15), at(15));
     const r = crawlDay(db, 16, { "workday:mgb": ids("workday:mgb", 79) }).results["workday:mgb"];
     assert.deepEqual([r.ok, r.note, r.expected], [false, "drop", 2035]);
+  });
+});
+
+// ------------------------------------------------------------------ 24 Dec: the index must not depend on the second a crawl starts
+
+/** Shift by milliseconds: launchd starts the crawl within a few seconds of 03:30, never exactly on it. */
+const shift = (iso: string, ms: number) => new Date(Date.parse(iso) + ms).toISOString();
+
+test("a closed role leaves the index the day its company loads without it, whichever second the crawl started", () => {
+  withDb((db) => {
+    const roles = ids("workday:acme", 10);
+    crawlDay(db, 1, { "workday:acme": roles });
+    crawlDay(db, 2, { "workday:acme": roles.slice(3) });
+    for (const ms of [-5000, 0, 5000]) assert.deepEqual(published(db, 2, "acme", shift(at(2), ms)).sort(), roles.slice(3), `${ms} ms`);
+  });
+});
+
+test("a failing company's roles are listed on day 7 and gone on day 8, whichever second the crawl started", () => {
+  withDb((db) => {
+    crawlDay(db, 1, { "icims:bjc": ids("icims:bjc", 60) });
+    for (let d = 2; d <= 9; d++) crawlDay(db, d, { "icims:bjc": "error" });
+    for (const ms of [-5000, 0, 5000]) {
+      assert.equal(published(db, 8, "bjc", shift(at(8), ms)).length, 60, `day 7, ${ms} ms`);
+      assert.equal(published(db, 9, "bjc", shift(at(9), ms)).length, 0, `day 8, ${ms} ms`);
+    }
+  });
+});
+
+test("a catch-up run for one system leaves the other systems' roles listed", () => {
+  withDb((db) => {
+    crawlDay(db, 1, { "workday:acme": ids("workday:acme", 10), "jobvite:beta": ids("jobvite:beta", 5) });
+    crawlDay(db, 2, { "jobvite:beta": ids("jobvite:beta", 5) }); // CRAWL_ONLY=jobvite
+    assert.equal(published(db, 2, "acme").length, 10);
+    assert.equal(published(db, 2, "beta").length, 5);
   });
 });
 

@@ -4,7 +4,7 @@ Get **Amazon products** as clean JSON, CSV or Excel from **search results, categ
 Sellers lists and product pages** on **21 Amazon marketplaces** (US, UK, Germany, France, Italy,
 Spain, Canada, Japan, India, Australia, Mexico, Brazil and more). Every row has the **price, list
 price, rating, number of ratings, "bought in past month"**, badge and image. Turn on **full details**
-to add the **seller, availability, delivery, Best Sellers rank, rating breakdown, bullet points,
+to add the **seller, availability, delivery, Best Sellers rank, bullet points,
 description, all images, variants and the full specs table**. Goes **past Amazon's ~7-page limit**
 per search. No login, no API key.
 
@@ -54,7 +54,6 @@ shortened):
   "availability": "In Stock",
   "soldBy": "Amazon.com",
   "shipsFrom": "Amazon.com",
-  "ratingHistogram": { "5": 68, "4": 12, "3": 7, "2": 5, "1": 8 },
   "isAmazonsChoice": true,
   "bestSellersRank": [{ "rank": 50, "category": "Electronics" }, { "rank": 6, "category": "Earbud & In-Ear Headphones" }],
   "categories": ["Electronics", "Headphones, Earbuds & Accessories", "Headphones & Earbuds", "Earbud Headphones"],
@@ -96,8 +95,10 @@ shortened):
 
 A product with details is charged once, at the details price (not both). Details outside
 amazon.com cost more because each product page has to be loaded from a residential IP in that
-country, which is what makes the prices and availability local. Products Amazon won't
-show (removed, or a bot check that didn't clear) are free rows with a `detailsError` note. Plus
+country, which is what makes the prices and availability local. **Amazon often
+blocks product pages**: in our December 2026 tests nearly half didn't open. When that happens, a
+product from a search or Best Sellers list is charged only as a plain product row ($1.00 per 1,000),
+and a product you asked for by ID or link is free. Both get a `detailsError` note. Plus
 Apify's standard run-start fee. Paid Apify plans get store discounts. Proxy and compute costs are
 included. **Maximum products in total** is a hard cap, and Apify's maximum cost per run also works:
 if your limit is reached mid-run, the Actor stops cleanly and keeps everything delivered so far.
@@ -127,7 +128,7 @@ if your limit is reached mid-run, the Actor stops cleanly and keeps everything d
 | `badge`, `isSponsored`, `delivery`, `position`, `page` | Search placement |
 | `rank`, `bestsellersCategory` | Best Sellers lists |
 | `brand`, `authors`, `availability`, `inStock`, `soldBy`, `shipsFrom`, `sellerId` | With details: offer |
-| `ratingHistogram`, `isAmazonsChoice`, `isBestSeller`, `coupon` | With details: reviews and badges |
+| `isAmazonsChoice`, `isBestSeller`, `coupon` | With details: reviews and badges |
 | `categories`, `bestSellersRank` | With details: category path and sales ranks |
 | `features`, `description`, `images`, `variants`, `variantAsins`, `attributes` | With details: content and specs |
 | `source`, `searchQuery`, `marketplace`, `priceSlice`, `detailsError`, `scrapedAt` | Context |
@@ -178,8 +179,10 @@ their ratings and how many were bought last month."*
 - Not affiliated with or endorsed by Amazon. It reads public product pages, the same ones anyone
   sees without logging in.
 - Amazon sometimes shows a bot check. The Actor never solves it; it asks again from another IP, and
-  products it still can't open are free rows.
-- Customer review texts need an Amazon login and are not included; ratings, counts and the
-  star breakdown are.
+  marks products it still can't open with a `detailsError` note (see **Pricing**).
+- **Sometimes Amazon blocks a whole search**, and the run ends as failed with no products. You are
+  not charged for any products then, only Apify's small run-start fee. Running it again often works.
+- Customer review texts need an Amazon login and are not included; star ratings and
+  rating counts are.
 - Prices are what Amazon shows a visitor from that country at that moment; some products show
   no price on search pages ("see options") and get one with full details.

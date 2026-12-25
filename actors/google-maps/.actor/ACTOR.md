@@ -100,7 +100,7 @@ cleanly and keeps everything delivered so far.
 | `address`, `street`, `city`, `neighborhood`, `countryCode` | Where it is |
 | `lat`, `lng`, `timezone` | Coordinates and time zone |
 | `phone`, `phoneInternational`, `website` | How to reach it |
-| `rating`, `reviewsCount`, `priceLevel` | Google rating, number of reviews, price level (`$$`) |
+| `rating`, `reviewsCount` | Google rating and number of reviews |
 | `openingHours` | Each day's hours |
 | `attributes` | Accessibility, amenities, offerings, payments and more |
 | `description` | The business's own short description, when it has one |
