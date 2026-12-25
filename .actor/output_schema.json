@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Greenhouse, Lever & Ashby Jobs Scraper output",
+  "title": "Company Career Site Jobs API output",
   "description": "One record per job in the default dataset, plus a SUMMARY record describing the run.",
   "properties": {
     "jobs": {
@@ -12,7 +12,7 @@
     "summary": {
       "type": "string",
       "title": "Run summary",
-      "description": "Jobs returned, companies with jobs or without a board, filters used, and why the run stopped.",
+      "description": "Jobs returned, companies with jobs, whether they came from the daily list or were read live, filters used, and why the run stopped.",
       "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
     }
   }

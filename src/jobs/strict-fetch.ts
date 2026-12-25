@@ -1,11 +1,21 @@
 /**
  * Careful fetching for the nightly crawl: paced, retried, and it says why it failed.
  *
- * Greenhouse answers 429 "Rate limit exceeded" after roughly 500 quick requests
- * (measured 25 Dec 2026: request 497, 17 s in, at 8 at once). From 15 to 25 Dec
+ * Greenhouse allows 500 requests per clock minute per IP address, then answers
+ * 429 "Rate limit exceeded" until the minute turns (measured 25 Dec 2026). From 15 to 25 Dec
  * that failed over 1,000 of our 2,114 boards every night, unnoticed because the
  * status was thrown away. The answer is to stay under the limit, not to push it.
  */
+
+/** What getJsonStrict needs from whoever guards a host's limit. */
+export interface Gate {
+  readonly stopped: boolean;
+  sleep: (ms: number) => Promise<void>;
+  take(): Promise<void>;
+  pause(ms: number): void;
+  answered(): void;
+  gaveUp(): void;
+}
 
 export interface PacerOptions {
   perSecond: number;
@@ -18,7 +28,7 @@ export interface PacerOptions {
 const realSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** One host's request budget, shared by every worker that talks to it. */
-export class Pacer {
+export class Pacer implements Gate {
   private nextAt = 0;
   private giveUps = 0;
   private readonly gapMs: number;
@@ -65,8 +75,70 @@ export class Pacer {
   }
 }
 
-/** Greenhouse, all crawl requests together: 240 a minute, about half of what it allowed. */
+/** Greenhouse, all crawl requests together: 240 a minute, about half of what it allows. */
 export const greenhousePacer = new Pacer({ perSecond: 4 });
+
+/**
+ * A budget per clock minute, for the Actors' live searches: a few named
+ * companies are never delayed, and a scan of every board waits for the next
+ * minute instead of being refused.
+ */
+export class MinuteBudget implements Gate {
+  private minute = -1;
+  private used = 0;
+  private blockedUntil = 0;
+  private closed = false;
+  private readonly perMinute: number;
+  private readonly now: () => number;
+  readonly sleep: (ms: number) => Promise<void>;
+  readonly stopped = false;
+  /** Requests that stayed refused through every retry. */
+  unanswered = 0;
+
+  constructor(o: { perMinute: number; now?: () => number; sleep?: (ms: number) => Promise<void> }) {
+    this.perMinute = o.perMinute;
+    this.now = o.now ?? Date.now;
+    this.sleep = o.sleep ?? realSleep;
+  }
+
+  async take() {
+    for (;;) {
+      if (this.closed) throw new Error("not asked: the run already has what it needs");
+      const t = this.now();
+      const minute = Math.floor(t / 60_000);
+      if (minute !== this.minute) [this.minute, this.used] = [minute, 0];
+      if (t >= this.blockedUntil && this.used < this.perMinute) {
+        this.used++;
+        return;
+      }
+      // Budget spent: on to the next minute, plus a second in case the two clocks differ.
+      if (t >= this.blockedUntil) this.blockedUntil = (minute + 1) * 60_000 + 1_000;
+      // Short naps, so close() is noticed.
+      await this.sleep(Math.min(1_000, this.blockedUntil - t));
+    }
+  }
+
+  /** A 429 (other runs can share this address): wait for the next minute, or longer if asked to. */
+  pause(ms: number) {
+    const t = this.now();
+    const nextMinute = (Math.floor(t / 60_000) + 1) * 60_000 + 1_000;
+    this.blockedUntil = Math.max(this.blockedUntil, nextMinute, ms > 60_000 ? t + ms : 0);
+  }
+
+  answered() {}
+
+  gaveUp() {
+    this.unanswered++;
+  }
+
+  /** The run is full: let go of everyone still waiting. */
+  close() {
+    this.closed = true;
+  }
+}
+
+/** Greenhouse, live searches: a tenth under its limit. */
+export const greenhouseBudget = new MinuteBudget({ perMinute: 450 });
 
 /** An HTTP answer that is not a success; `status` tells "gone" (404) from "refused" (429). */
 export class HttpError extends Error {
@@ -87,7 +159,7 @@ const MAX_WAIT = 5 * 60_000;
 /** JSON from `url`, or an error saying what went wrong. */
 export async function getJsonStrict<T>(
   url: string,
-  o: { userAgent: string; pacer?: Pacer; timeoutMs?: number; sleep?: (ms: number) => Promise<void> },
+  o: { userAgent: string; pacer?: Gate; timeoutMs?: number; sleep?: (ms: number) => Promise<void> },
 ): Promise<T> {
   const { pacer } = o;
   const sleep = o.sleep ?? pacer?.sleep ?? realSleep;

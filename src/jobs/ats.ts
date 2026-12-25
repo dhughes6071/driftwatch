@@ -17,7 +17,7 @@
  */
 import { config } from "../lib/config.ts";
 import { log } from "../lib/log.ts";
-import { getJsonStrict, greenhousePacer } from "./strict-fetch.ts";
+import { getJsonStrict, greenhouseBudget, greenhousePacer } from "./strict-fetch.ts";
 
 export type Ats = "greenhouse" | "lever" | "ashby" | "workable";
 
@@ -124,7 +124,7 @@ function unavailable(ats: string, slug: string, strict: boolean): Job[] {
 
 /** A board's list. Strict (the nightly crawl): paced, retried, and a failure throws with its reason. */
 async function getList<T>(ats: Ats, slug: string, url: string, strict: boolean): Promise<T | null> {
-  if (!strict) return getJson<T>(url);
+  if (!strict) return ats === "greenhouse" ? getGreenhouse<T>(url) : getJson<T>(url);
   try {
     return await getJsonStrict<T>(url, { userAgent: UA, pacer: ats === "greenhouse" ? greenhousePacer : undefined });
   } catch (err) {
@@ -158,21 +158,28 @@ interface GhJob {
  */
 export type Prefilter = (j: { title: string; location: string | null; postedAt: string | null }) => boolean;
 
-/** At or below this many matches, fetch each matching job instead of the company's full list. */
-const GH_PER_JOB_MAX = 15;
+/** A live search's Greenhouse request: within its limit, and null when the board did not answer. */
+const getGreenhouse = <T>(url: string): Promise<T | null> =>
+  getJsonStrict<T>(url, { userAgent: UA, pacer: greenhouseBudget }).catch(() => null);
+
+/**
+ * At or below this many matches, fetch each matching job instead of the company's full list.
+ * Was 15; requests are what Greenhouse limits (500 a minute), so a scan of every board can't spend 15 on one.
+ */
+const GH_PER_JOB_MAX = 3;
 
 async function fetchGreenhouse(slug: string, prefilter?: Prefilter, strict = false): Promise<Job[]> {
   const base = `https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}/jobs`;
   let rows: GhJob[] | undefined;
   if (prefilter) {
-    const light = (await getJson<{ jobs?: GhJob[] }>(`${base}?pay_transparency=true`))?.jobs;
+    const light = (await getGreenhouse<{ jobs?: GhJob[] }>(`${base}?pay_transparency=true`))?.jobs;
     if (!light) return unavailable("greenhouse", slug, strict);
     const hits = light.filter((j) =>
       prefilter({ title: j.title.trim(), location: j.location?.name ?? null, postedAt: j.first_published ?? j.updated_at ?? null }),
     );
     if (hits.length === 0) return [];
     if (hits.length <= GH_PER_JOB_MAX) {
-      const full = await Promise.all(hits.map((j) => getJson<GhJob>(`${base}/${j.id}?pay_transparency=true`)));
+      const full = await Promise.all(hits.map((j) => getGreenhouse<GhJob>(`${base}/${j.id}?pay_transparency=true`)));
       rows = full.map((f, i) => f ?? hits[i]); // a job that fails its detail call keeps its light row
     }
   }
