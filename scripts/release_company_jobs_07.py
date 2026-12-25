@@ -2,6 +2,7 @@
 
   python3 scripts/release_company_jobs_07.py             # check only, changes nothing
   python3 scripts/release_company_jobs_07.py --release   # check, release, test, roll back if a test fails
+  Add --skip-crawl-checks to release before a good crawl (the owner chose this on 25 Dec 2026).
 
 See docs/release-company-jobs-0.7.md. Never prints the token or the index URL.
 """
@@ -71,6 +72,9 @@ def smoke(build=None):
 
 def main():
     results = checks()
+    if "--skip-crawl-checks" in sys.argv:
+        print("Skipping the crawl checks: " + "; ".join(f"{n} ({d})" for n, _, d in results[:3]))
+        results = results[3:]
     for name, passed, detail in results:
         print(f"{'PASS' if passed else 'FAIL'}  {name}: {detail}")
     if not all(p for _, p, _ in results):
