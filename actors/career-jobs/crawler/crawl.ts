@@ -22,6 +22,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchCompany, type Ats, type Job as AtsJob } from "../../../src/jobs/ats.ts";
+import { getJsonStrict, greenhousePacer, HttpError } from "../../../src/jobs/strict-fetch.ts";
 import { WorkdayClient, httpsFetch, companyName as workdayName, normalize, postingTitle, type Site } from "../../workday-jobs/src/workday.ts";
 import { salaryFields, type IndexJob, type Source } from "../src/format.ts";
 import { fromStructuredPay } from "../src/salary.ts";
@@ -182,6 +183,7 @@ export async function crawl() {
     }
     if (stats.atsCompanies % 500 === 0) log(`  ATS ${stats.atsCompanies}/${companies.length}, ${stats.atsJobs} jobs`);
   });
+  if (greenhousePacer.refused) log(`  Greenhouse refused ${greenhousePacer.refused} requests (429)`);
 
   // ---------------------------------------------------------- Workday
   const sites = JSON.parse(
@@ -476,36 +478,58 @@ function fromAtsJob(j: AtsJob, companyName: string, now: string): IndexJob {
 /**
  * Greenhouse publishes each board's display name ("Stripe") at
  * /v1/boards/{slug}. Ashby and Lever publish none, so those keep the slug.
- * Fetched once and cached; refreshed after 30 days.
+ * Fetched once and cached for 30 days; a missing name is asked for again after 3.
+ * Only a real answer is cached: on 27 Nov 2026 1,155 of 2,114 lookups were
+ * refused (429) and saved as "no name", which showed the slug for a month.
  */
-async function greenhouseNames(db: Database.Database, companies: Array<{ ats: Ats; slug: string }>) {
-  const stale = new Date(Date.now() - 30 * 86_400_000).toISOString();
-  const cached = new Map<string, string>();
-  for (const r of db.prepare("SELECT ats, company, name FROM company_names WHERE fetched_at > ?").all(stale) as Array<{
+export async function greenhouseNames(
+  db: Database.Database,
+  companies: Array<{ ats: Ats; slug: string }>,
+  getName: (slug: string) => Promise<string | null> = greenhouseName,
+) {
+  const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+  const [nameStale, missingStale] = [daysAgo(30), daysAgo(3)];
+  const names = new Map<string, string>();
+  const fresh = new Set<string>();
+  for (const r of db.prepare("SELECT ats, company, name, fetched_at FROM company_names").all() as Array<{
     ats: string;
     company: string;
     name: string | null;
+    fetched_at: string;
   }>) {
-    if (r.name) cached.set(`${r.ats}:${r.company}`, r.name);
-    else cached.set(`${r.ats}:${r.company}`, r.company);
+    const key = `${r.ats}:${r.company}`;
+    names.set(key, r.name ?? r.company); // an old name still beats the slug if the refresh fails
+    if (r.fetched_at > (r.name ? nameStale : missingStale)) fresh.add(key);
   }
-  const todo = companies.filter((c) => c.ats === "greenhouse" && !cached.has(`greenhouse:${c.slug}`));
+  const todo = companies.filter((c) => c.ats === "greenhouse" && !fresh.has(`greenhouse:${c.slug}`));
   if (todo.length) log(`Fetching ${todo.length} Greenhouse board names (cached afterwards)`);
   const put = db.prepare("INSERT OR REPLACE INTO company_names (ats, company, name, fetched_at) VALUES (?, ?, ?, ?)");
+  let failed = 0;
   await pool(todo, ATS_CONCURRENCY, async ({ slug }) => {
-    let name: string | null = null;
     try {
-      const r = await fetch(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}`, {
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (r.ok) name = ((await r.json()) as { name?: string }).name?.trim() || null;
+      const name = await getName(slug);
+      put.run("greenhouse", slug, name, new Date().toISOString());
+      names.set(`greenhouse:${slug}`, name ?? slug);
     } catch {
-      // keep the slug
+      failed++; // not cached, so the next crawl asks again
     }
-    put.run("greenhouse", slug, name, new Date().toISOString());
-    cached.set(`greenhouse:${slug}`, name ?? slug);
   });
-  return cached;
+  if (failed) log(`  ${failed} board names did not load; trying again next crawl`);
+  return names;
+}
+
+/** A board's display name; null if it has none or the board is gone. Throws if Greenhouse did not answer. */
+async function greenhouseName(slug: string): Promise<string | null> {
+  try {
+    const r = await getJsonStrict<{ name?: string }>(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}`, {
+      userAgent: "career-jobs-index/0.1 (+public career-site listings)",
+      pacer: greenhousePacer,
+    });
+    return r.name?.trim() || null;
+  } catch (err) {
+    if (err instanceof HttpError && err.status === 404) return null;
+    throw err;
+  }
 }
 
 export async function pool<T>(items: T[], width: number, fn: (t: T) => Promise<void>) {
