@@ -1,6 +1,6 @@
 # Release checklist: Company Career Site Jobs 0.7
 
-Prepared 25 Dec 2026. **Not released.** Live is 0.6.14; the candidate is the build tagged `beta`.
+**Released 25 Dec 2026** as build 0.7.6, before the crawl in step 1 below, at the owner's request.
 
 ## What changes for customers
 
