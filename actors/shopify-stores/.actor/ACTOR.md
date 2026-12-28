@@ -1,4 +1,4 @@
-# Shopify Store Leads Database — 1.1M Stores, Emails & Apps
+# Shopify Store Leads Database — 1.25M Stores, Emails & Apps
 
 Find **live Shopify stores** in any niche and get one clean row per store. Each row has
 the store's name, website, country and city, currency, product count, typical prices,
@@ -6,8 +6,8 @@ how recently it added products, its theme and apps, and the **emails, phones and
 profiles the store publishes**. Filter by niche, country, store size, price range,
 activity or apps. Or schedule it to get **only stores that are new since your last run**.
 
-It searches **our own index of 1.1 million+ live Shopify stores** in 200+ countries, including
-480,000+ in the US, 95,000+ in the UK and 60,000+ in Australia. About 6 in 10 list an email address
+It searches **our own index of 1.25 million+ live Shopify stores** in 200+ countries, including
+500,000+ in the US, 100,000+ in the UK and 65,000+ in Australia. About 6 in 10 list an email address
 and 15% a phone number. Common searches finish in seconds; rare ones, and any that sort by
 catalog size or activity, read the whole index and take a few minutes. You don't need any
 coding, logins or proxies.
