@@ -46,8 +46,11 @@ online() {
 {
   if ! online; then
     echo "=== $(date) not online (Greenhouse/Workday unreachable); waiting up to 3 h"
-    for i in {1..36}; do sleep 300; online && break; done
-    if ! online; then echo "STILL OFFLINE"; notify "no internet for 3 hours, so the crawl did not run (the published index is unchanged)"; exit 1; fi
+    # Believe the retry that succeeds: on 30 Dec 2026 a second check straight after
+    # it failed, and the run gave up after 5 minutes instead of 3 hours.
+    back=0
+    for i in {1..36}; do sleep 300; online && { back=1; break; }; done
+    if (( ! back )); then echo "STILL OFFLINE"; notify "no internet for 3 hours, so the crawl did not run (the published index is unchanged)"; exit 1; fi
     echo "=== $(date) back online"
   fi
   echo "=== $(date) crawl"
