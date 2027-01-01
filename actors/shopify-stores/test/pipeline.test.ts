@@ -114,7 +114,7 @@ test("discover -> enrich -> publish -> search, end to end", async () => {
   const again = await discover(db, { file: list, kind: "cc", budgetMs: Infinity, maxDomains: Infinity, concurrency: 4, resolve4: fakeDns });
   assert.equal(again.checked, 0, "a Common Crawl list is read once");
 
-  const stats = await enrich(db, { budgetMs: Infinity, maxStores: Infinity, concurrency: 3, requestsPerSecond: 1000, http: fakeWeb() });
+  const stats = await enrich(db, { budgetMs: Infinity, maxStores: Infinity, concurrency: 3, requestsPerSecond: 1000, secondTryMs: 5, http: fakeWeb() });
   assert.equal(stats.checked, 8);
   assert.equal(stats.outcomes.live, 2);
   assert.equal(stats.refusedStores, 1);
@@ -172,7 +172,7 @@ test("a request that never answers can't hang the run (21 Nov 2026)", async () =
   const hangs: Http = { get: (url) => (url.includes("stuck.test") ? new Promise(() => {}) : web.get(url)) };
 
   const started = Date.now();
-  const stats = await enrich(db, { budgetMs: 60_000, maxStores: Infinity, concurrency: 2, requestsPerSecond: 1000, storeDeadlineMs: 200, http: hangs });
+  const stats = await enrich(db, { budgetMs: 60_000, maxStores: Infinity, concurrency: 2, requestsPerSecond: 1000, storeDeadlineMs: 200, secondTryMs: 5, http: hangs });
   assert.ok(Date.now() - started < 5_000, "the stuck store is given up on, not waited for");
   assert.equal(stats.checked, 2);
   const stuck = db.prepare("SELECT status, fails FROM stores WHERE domain = 'stuck.test'").get() as { status: string; fails: number };
@@ -215,4 +215,197 @@ test("a newer list skips domains the finished older list covered", async () => {
   await run(write("messy.txt", ["com.q", "com.b", "com.a"]), older);
   assert.deepEqual(asked, ["q.com", "b.com", "a.com"]);
   db.close();
+});
+
+/** A Common Crawl list of n domains, d00000.test onwards, all on Shopify. */
+function listOf(dir: string, n: number) {
+  const file = join(dir, "vertices.txt");
+  writeFileSync(file, Array.from({ length: n }, (_, i) => `${i}\ttest.d${String(i).padStart(5, "0")}\t1`).join("\n") + "\n");
+  return file;
+}
+const dnsError = (code: string) => Object.assign(new Error(code), { code });
+
+test("discovery waits out an internet outage and loses no domain (25 Dec 2026)", async () => {
+  const dir = tmp();
+  const db = openDb(join(dir, "t.db"));
+  let lookups = 0;
+  let down = false;
+  let polls = 0;
+  const r = await discover(db, {
+    file: listOf(dir, 12_000), kind: "cc", budgetMs: Infinity, maxDomains: Infinity, concurrency: 50, retryMs: 1,
+    // The line drops in the middle of the second batch.
+    resolve4: async () => {
+      if (++lookups === 7_000) down = true;
+      if (down) throw dnsError("ETIMEOUT");
+      return ["23.227.38.32"];
+    },
+    online: async () => {
+      if (down && ++polls > 10) down = false;
+      return !down;
+    },
+  });
+  assert.ok(polls > 10, "it waited");
+  assert.equal(r.found, 12_000);
+  assert.equal(r.finished, true);
+  assert.equal((db.prepare("SELECT COUNT(*) n FROM stores").get() as { n: number }).n, 12_000);
+  db.close();
+});
+
+test("discovery still offline when time runs out resumes at the same place", async () => {
+  const dir = tmp();
+  const db = openDb(join(dir, "t.db"));
+  const file = listOf(dir, 12_000);
+  let lookups = 0;
+  const base = { file, kind: "cc" as const, maxDomains: Infinity, concurrency: 50, retryMs: 1 };
+  const r = await discover(db, {
+    ...base, budgetMs: 1_500,
+    resolve4: async () => {
+      if (++lookups > 7_000) throw dnsError("ECONNREFUSED");
+      return ["23.227.38.32"];
+    },
+    online: async () => lookups <= 7_000,
+  });
+  assert.equal(r.finished, false);
+  assert.deepEqual({ ...(db.prepare("SELECT position, done FROM progress").get() as object) }, { position: 5_000, done: 0 });
+
+  const again = await discover(db, { ...base, budgetMs: Infinity, resolve4: async () => ["23.227.38.32"] });
+  assert.equal(again.finished, true);
+  assert.equal((db.prepare("SELECT COUNT(*) n FROM stores").get() as { n: number }).n, 12_000);
+  db.close();
+});
+
+test("a few domains that never answer don't hold discovery up; a definite no isn't asked again", async () => {
+  const dir = tmp();
+  const db = openDb(join(dir, "t.db"));
+  const asked = new Map<string, number>();
+  const r = await discover(db, {
+    file: listOf(dir, 1_000), kind: "cc", budgetMs: Infinity, maxDomains: Infinity, concurrency: 50, retryMs: 60_000,
+    resolve4: async (h) => {
+      asked.set(h, (asked.get(h) ?? 0) + 1);
+      if (h.endsWith("d00007.test")) throw dnsError("ETIMEOUT");
+      throw dnsError(h.endsWith("d00008.test") ? "ESERVFAIL" : "ENOTFOUND");
+    },
+  });
+  assert.equal(r.finished, true);
+  assert.equal((r as { unanswered: number }).unanswered, 1);
+  assert.equal(asked.get("d00007.test"), 2);
+  assert.equal(asked.get("d00008.test"), 1);
+  assert.equal(asked.get("d00009.test"), 1);
+  db.close();
+});
+
+test("an outage doesn't mark stores as errors or save an empty robots.txt", async () => {
+  const dir = tmp();
+  const db = openDb(join(dir, "t.db"));
+  const at = "2026-12-25T00:00:00.000Z";
+  db.prepare("INSERT INTO stores (domain, source, first_seen, dns_seen, next_check) VALUES ('live.test', 'x', ?, ?, ?)").run(at, at, at);
+  const row = () => db.prepare("SELECT status, fails, robots, next_check FROM stores").get() as { status: string; fails: number; robots: string | null; next_check: string };
+  const dead: Http = { get: async (url) => ({ status: "ERR", body: "", finalUrl: url }) };
+  const opts = { maxStores: Infinity, concurrency: 1, requestsPerSecond: 1000, onlinePollMs: 20, secondTryMs: 5 };
+
+  // Down for the whole run.
+  await enrich(db, { ...opts, budgetMs: 100, http: dead, online: async () => false });
+  assert.equal(row().status, "new");
+  assert.equal(row().fails, 0);
+  assert.equal(row().robots, null);
+  assert.ok(row().next_check <= new Date().toISOString(), "due again at once");
+
+  // Online, the same failure is the store's own.
+  await enrich(db, { ...opts, budgetMs: Infinity, http: dead, online: async () => true });
+  assert.equal(row().status, "error");
+  assert.equal(row().robots, null);
+
+  // An empty robots.txt saved by an earlier outage is fetched again, not trusted.
+  db.prepare("UPDATE stores SET robots = '', robots_at = ?, next_check = ?").run(new Date().toISOString(), at);
+  const web = fakeWeb();
+  await enrich(db, { ...opts, budgetMs: Infinity, http: web });
+  assert.ok(web.calls.includes("https://live.test/robots.txt"));
+  assert.equal(row().status, "live");
+  db.close();
+});
+
+test("discovery keeps to its time budget when the connection flaps", async () => {
+  const dir = tmp();
+  const db = openDb(join(dir, "t.db"));
+  let n = 0;
+  const started = Date.now();
+  const r = await discover(db, {
+    file: listOf(dir, 50), kind: "cc", budgetMs: 200, maxDomains: Infinity, concurrency: 10, retryMs: 1,
+    resolve4: async () => {
+      await new Promise((ok) => setTimeout(ok, 2));
+      throw dnsError("ETIMEOUT");
+    },
+    // Down when asked, up a moment later, every time.
+    online: async () => n++ % 2 === 1,
+  });
+  assert.ok(Date.now() - started < 5_000);
+  assert.equal(r.finished, false);
+  assert.equal(r.position, 0);
+  db.close();
+});
+
+/** One live store that is due, on a web where `fails(url)` says which requests get no answer. */
+function oneStore(fails: (url: string) => boolean) {
+  const db = openDb(join(tmp(), "t.db"));
+  const at = "2026-12-25T00:00:00.000Z";
+  db.prepare("INSERT INTO stores (domain, source, first_seen, dns_seen, next_check) VALUES ('live.test', 'x', ?, ?, ?)").run(at, at, at);
+  const web = fakeWeb();
+  const http: Http = { get: async (url) => (fails(url) ? { status: "ERR", body: "", finalUrl: url } : web.get(url)) };
+  return {
+    db,
+    check: () => {
+      db.prepare("UPDATE stores SET next_check = ?").run(at);
+      return enrich(db, { budgetMs: Infinity, maxStores: Infinity, concurrency: 2, requestsPerSecond: 1000, secondTryMs: 5, http });
+    },
+    row: () => {
+      const r = db.prepare("SELECT status, fails, next_check, record FROM stores").get() as { status: string; fails: number; next_check: string; record: string | null };
+      return { status: r.status, fails: r.fails, days: (Date.parse(r.next_check) - Date.now()) / 86_400_000, emails: r.record ? (JSON.parse(r.record) as { emails: string[] }).emails : null };
+    },
+  };
+}
+
+test("one failed check on a poor connection doesn't drop a store: it is tried again (29-30 Dec 2026)", async () => {
+  let n = 0;
+  const t = oneStore(() => ++n === 1);
+  const stats = await t.check();
+  assert.equal(stats.triedAgain, 1);
+  assert.equal(stats.checked, 1, "counted once");
+  assert.equal(t.row().status, "live");
+  assert.equal(t.row().fails, 0);
+  t.db.close();
+});
+
+test("a store that answers without its home page keeps the details we had", async () => {
+  let down = false;
+  const t = oneStore((url) => down && url === "https://live.test/");
+  await t.check();
+  assert.deepEqual(t.row().emails, ["hi@shop.test"]);
+  down = true;
+  for (const fails of [1, 2]) {
+    await t.check();
+    const r = t.row();
+    assert.equal(r.status, "live");
+    assert.deepEqual(r.emails, ["hi@shop.test"]);
+    assert.equal(r.fails, fails);
+    assert.ok(r.days < 6, "looked at again soon");
+  }
+  // Three times in a row: that is how the store is now.
+  await t.check();
+  assert.deepEqual(t.row().emails, []);
+  assert.equal(t.row().fails, 0);
+  assert.ok(t.row().days > 20);
+  t.db.close();
+});
+
+test("a store waiting for its second try when time runs out is due again at once, unmarked", async () => {
+  const t = oneStore(() => true);
+  const at = "2026-12-25T00:00:00.000Z";
+  t.db.prepare("UPDATE stores SET next_check = ?").run(at);
+  const http: Http = { get: async (url) => ({ status: "ERR", body: "", finalUrl: url }) };
+  await enrich(t.db, { budgetMs: 200, maxStores: Infinity, concurrency: 1, requestsPerSecond: 1000, secondTryMs: 60_000, http });
+  const r = t.row();
+  assert.equal(r.status, "new");
+  assert.equal(r.fails, 0);
+  assert.ok(r.days <= 0);
+  t.db.close();
 });

@@ -19,6 +19,7 @@
  */
 import type { StoreRecord } from "../src/format.ts";
 import { finishRun, log, openDb, startRun, type Db, type Status } from "./db.ts";
+import { isWebUp, waitOnline, type Online } from "./online.ts";
 import { mergePages, parseMeta, parsePage, parseProducts, robotsAllows, type PageFacts } from "./extract.ts";
 
 export const USER_AGENT = "Mozilla/5.0 (compatible; CMMResearchBot/1.0; +mailto:chazmichael_michaels@icloud.com)";
@@ -44,6 +45,15 @@ export function withDeadline<T>(ms: number, message: string, p: Promise<T>): Pro
   });
   return Promise.race([p, deadline]).finally(() => clearTimeout(timer));
 }
+
+/**
+ * A failed check is tried once more this much later before it counts. On 29-30 Dec
+ * 2026 the connection was poor, not down: 12-15% of checks failed instead of 3%,
+ * and no "is the internet up?" question can catch that.
+ */
+const SECOND_TRY_MS = 10 * 60_000;
+/** Days until the next look at a store that answered but left some of its pages unanswered. */
+const INCOMPLETE_DAYS = 3;
 
 /** robots.txt rarely changes; re-read it monthly. */
 const ROBOTS_DAYS = 30;
@@ -147,6 +157,8 @@ export interface CheckResult {
   refused: boolean;
   /** robots.txt as fetched this time (undefined when the cached copy was used). */
   robots?: string;
+  /** Live, but a page that holds its details (home, contact, catalog) gave no answer. */
+  incomplete?: boolean;
 }
 
 /** One store, start to finish. Exported for tests (pass a fake Http). */
@@ -174,6 +186,8 @@ export async function checkStore(
   if (rules === undefined) {
     const robots = await get("/robots.txt");
     if (refusedCode(robots.status)) return result("error", true);
+    // No answer is not "no rules": without this an outage was saved as an empty robots.txt.
+    if (robots.status === "ERR") return result("error");
     rules = fetchedRobots = robots.status === 200 ? robots.body.slice(0, 50_000) : "";
     fetchedRobotsOut = fetchedRobots;
   }
@@ -188,20 +202,24 @@ export async function checkStore(
   if (!m) return result("not_shopify");
 
   let page: PageFacts | null = null;
+  let incomplete = false;
   if (allowed("/")) {
     const home = await get("/");
     if (refusedCode(home.status)) return result("error", true);
+    if (home.status === "ERR") incomplete = true;
     if (home.status === 200 || home.finalUrl.includes("/password")) page = parsePage(home.body, home.finalUrl);
   }
   if (page?.passwordProtected) return { status: "password", record: null, shopId: m.myshopifyDomain, refused: false, robots: fetchedRobots };
   if (page && (!page.emails.length || !page.phones.length) && allowed("/pages/contact")) {
     const c = await get("/pages/contact");
     if (refusedCode(c.status)) return result("error", true);
+    if (c.status === "ERR") incomplete = true;
     if (c.status === 200) page = mergePages(page, parsePage(c.body, c.finalUrl));
   }
   const catalog = allowed("/products.json") ? await get("/products.json?limit=250") : null;
   // Refused here means we'd save a store without its catalog: retry the whole store later instead.
   if (catalog && refusedCode(catalog.status)) return result("error", true);
+  if (catalog?.status === "ERR") incomplete = true;
   const cat = catalog?.status === 200 ? parseProducts(catalog.body, now) : null;
 
   const record: StoreRecord = {
@@ -239,7 +257,7 @@ export async function checkStore(
     firstSeenAt: firstSeen,
     checkedAt: new Date(now).toISOString(),
   };
-  return { status: "live", record, shopId: m.myshopifyDomain, refused: false, robots: fetchedRobots };
+  return { status: "live", record, shopId: m.myshopifyDomain, refused: false, robots: fetchedRobots, incomplete };
 }
 
 export interface EnrichOptions {
@@ -253,6 +271,12 @@ export interface EnrichOptions {
   /** Give up on one store after this long (default STORE_DEADLINE_MS). */
   storeDeadlineMs?: number;
   http?: Http;
+  /** Replaced in tests. */
+  online?: Online;
+  /** How often to look for the internet while it is down (default 30 s). */
+  onlinePollMs?: number;
+  /** How long after a failed check to try that store again (default SECOND_TRY_MS). */
+  secondTryMs?: number;
 }
 
 export async function enrich(db: Db, o: EnrichOptions) {
@@ -263,7 +287,7 @@ export async function enrich(db: Db, o: EnrichOptions) {
   const storeDeadline = o.storeDeadlineMs ?? STORE_DEADLINE_MS;
   const throttle = new Throttle(o.concurrency);
   const due = db.prepare(`
-    SELECT domain, first_seen, fails, CASE WHEN robots_at >= ? THEN robots END AS robots FROM stores
+    SELECT domain, first_seen, fails, CASE WHEN robots_at >= ? AND status <> 'error' THEN robots END AS robots FROM stores
     WHERE next_check <= ? ORDER BY (status = 'new' AND fails = 0) DESC, next_check ASC LIMIT ?
   `);
   const save = db.prepare(`
@@ -277,8 +301,17 @@ export async function enrich(db: Db, o: EnrichOptions) {
   const outcomes: Record<string, number> = {};
   let checked = 0;
   let refusedStores = 0;
+  const online = o.online ?? (o.http ? async () => true : isWebUp);
+  /** Shared by all workers while the internet is down. */
+  let outage: Promise<boolean> | null = null;
 
-  const queue: Array<{ domain: string; first_seen: string; fails: number; robots: string | null }> = [];
+  type Due = { domain: string; first_seen: string; fails: number; robots: string | null };
+  const queue: Due[] = [];
+  /** Stores whose check failed once in this run, oldest first. */
+  const secondTry: Array<{ s: Due; at: number }> = [];
+  const secondTryMs = o.secondTryMs ?? SECOND_TRY_MS;
+  let triedAgain = 0;
+  const liveRecord = db.prepare("SELECT record FROM stores WHERE domain = ? AND status = 'live'");
   const refill = () => {
     if (queue.length > 200) return;
     // Hand out a store only once per run: push its next_check an hour ahead while it is queued.
@@ -292,13 +325,20 @@ export async function enrich(db: Db, o: EnrichOptions) {
   const worker = async (slot: number) => {
     for (;;) {
       if (outOfBudget()) return;
+      if (outage) await outage;
+      if (outOfBudget()) return;
       if (Date.now() < throttle.pausedUntil || slot >= throttle.limit) {
         await new Promise((r) => setTimeout(r, 1000));
         continue;
       }
-      if (!queue.length) refill();
-      const s = queue.shift();
+      const again = secondTry.length && secondTry[0].at <= Date.now() ? secondTry.shift()!.s : undefined;
+      if (!again && !queue.length) refill();
+      const s = again ?? queue.shift();
       if (!s) {
+        if (secondTry.length) {
+          await new Promise((r) => setTimeout(r, Math.min(1000, Math.max(1, secondTry[0].at - Date.now()))));
+          continue;
+        }
         if (!o.follow) return;
         // Discovery is still adding stores in the background: look again in a minute.
         await new Promise((r) => setTimeout(r, 60_000));
@@ -318,6 +358,22 @@ export async function enrich(db: Db, o: EnrichOptions) {
         log(`${s.domain}: ${err instanceof Error ? err.message : String(err)}`);
         return { status: "error", record: null, shopId: null, refused: false };
       });
+      const failed = !r.refused && (r.status === "error" || r.incomplete === true);
+      if (failed && !(await online())) {
+        // Our connection, not the store: put it back untouched and wait.
+        if (again) secondTry.unshift({ s, at: 0 });
+        else queue.unshift(s);
+        outage ??= waitOnline(online, outOfBudget, o.onlinePollMs).finally(() => (outage = null));
+        continue;
+      }
+      if (failed && !again) {
+        if (r.robots !== undefined) s.robots = r.robots;
+        secondTry.push({ s, at: Date.now() + secondTryMs });
+        // Keep it handed out, so refill() doesn't pick it up as well.
+        retryLater.run(new Date(Date.now() + secondTryMs + 3_600_000).toISOString(), s.domain);
+        triedAgain++;
+        continue;
+      }
       checked++;
       if (r.robots !== undefined) saveRobots.run(r.robots, new Date().toISOString(), s.domain);
       if (r.refused) {
@@ -329,12 +385,16 @@ export async function enrich(db: Db, o: EnrichOptions) {
         else saveRefused.run(new Date(Date.now() + DAY).toISOString(), fails, s.domain);
         continue;
       }
-      const fails = r.status === "error" ? s.fails + 1 : 0;
+      // Twice without some pages: keep the details we had and look again soon. The third
+      // time in a row, take it as it is, so a page that never loads can't freeze the store.
+      const keepOld = r.incomplete === true && s.fails + 1 < 3;
+      const fails = r.status === "error" || keepOld ? s.fails + 1 : 0;
       // Unreachable three times running: check monthly.
-      const days = r.status === "error" && fails >= 3 ? 30 : RECHECK[r.status];
+      const days = r.status === "error" && fails >= 3 ? 30 : keepOld ? INCOMPLETE_DAYS : RECHECK[r.status];
       // Spread re-checks over a few days so the daily load stays even.
       const next = new Date(Date.now() + days * DAY + Math.random() * 2 * DAY).toISOString();
-      save.run(r.status, new Date().toISOString(), next, fails, r.shopId, r.status, r.record ? JSON.stringify(r.record) : null, s.domain);
+      const oldRecord = keepOld ? (liveRecord.get(s.domain) as { record: string | null } | undefined)?.record : null;
+      save.run(r.status, new Date().toISOString(), next, fails, r.shopId, r.status, oldRecord ?? (r.record ? JSON.stringify(r.record) : null), s.domain);
       outcomes[r.status] = (outcomes[r.status] ?? 0) + 1;
       if (checked % 1000 === 0) {
         const rate = checked / ((Date.now() - t0) / 1000);
@@ -352,8 +412,8 @@ export async function enrich(db: Db, o: EnrichOptions) {
     await workers;
   }
   // Anything still marked in-flight from this run goes back in the queue.
-  for (const s of queue) retryLater.run(new Date().toISOString(), s.domain);
-  const stats = { checked, outcomes, refusedStores, refusals: throttle.refusals, stoppedForRefusals: throttle.stopped, secs: Math.round((Date.now() - t0) / 1000) };
+  for (const s of [...queue, ...secondTry.map((t) => t.s)]) retryLater.run(new Date().toISOString(), s.domain);
+  const stats = { checked, outcomes, triedAgain, refusedStores, refusals: throttle.refusals, stoppedForRefusals: throttle.stopped, secs: Math.round((Date.now() - t0) / 1000) };
   finishRun(db, run, stats);
   log(`done: ${JSON.stringify(stats)}`);
   return stats;

@@ -15,6 +15,9 @@
  *
  * --skip <older list> leaves out domains an earlier, finished Common Crawl list
  * already covered: about three quarters of a new list (measured 23 Dec 2026).
+ *
+ * A lookup that gets no answer is not a "no": it is asked again, and when the
+ * internet is down the run waits, or stops and resumes at the same place.
  */
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
@@ -22,9 +25,21 @@ import { createGunzip } from "node:zlib";
 import { promises as dns } from "node:dns";
 import { basename } from "node:path";
 import { finishRun, log, openDb, startRun, type Db } from "./db.ts";
+import { isOnline, waitOnline, type Online } from "./online.ts";
 
 /** Shopify's storefront range (shops.myshopify.com). */
 export const isShopifyIp = (ip: string) => ip.startsWith("23.227.38.");
+
+/**
+ * DNS replies that settle a domain. Anything else (a timeout, a refused connection)
+ * means nobody answered. SERVFAIL counts as settled: the resolver was reached and
+ * the domain's own servers are broken (about 1% of domains).
+ */
+const SETTLED = new Set(["ENOTFOUND", "ENODATA", "ESERVFAIL"]);
+/** Normally 0.1-0.5% of domains get no answer (measured 29 Dec 2026); more than this means our connection is bad. */
+const TOO_MANY_UNANSWERED = 0.05;
+/** While the connection is up but losing lookups, ask again this many times before moving on. */
+const MAX_RETRIES = 5;
 
 /** "1,google.com\r" (Tranco) or "123\tcom.example\t4" (Common Crawl, reversed) -> "google.com" / "example.com". */
 export function domainFromLine(line: string, kind: "tranco" | "cc"): string | null {
@@ -93,6 +108,10 @@ export interface DiscoverOptions {
   maxDomains: number;
   concurrency: number;
   resolve4?: (host: string) => Promise<string[]>;
+  /** Replaced in tests. */
+  online?: Online;
+  /** Pause between retries while the connection is bad (default 30 s). */
+  retryMs?: number;
 }
 
 export async function discover(db: Db, o: DiscoverOptions) {
@@ -110,15 +129,20 @@ export async function discover(db: Db, o: DiscoverOptions) {
   const resolver = new dns.Resolver({ timeout: 3000, tries: 1 });
   resolver.setServers(["1.1.1.1", "8.8.8.8", "9.9.9.9", "1.0.0.1"]);
   const resolve4 = o.resolve4 ?? ((h: string) => resolver.resolve4(h));
-  const onShopify = async (d: string) => {
+  const online = o.online ?? (o.resolve4 ? async () => true : isOnline);
+  const retryMs = o.retryMs ?? 30_000;
+  const outOfTime = () => Date.now() - t0 > o.budgetMs;
+  /** null = no answer, so we don't know. */
+  const onShopify = async (d: string): Promise<boolean | null> => {
+    let unanswered = false;
     for (const host of [d, `www.${d}`]) {
       try {
         if ((await resolve4(host)).some(isShopifyIp)) return true;
-      } catch {
-        // NXDOMAIN, no A record, timeout: try the other name, then move on.
+      } catch (err) {
+        if (!SETTLED.has((err as NodeJS.ErrnoException).code ?? "")) unanswered = true;
       }
     }
-    return false;
+    return unanswered ? null : false;
   };
 
   const now = () => new Date().toISOString();
@@ -145,23 +169,51 @@ export async function discover(db: Db, o: DiscoverOptions) {
 
   let skipped = 0;
   let position = 0;
+  /** Everything up to here has been looked up; only this is ever saved. */
+  let savedPosition = start;
+  let unanswered = 0;
   let checked = 0;
   let found = 0;
   let newStores = 0;
   let finished = true;
   let batch: string[] = [];
 
-  const flush = async () => {
-    const hits: string[] = [];
+  /** Looks up some domains; returns the ones nobody answered for. */
+  const lookUp = async (domains: string[], hits: string[]) => {
+    const noAnswer: string[] = [];
     let k = 0;
     await Promise.all(
-      Array.from({ length: Math.min(o.concurrency, batch.length) }, async () => {
-        while (k < batch.length) {
-          const d = batch[k++];
-          if (await onShopify(d)) hits.push(d);
+      Array.from({ length: Math.min(o.concurrency, domains.length) }, async () => {
+        while (k < domains.length) {
+          const d = domains[k++];
+          const r = await onShopify(d);
+          if (r === null) noAnswer.push(d);
+          else if (r) hits.push(d);
         }
       }),
     );
+    return noAnswer;
+  };
+
+  /** False when the internet was down until time ran out: the batch is then left for the next run. */
+  const flush = async (): Promise<boolean> => {
+    const hits: string[] = [];
+    let left = await lookUp(batch, hits);
+    for (let tries = 0; left.length && tries < MAX_RETRIES; tries++) {
+      const bad = left.length > batch.length * TOO_MANY_UNANSWERED;
+      // A few silent domains are normal: one more try settles most of them.
+      if (!bad && tries > 0) break;
+      if (!(await online())) {
+        if (!(await waitOnline(online, outOfTime, retryMs)) || outOfTime()) return false;
+        tries = -1; // It was the outage, not the domains: start counting again.
+      } else if (bad) {
+        if (outOfTime()) return false;
+        log(`${source}: no answer for ${left.length} of ${batch.length} domains; asking again`);
+        await new Promise((r) => setTimeout(r, retryMs));
+      }
+      left = await lookUp(left, hits);
+    }
+    unanswered += left.length;
     checked += batch.length;
     const at = now();
     // IMMEDIATE takes the write lock up front. A default (deferred) transaction
@@ -175,8 +227,10 @@ export async function discover(db: Db, o: DiscoverOptions) {
       }
       saveProgress.run(source, position, 0, at);
     }).immediate();
+    savedPosition = position;
     found += hits.length;
     batch = [];
+    return true;
   };
 
   for await (const line of lines) {
@@ -189,7 +243,11 @@ export async function discover(db: Db, o: DiscoverOptions) {
     const d = domainFromLine(line, o.kind);
     if (d) batch.push(d);
     if (batch.length >= 5_000) {
-      await flush();
+      if (!(await flush())) {
+        finished = false;
+        batch = [];
+        break;
+      }
       if (checked % 100_000 < 5_000) {
         const rate = checked / ((Date.now() - t0) / 1000);
         log(`${source}: line ${position.toLocaleString()}, checked ${checked.toLocaleString()}, Shopify ${found.toLocaleString()} (${newStores.toLocaleString()} new), ${rate.toFixed(0)}/s`);
@@ -200,11 +258,12 @@ export async function discover(db: Db, o: DiscoverOptions) {
       }
     }
   }
-  if (batch.length) await flush();
+  if (batch.length && !(await flush())) finished = false;
+  if (finished) savedPosition = position;
   close();
   older?.close();
-  saveProgress.run(source, position, finished ? 1 : 0, now());
-  const stats = { source, startedAt: start, position, skipped, checked, found, newStores, finished, secs: Math.round((Date.now() - t0) / 1000) };
+  saveProgress.run(source, savedPosition, finished ? 1 : 0, now());
+  const stats = { source, startedAt: start, position: savedPosition, skipped, checked, unanswered, found, newStores, finished, secs: Math.round((Date.now() - t0) / 1000) };
   finishRun(db, run, stats);
   log(`done: ${JSON.stringify(stats)}`);
   return stats;
