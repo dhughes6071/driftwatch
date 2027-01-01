@@ -62,24 +62,24 @@ output fields.
 
 | System | Jobs |
 |---|---:|
-| Workday | 810,000+ |
-| Oracle Recruiting Cloud | 290,000+ |
-| SmartRecruiters | 210,000+ |
+| Workday | 760,000+ |
+| Oracle Recruiting Cloud | 260,000+ |
+| SmartRecruiters | 200,000+ |
 | UKG Pro (UltiPro) | 100,000+ |
-| Greenhouse | 66,000+ |
-| Workable | 63,000+ |
+| Greenhouse | 75,000+ |
+| Workable | 60,000+ |
 | Ashby | 29,000+ |
 | BambooHR | 25,000+ |
-| Breezy HR | 16,000+ |
+| Breezy HR | 15,000+ |
 | Personio | 12,000+ |
-| Recruitee | 12,000+ |
-| Jobvite | 9,500+ |
+| Recruitee | 11,000+ |
+| Jobvite | 9,000+ |
 | TalentBrew career sites | 9,000+ |
-| Teamtailor | 9,500+ |
+| Teamtailor | 9,000+ |
 | iCIMS (Jibe career sites and iCIMS career portals) | 8,500+ (temporarily missing, see below) |
 | Phenom career sites | 6,000+ |
 | Lever | 2,700+ |
-| Taleo | 800+ |
+| Taleo | 700+ |
 
 **Temporarily missing (since 17 December 2026):** iCIMS, the vendor behind some hospital career
 sites, has an outage. Jobs at BJC HealthCare, MedStar Health, Emory Healthcare, Novant Health,
